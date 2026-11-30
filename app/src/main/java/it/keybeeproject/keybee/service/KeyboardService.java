@@ -43,6 +43,7 @@ import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
 import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
+import it.keybeeproject.keybee.feature.autocorrect.SuggestionPolicy;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
@@ -108,7 +109,7 @@ public class KeyboardService extends InputMethodService implements
             currentAlignment, lastMoveId = -1, lastDownId, bgEmoji, hMove, candidateHeight = 0;
     private boolean isTopGap,isFullWidth, isShiftOn, isCapsLockOn, isSoundEnabled, isVibraEnabled, isDotSpaceEnabled,
             isPreviewOn, isMoved, isSizeChanged, isTwipeEnabled, isFirstButtonReset, isCursorEnabled, isCursorModeOn,
-            isTextSuggestionEnabled, isCandidateClicked, isAutocapitalizationEnable;
+            isTextSuggestionEnabled, isAutoCorrectEnabled, isSuggestionAllowed, isCandidateClicked, isAutocapitalizationEnable;
     private boolean isActionDownCalled = false; // If user clicks outside of keyboard then text should not appear.For that ACTION_DOWN will be called but flag will not be true so that ACTION_UP will be called but due to condition code will not be execute.
     private final char space = 32;
     private float lastX, lastY, keyboardSize;
@@ -209,6 +210,7 @@ public class KeyboardService extends InputMethodService implements
         isTwipeEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_TWIPE_ENABLED_B, true);
         isCursorEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_CURSOR_ENABLED_B, true);
         isTextSuggestionEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_TEXT_SUGGESTION_ENABLED_B);
+        isAutoCorrectEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_AUTO_CORRECT_ENABLED_B);
 
         if (isTextSuggestionEnabled) {
             linearCandidate.setVisibility(View.VISIBLE);
@@ -624,7 +626,7 @@ public class KeyboardService extends InputMethodService implements
 
     private void commitOnSeparator() {
         if (isTextSuggestionEnabled) {
-            String correction = autoCorrector.correct(composing.toString());
+            String correction = isAutoCorrectEnabled ? autoCorrector.correct(composing.toString()) : null;
             if (correction != null) {
                 commitSelected(correction);
                 return;
@@ -1309,6 +1311,7 @@ public class KeyboardService extends InputMethodService implements
         setEmojiViewVisible(false);
 
         composing.setLength(0);
+        isSuggestionAllowed = editorInfo != null && SuggestionPolicy.isAllowedFor(editorInfo.inputType);
 
         isCapsLockOn = false;
 
@@ -1448,7 +1451,7 @@ public class KeyboardService extends InputMethodService implements
             code = Character.toUpperCase(code);
         }
 
-        if (code == space || code == '.' || !isTextSuggestionEnabled) {
+        if (code == space || code == '.' || !isTextSuggestionEnabled || !isSuggestionAllowed) {
             inputConnection.commitText("" + code, 1);
         } else {
                 composing.append(code);
@@ -1550,6 +1553,9 @@ public class KeyboardService extends InputMethodService implements
             case PrefData.KEY_IS_TEXT_SUGGESTION_ENABLED_B:
                 isTextSuggestionEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_TEXT_SUGGESTION_ENABLED_B);
                 suggestionlayout();
+                break;
+            case PrefData.KEY_IS_AUTO_CORRECT_ENABLED_B:
+                isAutoCorrectEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_AUTO_CORRECT_ENABLED_B);
                 break;
         }
     }

@@ -1,6 +1,5 @@
 package it.keybeeproject.keybee.feature.autocorrect;
 
-import android.util.Log;
 import android.view.inputmethod.InputConnection;
 import android.view.textservice.SentenceSuggestionsInfo;
 import android.view.textservice.SuggestionsInfo;
@@ -8,7 +7,6 @@ import android.view.textservice.TextInfo;
 
 public final class AutoCorrector {
 
-    private static final String TAG = AutoCorrector.class.getSimpleName();
     private static final int NO_COOKIE = 0;
     private static final int SEPARATOR_LENGTH = 1;
 
@@ -33,13 +31,7 @@ public final class AutoCorrector {
             return;
         }
         SuggestionsInfo suggestionsInfo = sentenceSuggestionsInfo.getSuggestionsInfoAt(0);
-        if (suggestionsInfo == null) {
-            return;
-        }
-        Log.d(TAG, "requested=" + requestSequence + " '" + requestedWord + "' received=" + suggestionsInfo.getSequence()
-                + " attributes=" + suggestionsInfo.getSuggestionsAttributes()
-                + " top=" + (suggestionsInfo.getSuggestionsCount() > 0 ? suggestionsInfo.getSuggestionAt(0) : null));
-        if (suggestionsInfo.getSequence() != requestSequence) {
+        if (suggestionsInfo == null || suggestionsInfo.getSequence() != requestSequence) {
             return;
         }
         lastResult = SpellCheckResult.from(requestedWord, suggestionsInfo);
