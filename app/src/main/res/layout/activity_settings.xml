@@ -487,6 +487,21 @@
                 app:custom_font="@string/font_dosis_regular" />
         </RelativeLayout>
 
+        <LinearLayout
+            android:id="@+id/linear_personalDictionary"
+            style="@style/LayoutOption">
+
+            <it.keybeeproject.keybee.view.TextViewCustom
+                style="@style/TextOption"
+                android:text="@string/personal_dictionary"
+                app:custom_font="@string/font_dosis_regular" />
+
+            <it.keybeeproject.keybee.view.TextViewCustom
+                style="@style/TextOptionIntro"
+                android:text="@string/personal_dictionary_intro"
+                app:custom_font="@string/font_dosis_regular" />
+        </LinearLayout>
+
         <RelativeLayout
             android:id="@+id/relative_dot_apostophe"
             style="@style/LayoutOption">

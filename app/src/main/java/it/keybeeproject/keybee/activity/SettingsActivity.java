@@ -36,7 +36,7 @@ public class SettingsActivity extends AppCompatActivity {
     private TextView textSize, textSizeIntro, textAlignment, textAlignmentIntro, textLateralGap, textThemeIntro,
             textLayoutIntro, textSelectedCurrency, textAutoCorrect, text_theme_subsription/*, textAutoCorrection, textAutoCompletion, textLanguageDictionary*/;
     private LinearLayout linearEnable, linearTutorial, linearProjectInfo, linearSize, linearAlignment, linearTheme,
-            linearLayout, linearKeybee, linearGithub, linearKeybeecontest, linearFacebook, linearTwitter, linearLinkedIn, linearDonate, linearCurrency;
+            linearLayout, linearKeybee, linearGithub, linearKeybeecontest, linearFacebook, linearTwitter, linearLinkedIn, linearDonate, linearCurrency, linearPersonalDictionary;
     private RelativeLayout relative_topgap,relativeFullWidth, relativeLateralGap, relativeSound, relativeVibra, relativeDotSpace, linear_free_theme,
             relativePreview, relativeTwipe, relativeCursor, relativeDotApostophe, relativeTextCorrection, relativeAutoCorrect, relativeTextAutoCapitalization, relative_notification;
     private ImageView img_apply_theme;
@@ -81,6 +81,7 @@ public class SettingsActivity extends AppCompatActivity {
         linearEnable = findViewById(R.id.linear_enable);
         linearTutorial = findViewById(R.id.linear_tutorial);
         linearProjectInfo = findViewById(R.id.linear_projectInfo);
+        linearPersonalDictionary = findViewById(R.id.linear_personalDictionary);
         linearTheme = findViewById(R.id.linear_theme);
         linearLayout = findViewById(R.id.linear_layout);
         linearSize = findViewById(R.id.linear_size);
@@ -267,6 +268,13 @@ public class SettingsActivity extends AppCompatActivity {
                 checkTextSuggestion.setChecked(!checkTextSuggestion.isChecked());
                 PrefData.setBooleanPrefs(SettingsActivity.this, PrefData.KEY_IS_TEXT_SUGGESTION_ENABLED_B, checkTextSuggestion.isChecked());
                 enableAutoCorrectSetting(checkTextSuggestion.isChecked());
+            }
+        });
+
+        linearPersonalDictionary.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(SettingsActivity.this, PersonalDictionaryActivity.class));
             }
         });
 

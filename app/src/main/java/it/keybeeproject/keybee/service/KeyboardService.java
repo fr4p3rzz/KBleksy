@@ -42,8 +42,6 @@ import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
-import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
-import it.keybeeproject.keybee.feature.autocorrect.SuggestionPolicy;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
@@ -51,6 +49,7 @@ import it.keybeeproject.keybee.utility.PrefData;
 import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.view.ButtonHexagon;
 import it.keybeeproject.keybee.view.TextViewCustom;
+import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
 
 import static android.view.inputmethod.InputConnection.CURSOR_UPDATE_MONITOR;
 import static androidx.annotation.Dimension.SP;
@@ -88,7 +87,7 @@ public class KeyboardService extends InputMethodService implements
     private Runnable runnableRepeatClick;
     private StringBuilder composing = new StringBuilder();
     private SpellCheckerSession spellCheckerSession;
-    private final AutoCorrector autoCorrector = new AutoCorrector();
+    private AutoCorrector autoCorrector;
     private TextServicesManager textServicesManager;
     private Theme currentTheme;
 
@@ -226,6 +225,10 @@ public class KeyboardService extends InputMethodService implements
         arrImgEmojiCatVectors = new Integer[]{R.drawable.ic_emoji_smilies, R.drawable.ic_emoji_people,R.drawable.ic_emoji_nature,
                 R.drawable.ic_emoji_place, R.drawable.ic_emoji_hobbies, R.drawable.ic_emoji_flag};
 
+        if (autoCorrector == null) {
+            autoCorrector = new AutoCorrector(this);
+        }
+        autoCorrector.setButtons(arrButtons);
         textServicesManager = (TextServicesManager) getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
         spellCheckerSession = textServicesManager.newSpellCheckerSession(null, null, this, true);
 
@@ -297,6 +300,7 @@ public class KeyboardService extends InputMethodService implements
 
             @Override
             public void onPopUpLetterSelection(char keyCode) {
+                autoCorrector.recordPopupTouch(composing.length());
                 onClickLetter(keyCode);
             }
         };
@@ -346,6 +350,7 @@ public class KeyboardService extends InputMethodService implements
                                     isActionDownCalled = true;
                                     arrButtons[i].onTouch(motionEvent);
                                     lastDownId = i;
+                                    autoCorrector.onTouchDown(arrButtons[i], motionEvent.getRawX(), motionEvent.getRawY());
                                     break;
                                 }
                             }
@@ -421,21 +426,21 @@ public class KeyboardService extends InputMethodService implements
         textCandidate1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                commitSelected(textCandidate1.getText());
+                selectCandidate(textCandidate1);
             }
         });
 
         textCandidate2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                commitSelected(textCandidate2.getText());
+                selectCandidate(textCandidate2);
             }
         });
 
         textCandidate3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                commitSelected(textCandidate3.getText());
+                selectCandidate(textCandidate3);
             }
         });
 
@@ -555,9 +560,6 @@ public class KeyboardService extends InputMethodService implements
 
     private void handleOnClick(ButtonHexagon buttonHexagon) {
         try {
-            if (buttonHexagon.getKeyCode() != KeyEvent.KEYCODE_DEL) {
-                autoCorrector.clearRevert();
-            }
             switch (buttonHexagon.getKeyCode()) {
                 case KEYCODE_SHIFT:
                     isShiftOn = !isShiftOn;
@@ -582,6 +584,7 @@ public class KeyboardService extends InputMethodService implements
                         break;
                     }
                     updateOnBackSpace();
+                    showSuggestions();
 
                     /**
                      * Check for dot + space
@@ -616,6 +619,7 @@ public class KeyboardService extends InputMethodService implements
                 case KEYCODE_ALIGNMENT:
                     break;
                 default:
+                    autoCorrector.recordTouch(composing.length(), buttonHexagon);
                     onClickLetter(buttonHexagon.getKeyCode());
             }
             PrefData.setIntPrefs(getApplicationContext(), PrefData.KEY_TYPE, currentLayout);
@@ -626,7 +630,7 @@ public class KeyboardService extends InputMethodService implements
 
     private void commitOnSeparator() {
         if (isTextSuggestionEnabled) {
-            String correction = isAutoCorrectEnabled ? autoCorrector.correct(composing.toString()) : null;
+            String correction = isAutoCorrectEnabled ? autoCorrector.correct(composing.toString(), currentLanguageLayout) : null;
             if (correction != null) {
                 commitSelected(correction);
                 return;
@@ -1311,7 +1315,7 @@ public class KeyboardService extends InputMethodService implements
         setEmojiViewVisible(false);
 
         composing.setLength(0);
-        isSuggestionAllowed = editorInfo != null && SuggestionPolicy.isAllowedFor(editorInfo.inputType);
+        isSuggestionAllowed = autoCorrector.onInputStarted(editorInfo);
 
         isCapsLockOn = false;
 
@@ -1374,6 +1378,7 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onFinishInputView(boolean finishingInput) {
+        autoCorrector.onInputFinished();
         updateOnAbc();
         super.onFinishInputView(finishingInput);
         composing.setLength(0);
@@ -1456,7 +1461,7 @@ public class KeyboardService extends InputMethodService implements
         } else {
                 composing.append(code);
                 inputConnection.setComposingText(composing, 1);
-                findSuggestions();
+                showSuggestions();
 
         }
 
@@ -1476,7 +1481,7 @@ public class KeyboardService extends InputMethodService implements
         if (spellCheckerSession != null) {
             if (isSentenceSpellCheckSupported()) {
                 // getSentenceSuggestions works on JB or later.
-                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{autoCorrector.createRequest(composing.toString())}, 3);
+                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{new TextInfo(composing.toString())}, 3);
             } else {
                 // getSuggestions() is a deprecated API.
                 // It is recommended for an application running on Jelly Bean or later
@@ -1803,7 +1808,6 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onGetSentenceSuggestions(SentenceSuggestionsInfo[] results) {
-        autoCorrector.onSentenceResults(results);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN && results != null && results.length > 0) {
             final ArrayList<String> arrListSuggestions = new ArrayList<>();
             for (int i = 0; i < results.length; i++) {
@@ -1860,6 +1864,19 @@ public class KeyboardService extends InputMethodService implements
             composing.setLength(0);
             setSuggestions(null);
         }
+    }
+
+    private void showSuggestions() {
+        clearSuggestions();
+        setSuggestions(autoCorrector.suggest(composing.toString(), currentLanguageLayout));
+    }
+
+    private void selectCandidate(TextView candidate) {
+        if (candidate.getText().length() == 0) {
+            return;
+        }
+        autoCorrector.onSuggestionPicked(candidate.getText().toString(), currentLanguageLayout);
+        commitSelected(candidate.getText());
     }
 
     private void commitSelected(CharSequence text) {
