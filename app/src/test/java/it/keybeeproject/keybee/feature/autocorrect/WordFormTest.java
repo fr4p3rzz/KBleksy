@@ -21,6 +21,15 @@ public class WordFormTest {
     }
 
     @Test
+    public void findsWordStartBeforeCursor() {
+        assertEquals(5, WordForm.findWordStart("ciao abbandon"));
+        assertEquals(6, WordForm.findWordStart("detto l'amic"));
+        assertEquals(0, WordForm.findWordStart("perché"));
+        assertEquals(5, WordForm.findWordStart("ciao "));
+        assertEquals(0, WordForm.findWordStart(""));
+    }
+
+    @Test
     public void matchesTypedCase() {
         assertEquals("perché", WordForm.matchCase("perche", "perché"));
         assertEquals("Perché", WordForm.matchCase("Perche", "perché"));

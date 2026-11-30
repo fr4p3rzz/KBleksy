@@ -104,6 +104,31 @@ public final class AutoCorrector {
         touchTrail.record(position, keyCenter[0], keyCenter[1]);
     }
 
+    public String resumeWord(InputConnection inputConnection, char keyCode) {
+        if (!isInputTracked || inputConnection == null || !KeyLayout.isTextKey(keyCode)) {
+            return null;
+        }
+        CharSequence textAfterCursor = inputConnection.getTextAfterCursor(1, 0);
+        if (textAfterCursor == null || textAfterCursor.length() > 0 && WordForm.isWordChar(textAfterCursor.charAt(0))) {
+            return null;
+        }
+        CharSequence textBeforeCursor = inputConnection.getTextBeforeCursor(WordForm.MAX_USER_WORD_LENGTH, 0);
+        if (textBeforeCursor == null) {
+            return null;
+        }
+        int wordStart = WordForm.findWordStart(textBeforeCursor);
+        if (wordStart == textBeforeCursor.length() || wordStart == 0 && textBeforeCursor.length() == WordForm.MAX_USER_WORD_LENGTH) {
+            return null;
+        }
+        String word = textBeforeCursor.subSequence(wordStart, textBeforeCursor.length()).toString();
+        keyLayout = null;
+        if (!recordKeyCenters(word)) {
+            return null;
+        }
+        learningSignals.onEdited();
+        return word;
+    }
+
     public ArrayList<String> suggest(String typedText, int languageLayout) {
         ArrayList<String> suggestions = new ArrayList<>();
         for (String candidate : decode(typedText, getLanguageModel(languageLayout)).getCandidates()) {
@@ -235,6 +260,25 @@ public final class AutoCorrector {
             return null;
         }
         return new KeyLayout(letters, centerX, centerY, keyWidth);
+    }
+
+    private boolean recordKeyCenters(String word) {
+        KeyLayout layout = getKeyLayout();
+        if (layout == null) {
+            return false;
+        }
+        for (int i = 0; i < word.length(); i++) {
+            if (word.charAt(i) == WordForm.APOSTROPHE) {
+                touchTrail.record(i, Float.NaN, Float.NaN);
+                continue;
+            }
+            int key = layout.findKey(word.charAt(i));
+            if (key == KeyLayout.NO_KEY) {
+                return false;
+            }
+            touchTrail.record(i, layout.getCenterX(key), layout.getCenterY(key));
+        }
+        return true;
     }
 
     private void locateCenter(ButtonHexagon button) {

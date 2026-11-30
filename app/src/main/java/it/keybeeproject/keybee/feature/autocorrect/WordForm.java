@@ -35,6 +35,18 @@ public final class WordForm {
         return decomposed.charAt(0);
     }
 
+    public static boolean isWordChar(char character) {
+        return Character.isLetter(character) || character == APOSTROPHE;
+    }
+
+    public static int findWordStart(CharSequence text) {
+        int wordStart = text.length();
+        while (wordStart > 0 && isWordChar(text.charAt(wordStart - 1))) {
+            wordStart--;
+        }
+        return wordStart;
+    }
+
     public static int findWordEnd(String text) {
         int wordEnd = text.length();
         while (wordEnd > 0 && !Character.isLetter(text.charAt(wordEnd - 1))) {
@@ -73,10 +85,11 @@ public final class WordForm {
         boolean hasLetter = false;
         for (int i = 0; i < word.length(); i++) {
             char character = word.charAt(i);
+            if (!isWordChar(character)) {
+                return null;
+            }
             if (Character.isLetter(character)) {
                 hasLetter = true;
-            } else if (character != APOSTROPHE) {
-                return null;
             }
         }
         if (!hasLetter) {
