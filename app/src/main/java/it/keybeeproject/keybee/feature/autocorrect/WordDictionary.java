@@ -7,9 +7,11 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public final class WordDictionary {
@@ -21,15 +23,15 @@ public final class WordDictionary {
     private static final float ZIPF_SCALE = 100f;
 
     private final Map<Integer, List<Entry>> entriesByTapCount;
-    private final Map<String, Float> zipfByWord;
+    private final Map<String, Entry> entriesByWord;
 
-    private WordDictionary(Map<Integer, List<Entry>> entriesByTapCount, Map<String, Float> zipfByWord) {
+    private WordDictionary(Map<Integer, List<Entry>> entriesByTapCount, Map<String, Entry> entriesByWord) {
         this.entriesByTapCount = entriesByTapCount;
-        this.zipfByWord = zipfByWord;
+        this.entriesByWord = entriesByWord;
     }
 
     public static WordDictionary empty() {
-        return new WordDictionary(Collections.<Integer, List<Entry>>emptyMap(), Collections.<String, Float>emptyMap());
+        return new WordDictionary(Collections.<Integer, List<Entry>>emptyMap(), Collections.<String, Entry>emptyMap());
     }
 
     public static WordDictionary load(AssetManager assets, String path) {
@@ -47,7 +49,7 @@ public final class WordDictionary {
 
     public static WordDictionary parse(List<String> lines) {
         Map<Integer, List<Entry>> entriesByTapCount = new HashMap<>();
-        Map<String, Float> zipfByWord = new HashMap<>();
+        Map<String, Entry> entriesByWord = new HashMap<>();
         for (String line : lines) {
             String[] fields = line.split(FIELD_SEPARATOR);
             if (fields.length != FIELD_COUNT || fields[0].isEmpty()) {
@@ -59,20 +61,37 @@ public final class WordDictionary {
             } catch (NumberFormatException e) {
                 continue;
             }
-            String word = fields[0];
-            if (zipfByWord.containsKey(word)) {
-                continue;
-            }
-            zipfByWord.put(word, zipf);
-            int tapCount = countTaps(word);
-            List<Entry> entries = entriesByTapCount.get(tapCount);
-            if (entries == null) {
-                entries = new ArrayList<>();
-                entriesByTapCount.put(tapCount, entries);
-            }
-            entries.add(new Entry(word, zipf));
+            addEntry(entriesByTapCount, entriesByWord, fields[0], zipf);
         }
-        return new WordDictionary(entriesByTapCount, zipfByWord);
+        return new WordDictionary(entriesByTapCount, entriesByWord);
+    }
+
+    public static WordDictionary fromWords(Collection<String> words, float zipf) {
+        Map<Integer, List<Entry>> entriesByTapCount = new HashMap<>();
+        Map<String, Entry> entriesByWord = new HashMap<>();
+        for (String word : words) {
+            if (!word.isEmpty()) {
+                addEntry(entriesByTapCount, entriesByWord, word, zipf);
+            }
+        }
+        return new WordDictionary(entriesByTapCount, entriesByWord);
+    }
+
+    private static void addEntry(Map<Integer, List<Entry>> entriesByTapCount, Map<String, Entry> entriesByWord,
+                                 String word, float zipf) {
+        String key = word.toLowerCase(Locale.ROOT);
+        if (entriesByWord.containsKey(key)) {
+            return;
+        }
+        Entry entry = new Entry(word, zipf);
+        entriesByWord.put(key, entry);
+        int tapCount = countTaps(word);
+        List<Entry> entries = entriesByTapCount.get(tapCount);
+        if (entries == null) {
+            entries = new ArrayList<>();
+            entriesByTapCount.put(tapCount, entries);
+        }
+        entries.add(entry);
     }
 
     public static int countTaps(String word) {
@@ -94,15 +113,23 @@ public final class WordDictionary {
     }
 
     public boolean contains(String word) {
-        return zipfByWord.containsKey(word);
+        return entriesByWord.containsKey(word.toLowerCase(Locale.ROOT));
     }
 
     public float getZipf(String word) {
-        Float zipf = zipfByWord.get(word);
-        if (zipf == null) {
+        Entry entry = entriesByWord.get(word.toLowerCase(Locale.ROOT));
+        if (entry == null) {
             return 0f;
         }
-        return zipf;
+        return entry.getZipf();
+    }
+
+    public String getSpelling(String word) {
+        Entry entry = entriesByWord.get(word.toLowerCase(Locale.ROOT));
+        if (entry == null) {
+            return null;
+        }
+        return entry.getWord();
     }
 
     public static final class Entry {

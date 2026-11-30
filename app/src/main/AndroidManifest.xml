@@ -48,6 +48,10 @@
             android:label="@string/discover_new_way">
         </activity>
         <activity
+            android:name=".activity.PersonalDictionaryActivity"
+            android:label="@string/personal_dictionary">
+        </activity>
+        <activity
             android:name=".activity.ThemeMarketActivity"
             android:label="@string/keybee_theme_market">
         </activity>

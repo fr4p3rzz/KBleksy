@@ -43,6 +43,8 @@ import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
 import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
+import it.keybeeproject.keybee.feature.autocorrect.LearningStore;
+import it.keybeeproject.keybee.feature.autocorrect.PersonalDictionary;
 import it.keybeeproject.keybee.feature.autocorrect.SuggestionPolicy;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
@@ -227,7 +229,7 @@ public class KeyboardService extends InputMethodService implements
                 R.drawable.ic_emoji_place, R.drawable.ic_emoji_hobbies, R.drawable.ic_emoji_flag};
 
         if (autoCorrector == null) {
-            autoCorrector = new AutoCorrector(getAssets());
+            autoCorrector = new AutoCorrector(this);
         }
         autoCorrector.setButtons(arrButtons);
         textServicesManager = (TextServicesManager) getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
@@ -427,6 +429,7 @@ public class KeyboardService extends InputMethodService implements
         textCandidate1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                autoCorrector.onSuggestionPicked(textCandidate1.getText().toString(), currentLanguageLayout);
                 commitSelected(textCandidate1.getText());
             }
         });
@@ -434,6 +437,7 @@ public class KeyboardService extends InputMethodService implements
         textCandidate2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                autoCorrector.onSuggestionPicked(textCandidate2.getText().toString(), currentLanguageLayout);
                 commitSelected(textCandidate2.getText());
             }
         });
@@ -441,6 +445,7 @@ public class KeyboardService extends InputMethodService implements
         textCandidate3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                autoCorrector.onSuggestionPicked(textCandidate3.getText().toString(), currentLanguageLayout);
                 commitSelected(textCandidate3.getText());
             }
         });
@@ -532,7 +537,6 @@ public class KeyboardService extends InputMethodService implements
         ArrayList<Theme> arrListTheme = Theme.getThemes();
         currentTheme = arrListTheme.get(PrefData.getIntPrefs(this, PrefData.KEY_SELECTED_THEME_POSITION));
     }
-
     private void setEmojiViewVisible(boolean visible) {
         if (visible) {
             pagerEmoji.setCurrentItem(0, false);
@@ -1502,6 +1506,14 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String preference) {
+        if (PersonalDictionary.isPreferenceKey(preference)) {
+            autoCorrector.invalidatePersonalWords();
+            return;
+        }
+        if (LearningStore.isPreferenceKey(preference)) {
+            autoCorrector.invalidateLearnedWeights();
+            return;
+        }
         switch (preference) {
             case PrefData.KEY_IS_TOP_GAP_FILL:
                 setUpKeyboard();

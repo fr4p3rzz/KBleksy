@@ -11,6 +11,7 @@ public final class TouchDecoder {
     private static final float LN_10 = (float) Math.log(10);
     private static final float UNKNOWN_WORD_ZIPF = 1f;
     private static final float SAME_KEYS_MARGIN = 1f;
+    private static final float ELISION_PENALTY = 1.3f;
     private static final float KNOWN_WORD_MARGIN = 3f;
     private static final float UNKNOWN_WORD_MARGIN = 0.5f;
     private static final int CANDIDATE_COUNT = 3;
@@ -18,8 +19,9 @@ public final class TouchDecoder {
     private TouchDecoder() {
     }
 
-    public static DecodeResult decode(String typedWord, float[] touchX, float[] touchY,
-                                      KeyLayout layout, WordDictionary dictionary) {
+    public static DecodeResult decode(String typedWord, float[] touchX, float[] touchY, KeyLayout layout,
+                                      ElisionRules elisionRules, LearnedWeights learnedWeights,
+                                      WordDictionary... dictionaries) {
         String typed = typedWord.toLowerCase(Locale.ROOT);
         int tapCount = touchX.length;
         if (tapCount == 0 || touchY.length != tapCount || WordDictionary.countTaps(typed) != tapCount) {
@@ -31,47 +33,120 @@ public final class TouchDecoder {
         }
         float spread = TOUCH_SPREAD * layout.getKeyWidth();
         float distanceWeight = 1f / (2f * spread * spread * LN_10);
-        boolean isTypedKnown = dictionary.contains(typed);
-        float typedScore = scoreTouches(typed, touchX, touchY, layout, distanceWeight)
-                + (isTypedKnown ? dictionary.getZipf(typed) : UNKNOWN_WORD_ZIPF);
+        boolean isTypedKnown = false;
+        float typedZipf = UNKNOWN_WORD_ZIPF;
+        for (WordDictionary dictionary : dictionaries) {
+            if (dictionary.contains(typed)) {
+                isTypedKnown = true;
+                typedZipf = Math.max(typedZipf, dictionary.getZipf(typed));
+            }
+        }
+        typedZipf += learnedWeights.get(typed);
+        float typedSpatial = scoreTouches(typed, touchX, touchY, layout, distanceWeight);
 
         String[] bestWords = new String[CANDIDATE_COUNT];
         float[] bestScores = new float[CANDIDATE_COUNT];
         Arrays.fill(bestScores, Float.NEGATIVE_INFINITY);
-        for (WordDictionary.Entry entry : dictionary.getEntries(tapCount)) {
-            float score = scoreTouches(entry.getWord(), touchX, touchY, layout, distanceWeight) + entry.getZipf();
-            if (score > bestScores[CANDIDATE_COUNT - 1]) {
-                insertCandidate(bestWords, bestScores, entry.getWord(), score);
+        String sameKeysWord = null;
+        float sameKeysZipf = Float.NEGATIVE_INFINITY;
+        for (WordDictionary dictionary : dictionaries) {
+            for (WordDictionary.Entry entry : dictionary.getEntries(tapCount)) {
+                String word = entry.getWord();
+                float zipf = entry.getZipf() + learnedWeights.get(word);
+                float score = scoreTouches(word, touchX, touchY, layout, distanceWeight) + zipf;
+                if (score > bestScores[CANDIDATE_COUNT - 1]) {
+                    insertCandidate(bestWords, bestScores, word, score);
+                }
+                if (zipf > sameKeysZipf && !word.equalsIgnoreCase(typed) && hasKeys(word, typedKeys, layout)) {
+                    sameKeysWord = word;
+                    sameKeysZipf = zipf;
+                }
             }
+        }
+        for (String form : elisionRules.expand(typed)) {
+            float zipf = findZipf(ElisionRules.getElidedWord(form), dictionaries) - ELISION_PENALTY
+                    + learnedWeights.get(form);
+            if (Float.isNaN(zipf)) {
+                continue;
+            }
+            if (typedSpatial + zipf > bestScores[CANDIDATE_COUNT - 1]) {
+                insertCandidate(bestWords, bestScores, form, typedSpatial + zipf);
+            }
+            if (zipf > sameKeysZipf) {
+                sameKeysWord = form;
+                sameKeysZipf = zipf;
+            }
+        }
+
+        String correction;
+        String typedSpelling = findSpelling(typed, dictionaries);
+        if (sameKeysWord != null && sameKeysZipf - typedZipf >= SAME_KEYS_MARGIN) {
+            correction = sameKeysWord;
+        } else if (typedWord.equals(typed) && typedSpelling != null && !typedSpelling.equals(typed)) {
+            correction = typedSpelling;
+        } else {
+            correction = chooseNeighbourCorrection(typed, typedKeys, typedSpatial + typedZipf, isTypedKnown,
+                    bestWords[0], bestScores[0], layout);
         }
 
         List<String> candidates = new ArrayList<>();
+        if (correction != null) {
+            candidates.add(correction);
+        }
         for (String word : bestWords) {
-            if (word != null) {
+            if (word != null && candidates.size() < CANDIDATE_COUNT && !word.equalsIgnoreCase(correction)) {
                 candidates.add(word);
             }
         }
-        return new DecodeResult(candidates, chooseCorrection(typed, typedKeys, typedScore, isTypedKnown,
-                bestWords[0], bestScores[0], layout));
+        return new DecodeResult(candidates, correction);
     }
 
-    private static String chooseCorrection(String typed, int[] typedKeys, float typedScore, boolean isTypedKnown,
-                                           String bestWord, float bestScore, KeyLayout layout) {
-        if (bestWord == null || bestWord.equals(typed)) {
+    private static String chooseNeighbourCorrection(String typed, int[] typedKeys, float typedScore,
+                                                    boolean isTypedKnown, String bestWord, float bestScore,
+                                                    KeyLayout layout) {
+        if (bestWord == null || bestWord.equalsIgnoreCase(typed) || hasKeys(bestWord, typedKeys, layout)) {
             return null;
         }
-        float margin;
-        if (Arrays.equals(typedKeys, findKeys(bestWord, layout, typedKeys.length))) {
-            margin = SAME_KEYS_MARGIN;
-        } else if (isTypedKnown) {
-            margin = KNOWN_WORD_MARGIN;
-        } else {
-            margin = UNKNOWN_WORD_MARGIN;
-        }
+        float margin = isTypedKnown ? KNOWN_WORD_MARGIN : UNKNOWN_WORD_MARGIN;
         if (bestScore - typedScore < margin) {
             return null;
         }
         return bestWord;
+    }
+
+    private static String findSpelling(String word, WordDictionary[] dictionaries) {
+        for (WordDictionary dictionary : dictionaries) {
+            String spelling = dictionary.getSpelling(word);
+            if (spelling != null) {
+                return spelling;
+            }
+        }
+        return null;
+    }
+
+    private static float findZipf(String word, WordDictionary[] dictionaries) {
+        float zipf = Float.NaN;
+        for (WordDictionary dictionary : dictionaries) {
+            if (dictionary.contains(word) && (Float.isNaN(zipf) || dictionary.getZipf(word) > zipf)) {
+                zipf = dictionary.getZipf(word);
+            }
+        }
+        return zipf;
+    }
+
+    private static boolean hasKeys(String word, int[] keys, KeyLayout layout) {
+        int tap = 0;
+        for (int i = 0; i < word.length(); i++) {
+            char letter = word.charAt(i);
+            if (letter == WordDictionary.APOSTROPHE) {
+                continue;
+            }
+            if (tap == keys.length || layout.findKey(letter) != keys[tap]) {
+                return false;
+            }
+            tap++;
+        }
+        return tap == keys.length;
     }
 
     private static float scoreTouches(String word, float[] touchX, float[] touchY, KeyLayout layout,
@@ -117,6 +192,13 @@ public final class TouchDecoder {
     }
 
     private static void insertCandidate(String[] bestWords, float[] bestScores, String word, float score) {
+        int existing = indexOfIgnoreCase(bestWords, word);
+        if (existing >= 0) {
+            if (score <= bestScores[existing]) {
+                return;
+            }
+            removeCandidate(bestWords, bestScores, existing);
+        }
         int position = CANDIDATE_COUNT - 1;
         while (position > 0 && score > bestScores[position - 1]) {
             bestWords[position] = bestWords[position - 1];
@@ -125,5 +207,23 @@ public final class TouchDecoder {
         }
         bestWords[position] = word;
         bestScores[position] = score;
+    }
+
+    private static int indexOfIgnoreCase(String[] words, String word) {
+        for (int i = 0; i < words.length; i++) {
+            if (word.equalsIgnoreCase(words[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static void removeCandidate(String[] bestWords, float[] bestScores, int index) {
+        for (int i = index; i < CANDIDATE_COUNT - 1; i++) {
+            bestWords[i] = bestWords[i + 1];
+            bestScores[i] = bestScores[i + 1];
+        }
+        bestWords[CANDIDATE_COUNT - 1] = null;
+        bestScores[CANDIDATE_COUNT - 1] = Float.NEGATIVE_INFINITY;
     }
 }

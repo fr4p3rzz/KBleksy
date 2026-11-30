@@ -4,7 +4,7 @@ and	741
 of	740
 a	736
 in	727
-i	709
+I	709
 is	707
 for	701
 that	701
@@ -71,7 +71,7 @@ also	619
 them	619
 now	618
 other	616
-i'm	615
+I'm	615
 its	614
 our	614
 than	613
@@ -173,9 +173,9 @@ does	574
 own	574
 things	574
 under	573
+I've	572
 during	572
 game	572
-i've	572
 thing	572
 give	571
 house	571
@@ -341,11 +341,11 @@ least	544
 means	544
 news	544
 within	544
+I'll	543
 able	543
 book	543
 early	543
 friends	543
-i'll	543
 information	543
 local	543
 oh	543
@@ -418,10 +418,10 @@ saying	537
 understand	537
 yeah	537
 york	537
+I'd	536
 class	536
 close	536
 comes	536
-i'd	536
 idea	536
 international	536
 looks	536
