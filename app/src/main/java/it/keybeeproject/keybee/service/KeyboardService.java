@@ -88,7 +88,7 @@ public class KeyboardService extends InputMethodService implements
     private Runnable runnableRepeatClick;
     private StringBuilder composing = new StringBuilder();
     private SpellCheckerSession spellCheckerSession;
-    private final AutoCorrector autoCorrector = new AutoCorrector();
+    private AutoCorrector autoCorrector;
     private TextServicesManager textServicesManager;
     private Theme currentTheme;
 
@@ -226,6 +226,7 @@ public class KeyboardService extends InputMethodService implements
         arrImgEmojiCatVectors = new Integer[]{R.drawable.ic_emoji_smilies, R.drawable.ic_emoji_people,R.drawable.ic_emoji_nature,
                 R.drawable.ic_emoji_place, R.drawable.ic_emoji_hobbies, R.drawable.ic_emoji_flag};
 
+        autoCorrector = new AutoCorrector(getAssets());
         textServicesManager = (TextServicesManager) getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
         spellCheckerSession = textServicesManager.newSpellCheckerSession(null, null, this, true);
 
@@ -626,7 +627,7 @@ public class KeyboardService extends InputMethodService implements
 
     private void commitOnSeparator() {
         if (isTextSuggestionEnabled) {
-            String correction = isAutoCorrectEnabled ? autoCorrector.correct(composing.toString()) : null;
+            String correction = isAutoCorrectEnabled ? autoCorrector.correct(composing.toString(), currentLanguageLayout) : null;
             if (correction != null) {
                 commitSelected(correction);
                 return;
