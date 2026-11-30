@@ -35,6 +35,7 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
     private ListView listWords;
     private Button buttonAddWord;
     private Button buttonResetLearning;
+    private Button buttonDeleteAllData;
     private ArrayAdapter<String> adapterWords;
     private int languageLayout;
 
@@ -62,6 +63,7 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
         listWords = findViewById(R.id.list_words);
         buttonAddWord = findViewById(R.id.button_addWord);
         buttonResetLearning = findViewById(R.id.button_resetLearning);
+        buttonDeleteAllData = findViewById(R.id.button_deleteAllData);
     }
 
     private void initGlobal() {
@@ -122,6 +124,28 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
                 showResetLearningDialog();
             }
         });
+
+        buttonDeleteAllData.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showDeleteAllDataDialog();
+            }
+        });
+    }
+
+    private void showDeleteAllDataDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.delete_all_data)
+                .setMessage(R.string.delete_all_data_message)
+                .setPositiveButton(R.string.delete, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        UserWordStore.clearAll(PersonalDictionaryActivity.this);
+                        loadWords();
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
     }
 
     private void showResetLearningDialog() {
@@ -202,10 +226,10 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
         }
         if (originalWord != null) {
             updatedWords.remove(originalWord);
-            UserWordStore.forget(this, languageLayout, originalWord);
+            UserWordStore.removeWeight(this, languageLayout, originalWord);
         }
         updatedWords.add(word);
-        UserWordStore.setWeight(this, languageLayout, word, 0f);
+        UserWordStore.removeWeight(this, languageLayout, word);
         UserWordStore.saveWords(this, languageLayout, updatedWords);
         loadWords();
         return true;
@@ -214,7 +238,7 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
     private void deleteWord(String word) {
         ArrayList<String> updatedWords = UserWordStore.loadWords(this, languageLayout);
         updatedWords.remove(word);
-        UserWordStore.forget(this, languageLayout, word);
+        UserWordStore.removeWeight(this, languageLayout, word);
         UserWordStore.saveWords(this, languageLayout, updatedWords);
         loadWords();
     }

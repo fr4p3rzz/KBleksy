@@ -54,4 +54,13 @@ public class LearnedWeightsTest {
         assertTrue(weights.toMap().size() <= EngineWeights.MAX_LEARNED_WORDS);
         assertEquals(2f, weights.get("forte"), DELTA);
     }
+
+    @Test
+    public void removesWordWithoutTrace() {
+        LearnedWeights weights = new LearnedWeights();
+        weights.add("Peruzzi", 2f);
+        weights.remove("PERUZZI");
+        assertTrue(weights.toMap().isEmpty());
+        assertEquals(0f, weights.get("peruzzi"), DELTA);
+    }
 }

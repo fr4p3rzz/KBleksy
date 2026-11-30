@@ -51,8 +51,8 @@ public class LearningSignalsTest {
         assertEquals("cera", signals.getRevertibleOriginal());
         List<LearningSignals.WeightChange> changes = signals.onReverted();
         assertEquals(2, changes.size());
-        assertChange(changes.get(0), "c'era", -EngineWeights.REVERT_WEIGHT);
-        assertChange(changes.get(1), "cera", EngineWeights.REVERT_WEIGHT);
+        assertChange(changes.get(0), "c'era", -EngineWeights.REVERT_REJECT_WEIGHT);
+        assertChange(changes.get(1), "cera", EngineWeights.REVERT_KEEP_WEIGHT);
         assertNull(signals.getRevertibleCorrection());
         assertTrue(signals.onWordStarted().isEmpty());
     }
@@ -81,5 +81,11 @@ public class LearningSignalsTest {
         signals.onCorrected("cera", "c'era");
         signals.onKept("ciao", true);
         assertNull(signals.getRevertibleOriginal());
+    }
+
+    @Test
+    public void singleRevertDoesNotPromoteWord() {
+        assertTrue(EngineWeights.REVERT_KEEP_WEIGHT < EngineWeights.PROMOTION_WEIGHT);
+        assertTrue(EngineWeights.REVERT_KEEP_WEIGHT + EngineWeights.COMMIT_WEIGHT >= EngineWeights.PROMOTION_WEIGHT);
     }
 }

@@ -52,18 +52,18 @@ public final class UserWordStore {
         return json;
     }
 
-    public static void setWeight(Context context, int languageLayout, String word, float weight) {
+    public static void removeWeight(Context context, int languageLayout, String word) {
         LearnedWeights weights = weightsFromJson(readWeightsJson(context, languageLayout));
-        weights.set(word, weight);
+        weights.remove(word);
         saveWeights(context, languageLayout, weights);
-    }
-
-    public static void forget(Context context, int languageLayout, String word) {
-        setWeight(context, languageLayout, word, EngineWeights.MIN_LEARNED_WEIGHT);
     }
 
     public static void clearWeights(Context context, int languageLayout) {
         write(context, WEIGHTS_PREFIX, languageLayout, "");
+    }
+
+    public static void clearAll(Context context) {
+        preferences(context).edit().clear().apply();
     }
 
     public static ArrayList<String> wordsFromJson(String json) {
