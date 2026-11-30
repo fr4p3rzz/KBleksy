@@ -75,16 +75,6 @@ public final class CorrectionTable {
         if (replacement == null) {
             return null;
         }
-        return typedWord.substring(0, wordStart) + matchCase(word, replacement) + typedWord.substring(wordEnd);
-    }
-
-    private static String matchCase(String word, String replacement) {
-        if (word.length() > 1 && word.equals(word.toUpperCase(Locale.ROOT))) {
-            return replacement.toUpperCase(Locale.ROOT);
-        }
-        if (Character.isUpperCase(word.charAt(0))) {
-            return Character.toUpperCase(replacement.charAt(0)) + replacement.substring(1);
-        }
-        return replacement;
+        return typedWord.substring(0, wordStart) + WordCase.match(word, replacement) + typedWord.substring(wordEnd);
     }
 }

@@ -2,27 +2,35 @@ package it.keybeeproject.keybee.feature.autocorrect;
 
 import android.content.res.AssetManager;
 import android.view.inputmethod.InputConnection;
-import android.view.textservice.SentenceSuggestionsInfo;
-import android.view.textservice.SuggestionsInfo;
-import android.view.textservice.TextInfo;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import it.keybeeproject.keybee.utility.PrefData;
+import it.keybeeproject.keybee.view.ButtonHexagon;
 
 public final class AutoCorrector {
 
-    private static final int NO_COOKIE = 0;
     private static final int SEPARATOR_LENGTH = 1;
     private static final String RULES_DIRECTORY = "autocorrect/";
-    private static final String RULES_EXTENSION = ".txt";
+    private static final String DICTIONARY_DIRECTORY = "dictionary/";
+    private static final String DATA_EXTENSION = ".txt";
+    private static final float HALF = 0.5f;
 
     private final AssetManager assets;
     private final Map<Integer, CorrectionTable> correctionTables = new HashMap<>();
-    private int requestSequence;
-    private String requestedWord;
-    private SpellCheckResult lastResult;
+    private final Map<Integer, WordDictionary> dictionaries = new ConcurrentHashMap<>();
+    private final Set<Integer> requestedDictionaries = new HashSet<>();
+    private final TouchTrail touchTrail = new TouchTrail();
+    private ButtonHexagon[] buttons;
+    private KeyLayout keyLayout;
+    private ButtonHexagon touchDownButton;
+    private float touchDownX;
+    private float touchDownY;
     private String revertibleOriginal;
     private String revertibleCorrection;
 
@@ -30,25 +38,39 @@ public final class AutoCorrector {
         this.assets = assets;
     }
 
-    public TextInfo createRequest(String word) {
-        requestSequence++;
-        requestedWord = word;
-        return new TextInfo(word, NO_COOKIE, requestSequence);
+    public void setButtons(ButtonHexagon[] buttons) {
+        this.buttons = buttons;
+        invalidateKeyLayout();
     }
 
-    public void onSentenceResults(SentenceSuggestionsInfo[] results) {
-        if (results == null || results.length != 1 || results[0] == null) {
+    public void invalidateKeyLayout() {
+        keyLayout = null;
+    }
+
+    public void onTouchDown(ButtonHexagon button, float x, float y) {
+        touchDownButton = button;
+        touchDownX = x;
+        touchDownY = y;
+    }
+
+    public void recordTouch(int position, ButtonHexagon button) {
+        if (button == touchDownButton) {
+            touchTrail.record(position, touchDownX, touchDownY);
+            touchDownButton = null;
             return;
         }
-        SentenceSuggestionsInfo sentenceSuggestionsInfo = results[0];
-        if (sentenceSuggestionsInfo.getSuggestionsCount() != 1) {
-            return;
+        touchTrail.record(position, getCenterX(button), getCenterY(button));
+    }
+
+    public ArrayList<String> suggest(String typedWord, int languageLayout) {
+        ArrayList<String> suggestions = new ArrayList<>();
+        int wordEnd = findWordEnd(typedWord);
+        String word = typedWord.substring(0, wordEnd);
+        String suffix = typedWord.substring(wordEnd);
+        for (String candidate : decode(word, languageLayout).getCandidates()) {
+            suggestions.add(WordCase.match(word, candidate) + suffix);
         }
-        SuggestionsInfo suggestionsInfo = sentenceSuggestionsInfo.getSuggestionsInfoAt(0);
-        if (suggestionsInfo == null || suggestionsInfo.getSequence() != requestSequence) {
-            return;
-        }
-        lastResult = SpellCheckResult.from(requestedWord, suggestionsInfo);
+        return suggestions;
     }
 
     public String correct(String typedWord, int languageLayout) {
@@ -67,10 +89,102 @@ public final class AutoCorrector {
         if (tableCorrection != null) {
             return tableCorrection;
         }
-        if (lastResult == null) {
+        int wordEnd = findWordEnd(typedWord);
+        String word = typedWord.substring(0, wordEnd);
+        String decodedCorrection = decode(word, languageLayout).getCorrection();
+        if (decodedCorrection == null) {
             return null;
         }
-        return lastResult.getCorrectionFor(typedWord);
+        return WordCase.match(word, decodedCorrection) + typedWord.substring(wordEnd);
+    }
+
+    private DecodeResult decode(String word, int languageLayout) {
+        if (word.isEmpty()) {
+            return DecodeResult.empty();
+        }
+        WordDictionary dictionary = getDictionary(languageLayout);
+        KeyLayout layout = getKeyLayout();
+        if (dictionary == null || layout == null) {
+            return DecodeResult.empty();
+        }
+        float[][] touches = touchTrail.getTouches(word);
+        if (touches == null) {
+            return DecodeResult.empty();
+        }
+        return TouchDecoder.decode(word, touches[0], touches[1], layout, dictionary);
+    }
+
+    private static int findWordEnd(String typedWord) {
+        int wordEnd = typedWord.length();
+        while (wordEnd > 0 && !Character.isLetter(typedWord.charAt(wordEnd - 1))) {
+            wordEnd--;
+        }
+        return wordEnd;
+    }
+
+    private WordDictionary getDictionary(final int languageLayout) {
+        WordDictionary dictionary = dictionaries.get(languageLayout);
+        if (dictionary != null) {
+            return dictionary;
+        }
+        final String languageCode = getLanguageCode(languageLayout);
+        if (languageCode == null || !requestedDictionaries.add(languageLayout)) {
+            return null;
+        }
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                dictionaries.put(languageLayout,
+                        WordDictionary.load(assets, DICTIONARY_DIRECTORY + languageCode + DATA_EXTENSION));
+            }
+        }).start();
+        return null;
+    }
+
+    private KeyLayout getKeyLayout() {
+        if (keyLayout == null) {
+            keyLayout = createKeyLayout();
+        }
+        return keyLayout;
+    }
+
+    private KeyLayout createKeyLayout() {
+        if (buttons == null) {
+            return null;
+        }
+        int letterCount = 0;
+        for (ButtonHexagon button : buttons) {
+            if (Character.isLetter(button.getKeyCode())) {
+                letterCount++;
+            }
+        }
+        char[] letters = new char[letterCount];
+        float[] centerX = new float[letterCount];
+        float[] centerY = new float[letterCount];
+        float keyWidth = 0f;
+        int key = 0;
+        for (ButtonHexagon button : buttons) {
+            if (!Character.isLetter(button.getKeyCode())) {
+                continue;
+            }
+            letters[key] = button.getKeyCode();
+            centerX[key] = getCenterX(button);
+            centerY[key] = getCenterY(button);
+            keyWidth = Math.max(keyWidth, button.getWidth());
+            key++;
+        }
+        if (letterCount == 0 || keyWidth <= 0f) {
+            return null;
+        }
+        return new KeyLayout(letters, centerX, centerY, keyWidth);
+    }
+
+    private static float getCenterX(ButtonHexagon button) {
+        return button.getX() + button.getWidth() * HALF;
+    }
+
+    private static float getCenterY(ButtonHexagon button) {
+        return button.getY() + button.getHeight() * HALF;
     }
 
     private CorrectionTable getCorrectionTable(int languageLayout) {
@@ -87,7 +201,7 @@ public final class AutoCorrector {
         if (languageCode == null) {
             return CorrectionTable.empty();
         }
-        return CorrectionTable.load(assets, RULES_DIRECTORY + languageCode + RULES_EXTENSION);
+        return CorrectionTable.load(assets, RULES_DIRECTORY + languageCode + DATA_EXTENSION);
     }
 
     private static String getLanguageCode(int languageLayout) {

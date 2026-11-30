@@ -138,7 +138,7 @@
     <string name="text_suggestion">Text suggestion</string>
     <string name="text_suggestion_intro">Suggest words while typing</string>
     <string name="auto_correct">Autocorrect</string>
-    <string name="auto_correct_intro">Fix typos when a word is completed. Requires text suggestion and a system spell checker</string>
+    <string name="auto_correct_intro">Fix typos when a word is completed. Requires text suggestion</string>
     <string name="text_autoCapitalization_intro">Disable uppercase on first letter</string>
     <string name="text_autoCapitalization">Autocapitalization</string>
     <string name="auto_correction">Auto correction</string>

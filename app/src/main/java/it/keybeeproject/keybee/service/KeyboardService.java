@@ -226,7 +226,10 @@ public class KeyboardService extends InputMethodService implements
         arrImgEmojiCatVectors = new Integer[]{R.drawable.ic_emoji_smilies, R.drawable.ic_emoji_people,R.drawable.ic_emoji_nature,
                 R.drawable.ic_emoji_place, R.drawable.ic_emoji_hobbies, R.drawable.ic_emoji_flag};
 
-        autoCorrector = new AutoCorrector(getAssets());
+        if (autoCorrector == null) {
+            autoCorrector = new AutoCorrector(getAssets());
+        }
+        autoCorrector.setButtons(arrButtons);
         textServicesManager = (TextServicesManager) getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
         spellCheckerSession = textServicesManager.newSpellCheckerSession(null, null, this, true);
 
@@ -298,6 +301,7 @@ public class KeyboardService extends InputMethodService implements
 
             @Override
             public void onPopUpLetterSelection(char keyCode) {
+                autoCorrector.recordTouch(composing.length(), arrButtons[lastDownId]);
                 onClickLetter(keyCode);
             }
         };
@@ -347,6 +351,7 @@ public class KeyboardService extends InputMethodService implements
                                     isActionDownCalled = true;
                                     arrButtons[i].onTouch(motionEvent);
                                     lastDownId = i;
+                                    autoCorrector.onTouchDown(arrButtons[i], motionEvent.getX(), motionEvent.getY());
                                     break;
                                 }
                             }
@@ -617,6 +622,7 @@ public class KeyboardService extends InputMethodService implements
                 case KEYCODE_ALIGNMENT:
                     break;
                 default:
+                    autoCorrector.recordTouch(composing.length(), buttonHexagon);
                     onClickLetter(buttonHexagon.getKeyCode());
             }
             PrefData.setIntPrefs(getApplicationContext(), PrefData.KEY_TYPE, currentLayout);
@@ -903,6 +909,7 @@ public class KeyboardService extends InputMethodService implements
     }
 
     private void updateLayoutText() {
+        autoCorrector.invalidateKeyLayout();
         for (int buttonPosition = 0; buttonPosition < arrButtons.length; buttonPosition++) {
             setButtonText(buttonPosition);
         }
@@ -1457,7 +1464,7 @@ public class KeyboardService extends InputMethodService implements
         } else {
                 composing.append(code);
                 inputConnection.setComposingText(composing, 1);
-                findSuggestions();
+                setSuggestions(autoCorrector.suggest(composing.toString(), currentLanguageLayout));
 
         }
 
@@ -1477,7 +1484,7 @@ public class KeyboardService extends InputMethodService implements
         if (spellCheckerSession != null) {
             if (isSentenceSpellCheckSupported()) {
                 // getSentenceSuggestions works on JB or later.
-                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{autoCorrector.createRequest(composing.toString())}, 3);
+                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{new TextInfo(composing.toString())}, 3);
             } else {
                 // getSuggestions() is a deprecated API.
                 // It is recommended for an application running on Jelly Bean or later
@@ -1804,7 +1811,6 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onGetSentenceSuggestions(SentenceSuggestionsInfo[] results) {
-        autoCorrector.onSentenceResults(results);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN && results != null && results.length > 0) {
             final ArrayList<String> arrListSuggestions = new ArrayList<>();
             for (int i = 0; i < results.length; i++) {
