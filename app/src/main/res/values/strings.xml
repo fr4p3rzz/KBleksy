@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- English -->
-    <string name="app_name">Keybee Keyboard</string>
+    <string name="app_name">FlexBee</string>
 
     <!-- Custom fonts -->
     <string name="font_dosis_regular">fonts/Dosis-Regular.ttf</string>
@@ -12,13 +12,13 @@
     <string name="font_dosis_light">fonts/Dosis-Light.ttf</string>
     <!-- Custom fonts -->
 
-    <string name="keyboard_settings">Keybee Keyboard settings</string>
+    <string name="keyboard_settings">FlexBee settings</string>
     <string name="label_subtype_generic">%s</string>
     <string name="general">General</string>
-    <string name="enable_keybee">Enable Keybee Keyboard</string>
-    <string name="activate_select_keybee">Activate and select Keybee Keyboard</string>
+    <string name="enable_keybee">Enable FlexBee</string>
+    <string name="activate_select_keybee">Activate and select FlexBee</string>
     <string name="tutorial">Tutorial</string>
-    <string name="how_to_use_keybee">How to use Keybee Keyboard</string>
+    <string name="how_to_use_keybee">How to use FlexBee</string>
     <string name="the_keybee_project">The Keybee Keyboard project</string>
     <string name="discover_new_way">Discover the new way of typing</string>
     <string name="main_settings">Main settings</string>
@@ -76,25 +76,25 @@
     <string name="left">Left</string>
     <string name="dark">Dark</string>
     <string name="light">Light</string>
-    <string name="msg_instruct_language">Thank you for downloading\nKeybee Keyboard.\n\nPlease select your layout:</string>
+    <string name="msg_instruct_language">Thank you for downloading\nFlexBee.\n\nPlease select your layout:</string>
     <string name="popup">Pop-up</string>
     <string name="english">English (default)</string>
     <string name="spanish">Español</string>
     <string name="italian">Italiano</string>
     <string name="german">Deutsch</string>
-    <string name="msg_enable_keybee">Enable Keybee Keyboard and\nset as default keyboard</string>
-    <string name="button1_enable_keybee">1. Enable Keybee Keyboard</string>
-    <string name="button2_choose_keybee">2. Choose Keybee Keyboard</string>
+    <string name="msg_enable_keybee">Enable FlexBee and\nset as default keyboard</string>
+    <string name="button1_enable_keybee">1. Enable FlexBee</string>
+    <string name="button2_choose_keybee">2. Choose FlexBee</string>
     <string name="p1_5">1/5</string>
     <string name="p2_5">2/5</string>
-    <string name="msg_select_theme">Awesome, Keybee Keyboard is enabled. Now please select a theme:</string>
+    <string name="msg_select_theme">Awesome, FlexBee is enabled. Now please select a theme:</string>
     <string name="p3_5">3/5</string>
-    <string name="msg_tutorial">With Keybee Keyboard you can twipe:\ntap and swipe over adjacent letters</string>
+    <string name="msg_tutorial">With FlexBee you can twipe:\ntap and swipe over adjacent letters</string>
     <string name="p4_5">4/5</string>
     <string name="msg_enjoy">Enjoy the new way of typing.\nFor free. Forever.</string>
     <string name="m_j"><![CDATA[M&J&L]]></string>
     <string name="p5_5">5/5</string>
-    <string name="msg_already_enabled">Keybee Keyboard is already enabled</string>
+    <string name="msg_already_enabled">FlexBee is already enabled</string>
     <string name="next">Next</string>
     <string name="project_info_1">We want to create the fastest, the most accurate and comfortable touchscreen keyboard in the World</string>
     <string name="project_info_2" formatted="false">We live in a World where the keyboard is the most used mobile application, but we type with a layout which belongs to something else.\n\nIn 1863 Christopher Sholes wanted to fix the jams on typewriters. So he moved to the opposite the most frequent letters and letter-pairs to improve typing with both hands. The qwerty keyboard was invented.\n\nThe success of qwerty was so huge that the same layout is still used today as input device on computer keyboard.\n\nIn 2007 the mobile world became touch friendly. Smartphones became our daily pocket computer and the touchscreen was introduced to use the phone with one hand.\n\nBut typing on a physical keyboard and on a touchscreen is not the same:
@@ -129,7 +129,6 @@
     <string name="usd">$ - USD</string>
     <string name="gbp">£ - GBP</string>
     <string name="currency_selection">Currency selection</string>
-    <string name="notification_sync_message">Amazing! Keybee Keyboard notifications are now synced with your device notification</string>
     <string name="cursor_editing">Cursor editing</string>
     <string name="dot_apostrophe">Dot position</string>
     <string name="cursor_intro">Hold the space key to move the cursor</string>
@@ -137,6 +136,23 @@
     <string name="keybee_spellchecker">Keybee Keyboard SpellChecker</string>
     <string name="text_suggestion">Text suggestion</string>
     <string name="text_suggestion_intro">Suggest words while typing</string>
+    <string name="auto_correct">Autocorrect</string>
+    <string name="auto_correct_intro">Fix typos when a word is completed. Requires text suggestion</string>
+    <string name="personal_dictionary">Personal dictionary</string>
+    <string name="personal_dictionary_intro">Your words and the ones learned while typing, for each language</string>
+    <string name="language">Language</string>
+    <string name="search_words">Search words</string>
+    <string name="no_personal_words">No words yet</string>
+    <string name="add_word">Add word</string>
+    <string name="edit_word">Edit word</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="invalid_word">Use a single word made of letters and apostrophes</string>
+    <string name="duplicate_word">This word is already in the dictionary</string>
+    <string name="reset_learning">Reset learning</string>
+    <string name="delete_all_data">Delete all typing data</string>
+    <string name="delete_all_data_message">Delete every personal word and everything the keyboard learned, in all languages. This cannot be undone.</string>
+    <string name="reset_learning_message">Forget what the keyboard learned for this language from accepted and undone corrections. The words in the list are kept.</string>
     <string name="text_autoCapitalization_intro">Disable uppercase on first letter</string>
     <string name="text_autoCapitalization">Autocapitalization</string>
     <string name="auto_correction">Auto correction</string>
@@ -171,8 +187,6 @@
     <string name="choose_your_theme">Theme and colors</string> <!-- Choose your theme -->
     <string name="theme_subsription">Keybee Keyboard subscription</string>
     <string name="get_free_access_to_all_themes">Free access to all themes and custom layout</string>
-    <string name="notification">Notifications</string>
-    <string name="keep_me_updated_about_keybee">Tap to sync new devices with our push notifications</string>
     <string name="message_free_subscription">With Keybee Keyboard subscription: \n\nYou will get free access to all the current and future Keybee Keyboard themes. You can use or switch theme whenever you like without paying theme individually. \n\nYou can customise the selected layout by moving all the letters around the main keyboard. \n\nYou will help to improve the quality of the key bee project with new features, new layouts, new themes and more frequent updates.so if you also want support us, this subscription os the best way to make Keybee Keyboard better. \n\nImportant note: you can view the status of your subscription and cancel it if necessary from the My Apps Screen in the Play Store app. \n\n\nThank You!\n </string>
     <string name="subscribe">SUBSCRIBE</string>
     <string name="reset">RESET</string>

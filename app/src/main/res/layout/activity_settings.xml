@@ -236,32 +236,6 @@
                 app:custom_font="@string/font_dosis_regular" />
         </RelativeLayout>
 
-        <RelativeLayout
-            android:id="@+id/relative_notification"
-            style="@style/LayoutOption">
-
-            <it.keybeeproject.keybee.view.TextViewCustom
-                android:id="@+id/text_notification"
-                style="@style/TextOption"
-                android:layout_toLeftOf="@+id/check_notification"
-                android:layout_toStartOf="@+id/check_notification"
-                android:text="@string/notification"
-                app:custom_font="@string/font_dosis_regular" />
-
-
-            <it.keybeeproject.keybee.view.TextViewCustom
-                style="@style/TextOptionIntro"
-                android:layout_below="@id/text_notification"
-                android:layout_toLeftOf="@+id/check_notification"
-                android:layout_toStartOf="@+id/check_notification"
-                android:text="@string/keep_me_updated_about_keybee"
-                app:custom_font="@string/font_dosis_regular" />
-
-            <CheckBox
-                android:id="@+id/check_notification"
-                style="@style/CheckOption"
-                android:checked="true" />
-        </RelativeLayout>
 
         <View
             android:layout_width="match_parent"
@@ -441,9 +415,7 @@
 
         <RelativeLayout
             android:id="@+id/relative_textCorrection"
-            style="@style/LayoutOption"
-            android:visibility="gone"
-            tools:visibility="gone">
+            style="@style/LayoutOption">
 
             <it.keybeeproject.keybee.view.TextViewCustom
                 android:id="@+id/text_textCorrection"
@@ -464,6 +436,45 @@
                 android:text="@string/text_suggestion_intro"
                 app:custom_font="@string/font_dosis_regular" />
         </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/relative_autoCorrect"
+            style="@style/LayoutOption">
+
+            <it.keybeeproject.keybee.view.TextViewCustom
+                android:id="@+id/text_autoCorrect"
+                style="@style/TextOption"
+                android:layout_toStartOf="@+id/check_autoCorrect"
+                android:layout_toLeftOf="@+id/check_autoCorrect"
+                android:text="@string/auto_correct"
+                app:custom_font="@string/font_dosis_regular" />
+
+            <CheckBox
+                android:id="@+id/check_autoCorrect"
+                style="@style/CheckOption" />
+
+            <it.keybeeproject.keybee.view.TextViewCustom
+                style="@style/TextOptionIntro"
+                android:layout_below="@id/text_autoCorrect"
+                android:layout_toLeftOf="@id/check_autoCorrect"
+                android:text="@string/auto_correct_intro"
+                app:custom_font="@string/font_dosis_regular" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/linear_personalDictionary"
+            style="@style/LayoutOption">
+
+            <it.keybeeproject.keybee.view.TextViewCustom
+                style="@style/TextOption"
+                android:text="@string/personal_dictionary"
+                app:custom_font="@string/font_dosis_regular" />
+
+            <it.keybeeproject.keybee.view.TextViewCustom
+                style="@style/TextOptionIntro"
+                android:text="@string/personal_dictionary_intro"
+                app:custom_font="@string/font_dosis_regular" />
+        </LinearLayout>
 
         <RelativeLayout
             android:id="@+id/relative_dot_apostophe"

@@ -42,6 +42,7 @@ import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
+import it.keybeeproject.keybee.feature.clipboard.ClipboardAction;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
@@ -49,6 +50,7 @@ import it.keybeeproject.keybee.utility.PrefData;
 import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.view.ButtonHexagon;
 import it.keybeeproject.keybee.view.TextViewCustom;
+import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
 
 import static android.view.inputmethod.InputConnection.CURSOR_UPDATE_MONITOR;
 import static androidx.annotation.Dimension.SP;
@@ -86,6 +88,7 @@ public class KeyboardService extends InputMethodService implements
     private Runnable runnableRepeatClick;
     private StringBuilder composing = new StringBuilder();
     private SpellCheckerSession spellCheckerSession;
+    private AutoCorrector autoCorrector;
     private TextServicesManager textServicesManager;
     private Theme currentTheme;
 
@@ -106,7 +109,7 @@ public class KeyboardService extends InputMethodService implements
             currentAlignment, lastMoveId = -1, lastDownId, bgEmoji, hMove, candidateHeight = 0;
     private boolean isTopGap,isFullWidth, isShiftOn, isCapsLockOn, isSoundEnabled, isVibraEnabled, isDotSpaceEnabled,
             isPreviewOn, isMoved, isSizeChanged, isTwipeEnabled, isFirstButtonReset, isCursorEnabled, isCursorModeOn,
-            isTextSuggestionEnabled, isCandidateClicked, isAutocapitalizationEnable;
+            isTextSuggestionEnabled, isAutoCorrectEnabled, isSuggestionAllowed, isCandidateClicked, isAutocapitalizationEnable;
     private boolean isActionDownCalled = false; // If user clicks outside of keyboard then text should not appear.For that ACTION_DOWN will be called but flag will not be true so that ACTION_UP will be called but due to condition code will not be execute.
     private final char space = 32;
     private float lastX, lastY, keyboardSize;
@@ -207,6 +210,7 @@ public class KeyboardService extends InputMethodService implements
         isTwipeEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_TWIPE_ENABLED_B, true);
         isCursorEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_CURSOR_ENABLED_B, true);
         isTextSuggestionEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_TEXT_SUGGESTION_ENABLED_B);
+        isAutoCorrectEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_AUTO_CORRECT_ENABLED_B);
 
         if (isTextSuggestionEnabled) {
             linearCandidate.setVisibility(View.VISIBLE);
@@ -222,6 +226,10 @@ public class KeyboardService extends InputMethodService implements
         arrImgEmojiCatVectors = new Integer[]{R.drawable.ic_emoji_smilies, R.drawable.ic_emoji_people,R.drawable.ic_emoji_nature,
                 R.drawable.ic_emoji_place, R.drawable.ic_emoji_hobbies, R.drawable.ic_emoji_flag};
 
+        if (autoCorrector == null) {
+            autoCorrector = new AutoCorrector(this);
+        }
+        autoCorrector.setButtons(arrButtons);
         textServicesManager = (TextServicesManager) getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
         spellCheckerSession = textServicesManager.newSpellCheckerSession(null, null, this, true);
 
@@ -293,6 +301,7 @@ public class KeyboardService extends InputMethodService implements
 
             @Override
             public void onPopUpLetterSelection(char keyCode) {
+                autoCorrector.recordPopupTouch(composing.length());
                 onClickLetter(keyCode);
             }
         };
@@ -342,6 +351,7 @@ public class KeyboardService extends InputMethodService implements
                                     isActionDownCalled = true;
                                     arrButtons[i].onTouch(motionEvent);
                                     lastDownId = i;
+                                    autoCorrector.onTouchDown(arrButtons[i], motionEvent.getRawX(), motionEvent.getRawY());
                                     break;
                                 }
                             }
@@ -417,21 +427,21 @@ public class KeyboardService extends InputMethodService implements
         textCandidate1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                commitSelected(textCandidate1.getText());
+                selectCandidate(textCandidate1);
             }
         });
 
         textCandidate2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                commitSelected(textCandidate2.getText());
+                selectCandidate(textCandidate2);
             }
         });
 
         textCandidate3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                commitSelected(textCandidate3.getText());
+                selectCandidate(textCandidate3);
             }
         });
 
@@ -551,6 +561,15 @@ public class KeyboardService extends InputMethodService implements
 
     private void handleOnClick(ButtonHexagon buttonHexagon) {
         try {
+            ClipboardAction action = ClipboardAction.fromKeyCode(buttonHexagon.getKeyCode());
+            if (action != null) {
+                InputConnection inputConnection = getCurrentInputConnection();
+                if (inputConnection != null) {
+                    inputConnection.performContextMenuAction(action.getActionId());
+                }
+                return;
+            }
+
             switch (buttonHexagon.getKeyCode()) {
                 case KEYCODE_SHIFT:
                     isShiftOn = !isShiftOn;
@@ -571,7 +590,11 @@ public class KeyboardService extends InputMethodService implements
                     updateOnAbc();
                     break;
                 case KeyEvent.KEYCODE_DEL:
+                    if (autoCorrector.revert(getCurrentInputConnection())) {
+                        break;
+                    }
                     updateOnBackSpace();
+                    showSuggestions();
 
                     /**
                      * Check for dot + space
@@ -603,9 +626,12 @@ public class KeyboardService extends InputMethodService implements
                     setEmojiViewVisible(true);
                     break;
                 case KEYCODE_SETTINGS:
+                    switchLanguage();
+                    break;
                 case KEYCODE_ALIGNMENT:
                     break;
                 default:
+                    autoCorrector.recordTouch(composing.length(), buttonHexagon);
                     onClickLetter(buttonHexagon.getKeyCode());
             }
             PrefData.setIntPrefs(getApplicationContext(), PrefData.KEY_TYPE, currentLayout);
@@ -616,6 +642,11 @@ public class KeyboardService extends InputMethodService implements
 
     private void commitOnSeparator() {
         if (isTextSuggestionEnabled) {
+            String correction = isAutoCorrectEnabled ? autoCorrector.correct(composing.toString(), currentLanguageLayout) : null;
+            if (correction != null) {
+                commitSelected(correction);
+                return;
+            }
             commitComposing(getCurrentInputConnection());
         }
     }
@@ -757,6 +788,12 @@ public class KeyboardService extends InputMethodService implements
         updateLayoutText();
     }
 
+    private void switchLanguage() {
+        commitComposing(getCurrentInputConnection());
+        int languageCount = getResources().getStringArray(R.array.layout_language_code).length;
+        PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, (currentLanguageLayout + 1) % languageCount);
+    }
+
     private void updateOnShift() {
         for (int buttonPosition = 0; buttonPosition < arrButtons.length; buttonPosition++) {
             if (arrButtons[buttonPosition].getShape() == 1) {
@@ -895,6 +932,13 @@ public class KeyboardService extends InputMethodService implements
     private void setButtonText(int buttonPosition) {
 
         arrButtons[buttonPosition].setKeyCode(arrKeyCode[buttonPosition][currentLayout][currentLanguage]);
+
+        ClipboardAction action = ClipboardAction.fromKeyCode(arrKeyCode[buttonPosition][currentLayout][currentLanguage]);
+        if (action != null) {
+            arrButtons[buttonPosition].setText("");
+            arrButtons[buttonPosition].setIcon(action.getIconRes());
+            return;
+        }
 
         switch (arrKeyCode[buttonPosition][currentLayout][currentLanguage]) {
             case KEYCODE_SPACE:
@@ -1296,6 +1340,7 @@ public class KeyboardService extends InputMethodService implements
         setEmojiViewVisible(false);
 
         composing.setLength(0);
+        isSuggestionAllowed = autoCorrector.onInputStarted(editorInfo);
 
         isCapsLockOn = false;
 
@@ -1358,6 +1403,7 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onFinishInputView(boolean finishingInput) {
+        autoCorrector.onInputFinished();
         updateOnAbc();
         super.onFinishInputView(finishingInput);
         composing.setLength(0);
@@ -1435,12 +1481,12 @@ public class KeyboardService extends InputMethodService implements
             code = Character.toUpperCase(code);
         }
 
-        if (code == space || code == '.' || !isTextSuggestionEnabled) {
+        if (code == space || code == '.' || !isTextSuggestionEnabled || !isSuggestionAllowed) {
             inputConnection.commitText("" + code, 1);
         } else {
                 composing.append(code);
                 inputConnection.setComposingText(composing, 1);
-                findSuggestions();
+                showSuggestions();
 
         }
 
@@ -1538,6 +1584,9 @@ public class KeyboardService extends InputMethodService implements
                 isTextSuggestionEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_TEXT_SUGGESTION_ENABLED_B);
                 suggestionlayout();
                 break;
+            case PrefData.KEY_IS_AUTO_CORRECT_ENABLED_B:
+                isAutoCorrectEnabled = PrefData.getBooleanPrefs(this, PrefData.KEY_IS_AUTO_CORRECT_ENABLED_B);
+                break;
         }
     }
 
@@ -1584,33 +1633,33 @@ public class KeyboardService extends InputMethodService implements
              *  arrKeyCode [ button ] [ layout ] [ language ];
              */
             arrKeyCode = new char[][][]{
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 1, 1
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.CUT.getKeyCode()},             // 1, 1
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.B0_EN,"q").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B0_IT,"q").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B0_SP,"q").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B0_DE,"z").charAt(0)}, {'2'}, {'½'}},      // 2, b0
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 3, 3
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.SELECT_ALL.getKeyCode()},      // 3, 3
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.D0_EN,"w").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.D0_IT,"h").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.D0_SP,"h").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.D0_DE,"h").charAt(0)}, {'+'}, {'±'}},      // 4, d0
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 5, 5
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.PASTE.getKeyCode()},           // 5, 5
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.F0_EN,"c").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.F0_IT,"w").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.F0_SP,"w").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.F0_DE,"k").charAt(0)}, {'/'}, {'¡'}},      // 6, f0
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 7, 7
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.COPY.getKeyCode()},            // 7, 7
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.AO_EN,"j").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.AO_IT,"k").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.AO_SP,"g").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.AO_DE,"q").charAt(0)}, {'1'}, {'ª'}},      // 8, a0 j
                     {{PrefData.getStringPrefs(this,PrefData.B1_EN,"f").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B1_IT,"d").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B1_SP,"r").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B1_DE,"g").charAt(0)}, {'5'}, {'•'}},      // 9, b1
                     {{PrefData.getStringPrefs(this,PrefData.C0_EN,"u").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.C0_IT,"u").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.C0_SP,"u").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.C0_DE,"u").charAt(0)}, {'3'}, {'®'}},      // 10, c0
@@ -1840,6 +1889,19 @@ public class KeyboardService extends InputMethodService implements
             composing.setLength(0);
             setSuggestions(null);
         }
+    }
+
+    private void showSuggestions() {
+        clearSuggestions();
+        setSuggestions(autoCorrector.suggest(composing.toString(), currentLanguageLayout));
+    }
+
+    private void selectCandidate(TextView candidate) {
+        if (candidate.getText().length() == 0) {
+            return;
+        }
+        autoCorrector.onSuggestionPicked(candidate.getText().toString(), currentLanguageLayout);
+        commitSelected(candidate.getText());
     }
 
     private void commitSelected(CharSequence text) {
