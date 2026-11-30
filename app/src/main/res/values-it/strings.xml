@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Italian -->
-    <string name="app_name">Keybee Keyboard</string>
+    <string name="app_name">FlexBee</string>
 
-    <string name="msg_enable_keybee">Abilita Keybee Keyboard e impostala come tastiera predefinita</string>
-    <string name="button1_enable_keybee">1. abilita Keybee Keyboard</string>
-    <string name="button2_choose_keybee">2. scegli Keybee Keyboard</string>
-    <string name="msg_already_enabled">Keybee Keyboard è già abilitata</string>
-    <string name="msg_select_theme">Fantastico, Keybee Keyboard è impostata.\nAdesso scegli un tema:</string>
-    <string name="msg_tutorial">Keybee Keyboard introduce il twipe:\ntocco e swipe sulle lettere adiacenti</string>
+    <string name="msg_enable_keybee">Abilita FlexBee e impostala come tastiera predefinita</string>
+    <string name="button1_enable_keybee">1. abilita FlexBee</string>
+    <string name="button2_choose_keybee">2. scegli FlexBee</string>
+    <string name="msg_already_enabled">FlexBee è già abilitata</string>
+    <string name="msg_select_theme">Fantastico, FlexBee è impostata.\nAdesso scegli un tema:</string>
+    <string name="msg_tutorial">FlexBee introduce il twipe:\ntocco e swipe sulle lettere adiacenti</string>
     <string name="msg_enjoy">Goditi il nuovo modo di digitare.\nGratis. Per sempre.</string>
     <string name="more_themes">più temi...</string>
 

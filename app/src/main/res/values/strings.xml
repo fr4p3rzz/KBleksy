@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- English -->
-    <string name="app_name">Keybee Keyboard</string>
+    <string name="app_name">FlexBee</string>
 
     <!-- Custom fonts -->
     <string name="font_dosis_regular">fonts/Dosis-Regular.ttf</string>
@@ -12,13 +12,13 @@
     <string name="font_dosis_light">fonts/Dosis-Light.ttf</string>
     <!-- Custom fonts -->
 
-    <string name="keyboard_settings">Keybee Keyboard settings</string>
+    <string name="keyboard_settings">FlexBee settings</string>
     <string name="label_subtype_generic">%s</string>
     <string name="general">General</string>
-    <string name="enable_keybee">Enable Keybee Keyboard</string>
-    <string name="activate_select_keybee">Activate and select Keybee Keyboard</string>
+    <string name="enable_keybee">Enable FlexBee</string>
+    <string name="activate_select_keybee">Activate and select FlexBee</string>
     <string name="tutorial">Tutorial</string>
-    <string name="how_to_use_keybee">How to use Keybee Keyboard</string>
+    <string name="how_to_use_keybee">How to use FlexBee</string>
     <string name="the_keybee_project">The Keybee Keyboard project</string>
     <string name="discover_new_way">Discover the new way of typing</string>
     <string name="main_settings">Main settings</string>
@@ -76,25 +76,25 @@
     <string name="left">Left</string>
     <string name="dark">Dark</string>
     <string name="light">Light</string>
-    <string name="msg_instruct_language">Thank you for downloading\nKeybee Keyboard.\n\nPlease select your layout:</string>
+    <string name="msg_instruct_language">Thank you for downloading\nFlexBee.\n\nPlease select your layout:</string>
     <string name="popup">Pop-up</string>
     <string name="english">English (default)</string>
     <string name="spanish">Español</string>
     <string name="italian">Italiano</string>
     <string name="german">Deutsch</string>
-    <string name="msg_enable_keybee">Enable Keybee Keyboard and\nset as default keyboard</string>
-    <string name="button1_enable_keybee">1. Enable Keybee Keyboard</string>
-    <string name="button2_choose_keybee">2. Choose Keybee Keyboard</string>
+    <string name="msg_enable_keybee">Enable FlexBee and\nset as default keyboard</string>
+    <string name="button1_enable_keybee">1. Enable FlexBee</string>
+    <string name="button2_choose_keybee">2. Choose FlexBee</string>
     <string name="p1_5">1/5</string>
     <string name="p2_5">2/5</string>
-    <string name="msg_select_theme">Awesome, Keybee Keyboard is enabled. Now please select a theme:</string>
+    <string name="msg_select_theme">Awesome, FlexBee is enabled. Now please select a theme:</string>
     <string name="p3_5">3/5</string>
-    <string name="msg_tutorial">With Keybee Keyboard you can twipe:\ntap and swipe over adjacent letters</string>
+    <string name="msg_tutorial">With FlexBee you can twipe:\ntap and swipe over adjacent letters</string>
     <string name="p4_5">4/5</string>
     <string name="msg_enjoy">Enjoy the new way of typing.\nFor free. Forever.</string>
     <string name="m_j"><![CDATA[M&J&L]]></string>
     <string name="p5_5">5/5</string>
-    <string name="msg_already_enabled">Keybee Keyboard is already enabled</string>
+    <string name="msg_already_enabled">FlexBee is already enabled</string>
     <string name="next">Next</string>
     <string name="project_info_1">We want to create the fastest, the most accurate and comfortable touchscreen keyboard in the World</string>
     <string name="project_info_2" formatted="false">We live in a World where the keyboard is the most used mobile application, but we type with a layout which belongs to something else.\n\nIn 1863 Christopher Sholes wanted to fix the jams on typewriters. So he moved to the opposite the most frequent letters and letter-pairs to improve typing with both hands. The qwerty keyboard was invented.\n\nThe success of qwerty was so huge that the same layout is still used today as input device on computer keyboard.\n\nIn 2007 the mobile world became touch friendly. Smartphones became our daily pocket computer and the touchscreen was introduced to use the phone with one hand.\n\nBut typing on a physical keyboard and on a touchscreen is not the same:
