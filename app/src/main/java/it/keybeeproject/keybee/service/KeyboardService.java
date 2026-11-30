@@ -42,6 +42,7 @@ import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
+import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
@@ -86,6 +87,7 @@ public class KeyboardService extends InputMethodService implements
     private Runnable runnableRepeatClick;
     private StringBuilder composing = new StringBuilder();
     private SpellCheckerSession spellCheckerSession;
+    private final AutoCorrector autoCorrector = new AutoCorrector();
     private TextServicesManager textServicesManager;
     private Theme currentTheme;
 
@@ -551,6 +553,9 @@ public class KeyboardService extends InputMethodService implements
 
     private void handleOnClick(ButtonHexagon buttonHexagon) {
         try {
+            if (buttonHexagon.getKeyCode() != KeyEvent.KEYCODE_DEL) {
+                autoCorrector.clearRevert();
+            }
             switch (buttonHexagon.getKeyCode()) {
                 case KEYCODE_SHIFT:
                     isShiftOn = !isShiftOn;
@@ -571,6 +576,9 @@ public class KeyboardService extends InputMethodService implements
                     updateOnAbc();
                     break;
                 case KeyEvent.KEYCODE_DEL:
+                    if (autoCorrector.revert(getCurrentInputConnection())) {
+                        break;
+                    }
                     updateOnBackSpace();
 
                     /**
@@ -616,6 +624,11 @@ public class KeyboardService extends InputMethodService implements
 
     private void commitOnSeparator() {
         if (isTextSuggestionEnabled) {
+            String correction = autoCorrector.correct(composing.toString());
+            if (correction != null) {
+                commitSelected(correction);
+                return;
+            }
             commitComposing(getCurrentInputConnection());
         }
     }
@@ -1460,7 +1473,7 @@ public class KeyboardService extends InputMethodService implements
         if (spellCheckerSession != null) {
             if (isSentenceSpellCheckSupported()) {
                 // getSentenceSuggestions works on JB or later.
-                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{new TextInfo(composing.toString())}, 3);
+                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{autoCorrector.createRequest(composing.toString())}, 3);
             } else {
                 // getSuggestions() is a deprecated API.
                 // It is recommended for an application running on Jelly Bean or later
@@ -1784,6 +1797,7 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onGetSentenceSuggestions(SentenceSuggestionsInfo[] results) {
+        autoCorrector.onSentenceResults(results);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN && results != null && results.length > 0) {
             final ArrayList<String> arrListSuggestions = new ArrayList<>();
             for (int i = 0; i < results.length; i++) {
