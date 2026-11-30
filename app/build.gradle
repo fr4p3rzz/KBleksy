@@ -25,7 +25,7 @@ android {
     }
     compileSdk 34
     defaultConfig {
-        applicationId "it.keybeeproject.keybee"
+        applicationId "io.github.fr4p3rzz.flexbee"
         versionCode 27
         versionName '2.1.1'
         minSdkVersion minsdk
