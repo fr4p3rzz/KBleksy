@@ -42,6 +42,7 @@ import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
+import it.keybeeproject.keybee.feature.clipboard.ClipboardAction;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
@@ -551,6 +552,15 @@ public class KeyboardService extends InputMethodService implements
 
     private void handleOnClick(ButtonHexagon buttonHexagon) {
         try {
+            ClipboardAction action = ClipboardAction.fromKeyCode(buttonHexagon.getKeyCode());
+            if (action != null) {
+                InputConnection inputConnection = getCurrentInputConnection();
+                if (inputConnection != null) {
+                    inputConnection.performContextMenuAction(action.getActionId());
+                }
+                return;
+            }
+
             switch (buttonHexagon.getKeyCode()) {
                 case KEYCODE_SHIFT:
                     isShiftOn = !isShiftOn;
@@ -895,6 +905,13 @@ public class KeyboardService extends InputMethodService implements
     private void setButtonText(int buttonPosition) {
 
         arrButtons[buttonPosition].setKeyCode(arrKeyCode[buttonPosition][currentLayout][currentLanguage]);
+
+        ClipboardAction action = ClipboardAction.fromKeyCode(arrKeyCode[buttonPosition][currentLayout][currentLanguage]);
+        if (action != null) {
+            arrButtons[buttonPosition].setText("");
+            arrButtons[buttonPosition].setIcon(action.getIconRes());
+            return;
+        }
 
         switch (arrKeyCode[buttonPosition][currentLayout][currentLanguage]) {
             case KEYCODE_SPACE:
@@ -1584,33 +1601,33 @@ public class KeyboardService extends InputMethodService implements
              *  arrKeyCode [ button ] [ layout ] [ language ];
              */
             arrKeyCode = new char[][][]{
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 1, 1
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.CUT.getKeyCode()},             // 1, 1
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()},
+                            {ClipboardAction.CUT.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.B0_EN,"q").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B0_IT,"q").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B0_SP,"q").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B0_DE,"z").charAt(0)}, {'2'}, {'½'}},      // 2, b0
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 3, 3
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.SELECT_ALL.getKeyCode()},      // 3, 3
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()},
+                            {ClipboardAction.SELECT_ALL.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.D0_EN,"w").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.D0_IT,"h").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.D0_SP,"h").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.D0_DE,"h").charAt(0)}, {'+'}, {'±'}},      // 4, d0
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 5, 5
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.PASTE.getKeyCode()},           // 5, 5
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()},
+                            {ClipboardAction.PASTE.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.F0_EN,"c").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.F0_IT,"w").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.F0_SP,"w").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.F0_DE,"k").charAt(0)}, {'/'}, {'¡'}},      // 6, f0
-                    {{KeyEvent.KEYCODE_UNKNOWN},                     // 7, 7
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN},
-                            {KeyEvent.KEYCODE_UNKNOWN}},
+                    {{ClipboardAction.COPY.getKeyCode()},            // 7, 7
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()},
+                            {ClipboardAction.COPY.getKeyCode()}},
                     {{PrefData.getStringPrefs(this,PrefData.AO_EN,"j").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.AO_IT,"k").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.AO_SP,"g").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.AO_DE,"q").charAt(0)}, {'1'}, {'ª'}},      // 8, a0 j
                     {{PrefData.getStringPrefs(this,PrefData.B1_EN,"f").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B1_IT,"d").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B1_SP,"r").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.B1_DE,"g").charAt(0)}, {'5'}, {'•'}},      // 9, b1
                     {{PrefData.getStringPrefs(this,PrefData.C0_EN,"u").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.C0_IT,"u").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.C0_SP,"u").charAt(0)}, {PrefData.getStringPrefs(this,PrefData.C0_DE,"u").charAt(0)}, {'3'}, {'®'}},      // 10, c0

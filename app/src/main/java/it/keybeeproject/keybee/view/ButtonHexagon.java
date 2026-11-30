@@ -218,8 +218,6 @@ public class ButtonHexagon extends AppCompatButton {
                     drawOnCanvas(canvas);
                 } else if (modeHexagon == 2) {
                     drawIconForFullHexagon(canvas);
-                } else if (modeHexagon == 3) {
-                    drawOnLowerHalfHexagonCanvas(canvas);
                 }
             }
             isActionUpdateCaps = false;
