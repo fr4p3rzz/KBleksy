@@ -25,8 +25,8 @@ public class LearnedWeightsTest {
         LearnedWeights weights = new LearnedWeights();
         weights.add("ciao", 100f);
         weights.add("cosa", -100f);
-        assertEquals(LearnedWeights.MAX_WEIGHT, weights.get("ciao"), DELTA);
-        assertEquals(LearnedWeights.MIN_WEIGHT, weights.get("cosa"), DELTA);
+        assertEquals(EngineWeights.MAX_LEARNED_WEIGHT, weights.get("ciao"), DELTA);
+        assertEquals(EngineWeights.MIN_LEARNED_WEIGHT, weights.get("cosa"), DELTA);
     }
 
     @Test
@@ -41,17 +41,17 @@ public class LearnedWeightsTest {
         stored.put("cosa", 50f);
         LearnedWeights weights = new LearnedWeights(stored);
         assertEquals(1.2f, weights.get("ciao"), DELTA);
-        assertEquals(LearnedWeights.MAX_WEIGHT, weights.get("cosa"), DELTA);
+        assertEquals(EngineWeights.MAX_LEARNED_WEIGHT, weights.get("cosa"), DELTA);
     }
 
     @Test
     public void prunesWeakestEntries() {
         LearnedWeights weights = new LearnedWeights();
         weights.add("forte", 2f);
-        for (int i = 0; i < LearnedWeights.MAX_ENTRIES + 10; i++) {
+        for (int i = 0; i < EngineWeights.MAX_LEARNED_WORDS + 10; i++) {
             weights.add("parola" + i, 0.1f);
         }
-        assertTrue(weights.toMap().size() <= LearnedWeights.MAX_ENTRIES);
+        assertTrue(weights.toMap().size() <= EngineWeights.MAX_LEARNED_WORDS);
         assertEquals(2f, weights.get("forte"), DELTA);
     }
 }

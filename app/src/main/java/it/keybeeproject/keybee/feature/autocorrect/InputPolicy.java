@@ -1,13 +1,14 @@
 package it.keybeeproject.keybee.feature.autocorrect;
 
 import android.text.InputType;
+import android.view.inputmethod.EditorInfo;
 
-public final class SuggestionPolicy {
+public final class InputPolicy {
 
-    private SuggestionPolicy() {
+    private InputPolicy() {
     }
 
-    public static boolean isAllowedFor(int inputType) {
+    public static boolean allowsSuggestions(int inputType) {
         if ((inputType & InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT) {
             return false;
         }
@@ -25,5 +26,9 @@ public final class SuggestionPolicy {
             default:
                 return true;
         }
+    }
+
+    public static boolean allowsLearning(int inputType, int imeOptions) {
+        return allowsSuggestions(inputType) && (imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) == 0;
     }
 }

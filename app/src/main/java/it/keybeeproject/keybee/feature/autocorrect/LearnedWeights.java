@@ -5,14 +5,9 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 public final class LearnedWeights {
-
-    public static final float MIN_WEIGHT = -3f;
-    public static final float MAX_WEIGHT = 3f;
-    public static final int MAX_ENTRIES = 2000;
 
     private final Map<String, Float> weights;
 
@@ -24,13 +19,13 @@ public final class LearnedWeights {
         this.weights = new HashMap<>();
         for (Map.Entry<String, Float> entry : weights.entrySet()) {
             if (entry.getKey() != null && entry.getValue() != null) {
-                this.weights.put(entry.getKey().toLowerCase(Locale.ROOT), clamp(entry.getValue()));
+                this.weights.put(WordForm.key(entry.getKey()), clamp(entry.getValue()));
             }
         }
     }
 
-    public float get(String lowercaseWord) {
-        Float weight = weights.get(lowercaseWord);
+    public float get(String key) {
+        Float weight = weights.get(key);
         if (weight == null) {
             return 0f;
         }
@@ -38,7 +33,7 @@ public final class LearnedWeights {
     }
 
     public float add(String word, float delta) {
-        String key = word.toLowerCase(Locale.ROOT);
+        String key = WordForm.key(word);
         float weight = clamp(get(key) + delta);
         weights.put(key, weight);
         prune();
@@ -46,7 +41,7 @@ public final class LearnedWeights {
     }
 
     public void set(String word, float weight) {
-        weights.put(word.toLowerCase(Locale.ROOT), clamp(weight));
+        weights.put(WordForm.key(word), clamp(weight));
         prune();
     }
 
@@ -55,7 +50,7 @@ public final class LearnedWeights {
     }
 
     private void prune() {
-        if (weights.size() <= MAX_ENTRIES) {
+        if (weights.size() <= EngineWeights.MAX_LEARNED_WORDS) {
             return;
         }
         List<Map.Entry<String, Float>> entries = new ArrayList<>(weights.entrySet());
@@ -65,12 +60,12 @@ public final class LearnedWeights {
                 return Float.compare(Math.abs(first.getValue()), Math.abs(second.getValue()));
             }
         });
-        for (int i = 0; i < entries.size() - MAX_ENTRIES; i++) {
+        for (int i = 0; i < entries.size() - EngineWeights.LEARNED_WORDS_AFTER_PRUNE; i++) {
             weights.remove(entries.get(i).getKey());
         }
     }
 
     private static float clamp(float weight) {
-        return Math.max(MIN_WEIGHT, Math.min(MAX_WEIGHT, weight));
+        return Math.max(EngineWeights.MIN_LEARNED_WEIGHT, Math.min(EngineWeights.MAX_LEARNED_WEIGHT, weight));
     }
 }

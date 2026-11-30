@@ -42,10 +42,6 @@ import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.activity.SettingsActivity;
 import it.keybeeproject.keybee.adapter.EmojiAdapter;
 import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
-import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
-import it.keybeeproject.keybee.feature.autocorrect.LearningStore;
-import it.keybeeproject.keybee.feature.autocorrect.PersonalDictionary;
-import it.keybeeproject.keybee.feature.autocorrect.SuggestionPolicy;
 import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
@@ -53,6 +49,7 @@ import it.keybeeproject.keybee.utility.PrefData;
 import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.view.ButtonHexagon;
 import it.keybeeproject.keybee.view.TextViewCustom;
+import it.keybeeproject.keybee.feature.autocorrect.AutoCorrector;
 
 import static android.view.inputmethod.InputConnection.CURSOR_UPDATE_MONITOR;
 import static androidx.annotation.Dimension.SP;
@@ -303,7 +300,7 @@ public class KeyboardService extends InputMethodService implements
 
             @Override
             public void onPopUpLetterSelection(char keyCode) {
-                autoCorrector.recordTouch(composing.length(), arrButtons[lastDownId]);
+                autoCorrector.recordPopupTouch(composing.length());
                 onClickLetter(keyCode);
             }
         };
@@ -353,7 +350,7 @@ public class KeyboardService extends InputMethodService implements
                                     isActionDownCalled = true;
                                     arrButtons[i].onTouch(motionEvent);
                                     lastDownId = i;
-                                    autoCorrector.onTouchDown(arrButtons[i], motionEvent.getX(), motionEvent.getY());
+                                    autoCorrector.onTouchDown(arrButtons[i], motionEvent.getRawX(), motionEvent.getRawY());
                                     break;
                                 }
                             }
@@ -429,24 +426,21 @@ public class KeyboardService extends InputMethodService implements
         textCandidate1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                autoCorrector.onSuggestionPicked(textCandidate1.getText().toString(), currentLanguageLayout);
-                commitSelected(textCandidate1.getText());
+                selectCandidate(textCandidate1);
             }
         });
 
         textCandidate2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                autoCorrector.onSuggestionPicked(textCandidate2.getText().toString(), currentLanguageLayout);
-                commitSelected(textCandidate2.getText());
+                selectCandidate(textCandidate2);
             }
         });
 
         textCandidate3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                autoCorrector.onSuggestionPicked(textCandidate3.getText().toString(), currentLanguageLayout);
-                commitSelected(textCandidate3.getText());
+                selectCandidate(textCandidate3);
             }
         });
 
@@ -537,6 +531,7 @@ public class KeyboardService extends InputMethodService implements
         ArrayList<Theme> arrListTheme = Theme.getThemes();
         currentTheme = arrListTheme.get(PrefData.getIntPrefs(this, PrefData.KEY_SELECTED_THEME_POSITION));
     }
+
     private void setEmojiViewVisible(boolean visible) {
         if (visible) {
             pagerEmoji.setCurrentItem(0, false);
@@ -565,9 +560,6 @@ public class KeyboardService extends InputMethodService implements
 
     private void handleOnClick(ButtonHexagon buttonHexagon) {
         try {
-            if (buttonHexagon.getKeyCode() != KeyEvent.KEYCODE_DEL) {
-                autoCorrector.clearRevert();
-            }
             switch (buttonHexagon.getKeyCode()) {
                 case KEYCODE_SHIFT:
                     isShiftOn = !isShiftOn;
@@ -592,6 +584,7 @@ public class KeyboardService extends InputMethodService implements
                         break;
                     }
                     updateOnBackSpace();
+                    showSuggestions();
 
                     /**
                      * Check for dot + space
@@ -913,7 +906,6 @@ public class KeyboardService extends InputMethodService implements
     }
 
     private void updateLayoutText() {
-        autoCorrector.invalidateKeyLayout();
         for (int buttonPosition = 0; buttonPosition < arrButtons.length; buttonPosition++) {
             setButtonText(buttonPosition);
         }
@@ -1323,7 +1315,7 @@ public class KeyboardService extends InputMethodService implements
         setEmojiViewVisible(false);
 
         composing.setLength(0);
-        isSuggestionAllowed = editorInfo != null && SuggestionPolicy.isAllowedFor(editorInfo.inputType);
+        isSuggestionAllowed = autoCorrector.onInputStarted(editorInfo);
 
         isCapsLockOn = false;
 
@@ -1386,6 +1378,7 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onFinishInputView(boolean finishingInput) {
+        autoCorrector.onInputFinished();
         updateOnAbc();
         super.onFinishInputView(finishingInput);
         composing.setLength(0);
@@ -1468,7 +1461,7 @@ public class KeyboardService extends InputMethodService implements
         } else {
                 composing.append(code);
                 inputConnection.setComposingText(composing, 1);
-                setSuggestions(autoCorrector.suggest(composing.toString(), currentLanguageLayout));
+                showSuggestions();
 
         }
 
@@ -1506,14 +1499,6 @@ public class KeyboardService extends InputMethodService implements
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String preference) {
-        if (PersonalDictionary.isPreferenceKey(preference)) {
-            autoCorrector.invalidatePersonalWords();
-            return;
-        }
-        if (LearningStore.isPreferenceKey(preference)) {
-            autoCorrector.invalidateLearnedWeights();
-            return;
-        }
         switch (preference) {
             case PrefData.KEY_IS_TOP_GAP_FILL:
                 setUpKeyboard();
@@ -1879,6 +1864,19 @@ public class KeyboardService extends InputMethodService implements
             composing.setLength(0);
             setSuggestions(null);
         }
+    }
+
+    private void showSuggestions() {
+        clearSuggestions();
+        setSuggestions(autoCorrector.suggest(composing.toString(), currentLanguageLayout));
+    }
+
+    private void selectCandidate(TextView candidate) {
+        if (candidate.getText().length() == 0) {
+            return;
+        }
+        autoCorrector.onSuggestionPicked(candidate.getText().toString(), currentLanguageLayout);
+        commitSelected(candidate.getText());
     }
 
     private void commitSelected(CharSequence text) {

@@ -151,7 +151,7 @@ città	577
 nuovo	577
 detto	576
 fine	576
-po'	575
+po	575
 qualche	575
 quale	575
 suoi	575
@@ -34296,7 +34296,6 @@ pirenei	300
 pisolino	300
 pixar	300
 placa	300
-po	300
 polaroid	300
 politicanti	300
 polivalente	300

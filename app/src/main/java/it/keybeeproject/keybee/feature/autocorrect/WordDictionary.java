@@ -1,22 +1,13 @@
 package it.keybeeproject.keybee.feature.autocorrect;
 
-import android.content.res.AssetManager;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 public final class WordDictionary {
-
-    public static final char APOSTROPHE = '\'';
 
     private static final String FIELD_SEPARATOR = "\t";
     private static final int FIELD_COUNT = 2;
@@ -32,19 +23,6 @@ public final class WordDictionary {
 
     public static WordDictionary empty() {
         return new WordDictionary(Collections.<Integer, List<Entry>>emptyMap(), Collections.<String, Entry>emptyMap());
-    }
-
-    public static WordDictionary load(AssetManager assets, String path) {
-        List<String> lines = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(assets.open(path), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                lines.add(line);
-            }
-        } catch (IOException e) {
-            return empty();
-        }
-        return parse(lines);
     }
 
     public static WordDictionary parse(List<String> lines) {
@@ -79,29 +57,19 @@ public final class WordDictionary {
 
     private static void addEntry(Map<Integer, List<Entry>> entriesByTapCount, Map<String, Entry> entriesByWord,
                                  String word, float zipf) {
-        String key = word.toLowerCase(Locale.ROOT);
+        String key = WordForm.key(word);
         if (entriesByWord.containsKey(key)) {
             return;
         }
-        Entry entry = new Entry(word, zipf);
+        Entry entry = new Entry(key, zipf);
         entriesByWord.put(key, entry);
-        int tapCount = countTaps(word);
+        int tapCount = WordForm.countTaps(key);
         List<Entry> entries = entriesByTapCount.get(tapCount);
         if (entries == null) {
             entries = new ArrayList<>();
             entriesByTapCount.put(tapCount, entries);
         }
         entries.add(entry);
-    }
-
-    public static int countTaps(String word) {
-        int tapCount = 0;
-        for (int i = 0; i < word.length(); i++) {
-            if (word.charAt(i) != APOSTROPHE) {
-                tapCount++;
-            }
-        }
-        return tapCount;
     }
 
     public List<Entry> getEntries(int tapCount) {
@@ -113,23 +81,15 @@ public final class WordDictionary {
     }
 
     public boolean contains(String word) {
-        return entriesByWord.containsKey(word.toLowerCase(Locale.ROOT));
+        return entriesByWord.containsKey(WordForm.key(word));
     }
 
     public float getZipf(String word) {
-        Entry entry = entriesByWord.get(word.toLowerCase(Locale.ROOT));
+        Entry entry = entriesByWord.get(WordForm.key(word));
         if (entry == null) {
             return 0f;
         }
         return entry.getZipf();
-    }
-
-    public String getSpelling(String word) {
-        Entry entry = entriesByWord.get(word.toLowerCase(Locale.ROOT));
-        if (entry == null) {
-            return null;
-        }
-        return entry.getWord();
     }
 
     public static final class Entry {

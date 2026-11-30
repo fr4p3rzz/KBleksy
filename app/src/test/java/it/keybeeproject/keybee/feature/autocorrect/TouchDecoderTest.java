@@ -20,7 +20,8 @@ public class TouchDecoderTest {
     private static final float KEY_WIDTH = 1f;
     private static final String ITALIAN_DICTIONARY = "src/main/assets/dictionary/it.txt";
     private static final String ITALIAN_ELISIONS = "src/main/assets/elisions/it.txt";
-    private static final ElisionRules ELISIONS = ElisionRules.parse(Arrays.asList("l'", "c'", "dell'"));
+    private static final ElisionRules ELISIONS = ElisionRules.parse(Arrays.asList("initials\taeiouh", "prefix\tl'", "prefix\tc'",
+            "prefix\tdell'"));
     private static final LearnedWeights NO_LEARNING = new LearnedWeights();
     private static final long MAX_DECODE_MILLIS = 50;
     private static final float PERSONAL_ZIPF = 6f;
@@ -58,28 +59,33 @@ public class TouchDecoderTest {
     }
 
     private static float[][] touchesOn(String letters) {
-        float[][] touches = new float[2][letters.length()];
+        float[][] touches = new float[2][WordForm.countTaps(letters)];
+        int tap = 0;
         for (int i = 0; i < letters.length(); i++) {
+            if (letters.charAt(i) == WordForm.APOSTROPHE) {
+                continue;
+            }
             int key = LAYOUT.findKey(letters.charAt(i));
-            touches[0][i] = LAYOUT.getCenterX(key);
-            touches[1][i] = LAYOUT.getCenterY(key);
+            touches[0][tap] = LAYOUT.getCenterX(key);
+            touches[1][tap] = LAYOUT.getCenterY(key);
+            tap++;
         }
         return touches;
     }
 
-    private static DecodeResult decodeCenters(String typed, ElisionRules elisions, WordDictionary... dictionaries) {
+    private static TouchDecoder.Result decodeCenters(String typed, ElisionRules elisions, WordDictionary... dictionaries) {
         float[][] touches = touchesOn(typed);
         return TouchDecoder.decode(typed, touches[0], touches[1], LAYOUT, elisions, NO_LEARNING, dictionaries);
     }
 
-    private static DecodeResult decodeCenters(String typed, WordDictionary... dictionaries) {
+    private static TouchDecoder.Result decodeCenters(String typed, WordDictionary... dictionaries) {
         float[][] touches = touchesOn(typed);
         return TouchDecoder.decode(typed, touches[0], touches[1], LAYOUT, ELISIONS, NO_LEARNING, dictionaries);
     }
 
     @Test
     public void keepsExactKnownWord() {
-        DecodeResult result = decodeCenters("ciao", DICTIONARY);
+        TouchDecoder.Result result = decodeCenters("ciao", DICTIONARY);
         assertNull(result.getCorrection());
         assertEquals("ciao", result.getCandidates().get(0));
     }
@@ -138,7 +144,7 @@ public class TouchDecoderTest {
     @Test
     public void returnsEmptyWhenTouchesDoNotMatchWord() {
         float[][] touches = touchesOn("cia");
-        DecodeResult result = TouchDecoder.decode("ciao", touches[0], touches[1], LAYOUT, ELISIONS, NO_LEARNING, DICTIONARY);
+        TouchDecoder.Result result = TouchDecoder.decode("ciao", touches[0], touches[1], LAYOUT, ELISIONS, NO_LEARNING, DICTIONARY);
         assertTrue(result.getCandidates().isEmpty());
         assertNull(result.getCorrection());
     }
@@ -185,7 +191,7 @@ public class TouchDecoderTest {
         WordDictionary personal = WordDictionary.fromWords(Arrays.asList("c'ho"), PERSONAL_ZIPF);
         float[][] touches = touchesOn("cho");
         touches[0][2] -= 0.4f;
-        DecodeResult result = TouchDecoder.decode("cho", touches[0], touches[1], LAYOUT, ElisionRules.empty(), NO_LEARNING,
+        TouchDecoder.Result result = TouchDecoder.decode("cho", touches[0], touches[1], LAYOUT, ElisionRules.empty(), NO_LEARNING,
                 base, personal);
         assertEquals("c'ho", result.getCorrection());
         assertEquals("c'ho", result.getCandidates().get(0));
@@ -264,20 +270,22 @@ public class TouchDecoderTest {
     }
 
     @Test
-    public void appliesDictionarySpelling() {
-        WordDictionary english = WordDictionary.parse(Arrays.asList("I\t709", "I'm\t615", "im\t469", "ill\t472", "I'll\t543"));
-        assertEquals("I", decodeCenters("i", english).getCorrection());
-        assertEquals("I'm", decodeCenters("im", english).getCorrection());
-        assertNull(decodeCenters("ill", english).getCorrection());
-        float[][] touches = touchesOn("i");
-        assertNull(TouchDecoder.decode("I", touches[0], touches[1], LAYOUT, ELISIONS, NO_LEARNING, english)
-                .getCorrection());
+    public void neverReplacesKnownWordWithNeighbour() {
+        WordDictionary base = WordDictionary.parse(Arrays.asList("abbandono\t422", "arrendono\t900", "ciaz\t100",
+                "cosa\t900"));
+        assertNull(decodeCenters("abbandono", base).getCorrection());
+        assertNull(decodeCenters("ciaz", base).getCorrection());
     }
 
     @Test
-    public void restoresApocopeFromDictionary() {
-        WordDictionary italian = WordDictionary.parse(Arrays.asList("po'\t575", "po\t300"));
-        assertEquals("po'", decodeCenters("po", italian).getCorrection());
+    public void stillRestoresAccentOfKnownWord() {
+        WordDictionary base = WordDictionary.parse(Arrays.asList("perche\t495", "perché\t618", "perchi\t900"));
+        assertEquals("perché", decodeCenters("perche", base).getCorrection());
+    }
+
+    @Test
+    public void keepsCorrectlyTypedElision() {
+        WordDictionary base = WordDictionary.parse(Arrays.asList("amico\t523", "lamina\t900"));
+        assertNull(decodeCenters("l'amico", base).getCorrection());
     }
 }
-

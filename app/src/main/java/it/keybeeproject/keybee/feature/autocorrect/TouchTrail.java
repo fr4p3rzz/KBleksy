@@ -28,11 +28,11 @@ public final class TouchTrail {
         if (typedWord.length() > size) {
             return null;
         }
-        int tapCount = WordDictionary.countTaps(typedWord);
+        int tapCount = WordForm.countTaps(typedWord);
         float[][] touches = new float[2][tapCount];
         int tap = 0;
         for (int i = 0; i < typedWord.length(); i++) {
-            if (typedWord.charAt(i) == WordDictionary.APOSTROPHE) {
+            if (typedWord.charAt(i) == WordForm.APOSTROPHE) {
                 continue;
             }
             if (Float.isNaN(touchX[i])) {

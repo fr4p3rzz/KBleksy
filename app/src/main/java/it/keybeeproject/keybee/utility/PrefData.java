@@ -42,8 +42,6 @@ public class PrefData {
     public static final String KEY_USAGE_EVENT_DATE_S = "usageEventDate";
     public static final String KEY_IS_TEXT_SUGGESTION_ENABLED_B = "isTextSuggestionEnabled";
     public static final String KEY_IS_AUTO_CORRECT_ENABLED_B = "isAutoCorrectEnabled";
-    public static final String KEY_PERSONAL_WORDS_PREFIX = "personalWords_";
-    public static final String KEY_LEARNED_WEIGHTS_PREFIX = "learnedWeights_";
     public static final String KEY_IS_TEXT_AUTOCAPITALIZATION_ENABLED_B = "isTextAutocapitalizationEnabled";
     public static final String KEY_TYPE = "KeyboardLayout";
     public static final String AO_EN = "AO_EN";

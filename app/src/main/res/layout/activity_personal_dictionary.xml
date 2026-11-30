@@ -29,7 +29,7 @@
         android:layout_marginTop="@dimen/dp10"
         android:hint="@string/search_words"
         android:importantForAutofill="no"
-        android:inputType="text"
+        android:inputType="text|textNoSuggestions"
         android:maxLines="1" />
 
     <ListView

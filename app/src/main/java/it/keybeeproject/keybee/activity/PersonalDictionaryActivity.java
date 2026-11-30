@@ -23,8 +23,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 
 import it.keybeeproject.keybee.R;
-import it.keybeeproject.keybee.feature.autocorrect.LearningStore;
-import it.keybeeproject.keybee.feature.autocorrect.PersonalDictionary;
+import it.keybeeproject.keybee.feature.autocorrect.UserWordStore;
+import it.keybeeproject.keybee.feature.autocorrect.WordForm;
 import it.keybeeproject.keybee.utility.PrefData;
 import it.keybeeproject.keybee.utility.TypefaceSpan;
 
@@ -36,7 +36,6 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
     private Button buttonAddWord;
     private Button buttonResetLearning;
     private ArrayAdapter<String> adapterWords;
-    private ArrayList<String> words = new ArrayList<>();
     private int languageLayout;
 
     @Override
@@ -132,17 +131,22 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
                 .setPositiveButton(R.string.reset, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        LearningStore.clear(PersonalDictionaryActivity.this, languageLayout);
+                        UserWordStore.clearWeights(PersonalDictionaryActivity.this, languageLayout);
                     }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadWords();
+    }
+
     private void loadWords() {
-        words = PersonalDictionary.load(this, languageLayout);
         adapterWords.clear();
-        adapterWords.addAll(words);
+        adapterWords.addAll(UserWordStore.loadWords(this, languageLayout));
         adapterWords.getFilter().filter(editSearch.getText());
     }
 
@@ -186,33 +190,32 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
     }
 
     private boolean saveWord(String originalWord, EditText editWord) {
-        String word = PersonalDictionary.normalize(editWord.getText().toString());
+        String word = WordForm.toUserWord(editWord.getText().toString());
         if (word == null) {
             editWord.setError(getString(R.string.invalid_word));
             return false;
         }
-        boolean isRename = originalWord != null && word.equalsIgnoreCase(originalWord);
-        if (!isRename && PersonalDictionary.containsIgnoreCase(words, word)) {
+        ArrayList<String> updatedWords = UserWordStore.loadWords(this, languageLayout);
+        if (!word.equals(originalWord) && updatedWords.contains(word)) {
             editWord.setError(getString(R.string.duplicate_word));
             return false;
         }
-        ArrayList<String> updatedWords = new ArrayList<>(words);
         if (originalWord != null) {
             updatedWords.remove(originalWord);
-            LearningStore.forget(this, languageLayout, originalWord);
+            UserWordStore.forget(this, languageLayout, originalWord);
         }
         updatedWords.add(word);
-        LearningStore.setWeight(this, languageLayout, word, 0f);
-        PersonalDictionary.save(this, languageLayout, updatedWords);
+        UserWordStore.setWeight(this, languageLayout, word, 0f);
+        UserWordStore.saveWords(this, languageLayout, updatedWords);
         loadWords();
         return true;
     }
 
     private void deleteWord(String word) {
-        ArrayList<String> updatedWords = new ArrayList<>(words);
+        ArrayList<String> updatedWords = UserWordStore.loadWords(this, languageLayout);
         updatedWords.remove(word);
-        LearningStore.forget(this, languageLayout, word);
-        PersonalDictionary.save(this, languageLayout, updatedWords);
+        UserWordStore.forget(this, languageLayout, word);
+        UserWordStore.saveWords(this, languageLayout, updatedWords);
         loadWords();
     }
 
