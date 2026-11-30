@@ -129,7 +129,6 @@
     <string name="usd">$ - USD</string>
     <string name="gbp">£ - GBP</string>
     <string name="currency_selection">Currency selection</string>
-    <string name="notification_sync_message">Amazing! Keybee Keyboard notifications are now synced with your device notification</string>
     <string name="cursor_editing">Cursor editing</string>
     <string name="dot_apostrophe">Dot position</string>
     <string name="cursor_intro">Hold the space key to move the cursor</string>
@@ -171,8 +170,6 @@
     <string name="choose_your_theme">Theme and colors</string> <!-- Choose your theme -->
     <string name="theme_subsription">Keybee Keyboard subscription</string>
     <string name="get_free_access_to_all_themes">Free access to all themes and custom layout</string>
-    <string name="notification">Notifications</string>
-    <string name="keep_me_updated_about_keybee">Tap to sync new devices with our push notifications</string>
     <string name="message_free_subscription">With Keybee Keyboard subscription: \n\nYou will get free access to all the current and future Keybee Keyboard themes. You can use or switch theme whenever you like without paying theme individually. \n\nYou can customise the selected layout by moving all the letters around the main keyboard. \n\nYou will help to improve the quality of the key bee project with new features, new layouts, new themes and more frequent updates.so if you also want support us, this subscription os the best way to make Keybee Keyboard better. \n\nImportant note: you can view the status of your subscription and cancel it if necessary from the My Apps Screen in the Play Store app. \n\n\nThank You!\n </string>
     <string name="subscribe">SUBSCRIBE</string>
     <string name="reset">RESET</string>

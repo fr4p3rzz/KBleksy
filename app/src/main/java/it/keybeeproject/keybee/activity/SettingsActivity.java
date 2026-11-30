@@ -21,7 +21,6 @@ import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import com.onesignal.OneSignal;
 
 import it.keybeeproject.keybee.Global.Constant;
 import it.keybeeproject.keybee.R;
@@ -38,13 +37,13 @@ public class SettingsActivity extends AppCompatActivity {
     private LinearLayout linearEnable, linearTutorial, linearProjectInfo, linearSize, linearAlignment, linearTheme,
             linearLayout, linearKeybee, linearGithub, linearKeybeecontest, linearFacebook, linearTwitter, linearLinkedIn, linearDonate, linearCurrency;
     private RelativeLayout relative_topgap,relativeFullWidth, relativeLateralGap, relativeSound, relativeVibra, relativeDotSpace, linear_free_theme,
-            relativePreview, relativeTwipe, relativeCursor, relativeDotApostophe, relativeTextCorrection, relativeTextAutoCapitalization, relative_notification;
+            relativePreview, relativeTwipe, relativeCursor, relativeDotApostophe, relativeTextCorrection, relativeTextAutoCapitalization;
     private ImageView img_apply_theme;
     private String[] arrSizeTitle, arrAlignmentTitle, arrLayoutTitle, arrCurrencyTitle, arrLanguageCode;
     private float[] arrSizeValue;
     private int currentKeyboardLayout;
     private CheckBox check_topgap,checkFullWidth, checkLateralGapFill, checkSound, checkVibra, checkDotSpace, checkPreview, checkTwipe,
-            checkCursor, checkDotApostophe, checkTextSuggestion, checkTextAutoCapitalization, check_notification;
+            checkCursor, checkDotApostophe, checkTextSuggestion, checkTextAutoCapitalization;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,9 +107,7 @@ public class SettingsActivity extends AppCompatActivity {
         relativeDotApostophe = findViewById(R.id.relative_dot_apostophe);
         relativeTextCorrection = findViewById(R.id.relative_textCorrection);
         relativeTextAutoCapitalization = findViewById(R.id.relative_textAutoCapitalization);
-        relative_notification = findViewById(R.id.relative_notification);
 
-        check_notification = findViewById(R.id.check_notification);
         checkFullWidth = findViewById(R.id.check_fullWidth);
         check_topgap = findViewById(R.id.check_topgap);
         checkLateralGapFill = findViewById(R.id.check_lateralGap);
@@ -290,21 +287,6 @@ public class SettingsActivity extends AppCompatActivity {
             }
         });
 
-        relative_notification.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(OneSignal.getNotifications().getPermission()){
-                    showNotificationDialog();
-                    try {
-                        OneSignal.getUser().getPushSubscription().optIn();
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                }
-
-            }
-        });
-
         linearKeybee.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -431,14 +413,6 @@ public class SettingsActivity extends AppCompatActivity {
         checkCursor.setChecked(PrefData.getBooleanPrefs(SettingsActivity.this, PrefData.KEY_IS_CURSOR_ENABLED_B, true));
         checkDotApostophe.setChecked(PrefData.getBooleanPrefs(SettingsActivity.this, PrefData.KEY_IS_DOT_ENABLED_B, false));
         img_apply_theme.setImageResource(PrefData.getBooleanPrefs(this, Constant.SKU) ? R.drawable.ic_check : R.drawable.ic_add);
-        //int status = PrefData.getIntPrefs(this, PrefData.KEY_NOTIFICATION, OneSignal.getNotifications().getPermission() ? 1 : -1);
-        check_notification.setChecked(OneSignal.getNotifications().getPermission());
-        try {
-            if (!OneSignal.getNotifications().getPermission())
-                OneSignal.getUser().getPushSubscription().optOut();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     private void initSizeSettings() {
@@ -487,20 +461,6 @@ public class SettingsActivity extends AppCompatActivity {
                             }
                         })
                 .setNegativeButton(R.string.cancel, null);
-        builder.create().show();
-    }
-
-    private void showNotificationDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.DialogTheme);
-        SpannableString spannableString = new SpannableString(getString(R.string.notification_sync_message));
-        spannableString.setSpan(new TypefaceSpan(this, getString(R.string.font_dosis_regular)), 0, spannableString.length(),
-                Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-        LayoutInflater inflater = LayoutInflater.from(this);
-        TextView textTitle = (TextView) inflater.inflate(R.layout.dialog_title, null);
-        textTitle.setText(R.string.currency_selection);
-        builder.setNegativeButton(R.string.cancel, null)
-                .setMessage(spannableString);
         builder.create().show();
     }
 
