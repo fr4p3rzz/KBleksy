@@ -40,9 +40,8 @@ public final class LearnedWeights {
         return weight;
     }
 
-    public void set(String word, float weight) {
-        weights.put(WordForm.key(word), clamp(weight));
-        prune();
+    public void remove(String word) {
+        weights.remove(WordForm.key(word));
     }
 
     public Map<String, Float> toMap() {

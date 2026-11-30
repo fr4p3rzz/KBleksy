@@ -13,7 +13,8 @@ public final class EngineWeights {
     public static final float ACCEPT_WEIGHT = 0.3f;
     public static final float COMMIT_WEIGHT = 0.5f;
     public static final float PICK_WEIGHT = 1f;
-    public static final float REVERT_WEIGHT = 1.5f;
+    public static final float REVERT_KEEP_WEIGHT = 1f;
+    public static final float REVERT_REJECT_WEIGHT = 0.5f;
     public static final float PROMOTION_WEIGHT = 1.5f;
     public static final float MIN_LEARNED_WEIGHT = -3f;
     public static final float MAX_LEARNED_WEIGHT = 3f;

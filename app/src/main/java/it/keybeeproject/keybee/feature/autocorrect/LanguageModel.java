@@ -66,8 +66,12 @@ final class LanguageModel {
         if (!hasUnsavedWeights) {
             return;
         }
-        learnedWeightsJson = UserWordStore.saveWeights(context, languageLayout, learnedWeights);
         hasUnsavedWeights = false;
+        if (!UserWordStore.readWeightsJson(context, languageLayout).equals(learnedWeightsJson)) {
+            learnedWeights = null;
+            return;
+        }
+        learnedWeightsJson = UserWordStore.saveWeights(context, languageLayout, learnedWeights);
     }
 
     private WordDictionary getDictionary() {

@@ -53,10 +53,10 @@ public final class LearningSignals {
         String correctedWord = revertibleCorrection == null ? null : WordForm.toLearnableWord(revertibleCorrection);
         String originalWord = revertibleOriginal == null ? null : WordForm.toLearnableWord(revertibleOriginal);
         if (correctedWord != null) {
-            changes.add(new WeightChange(correctedWord, -EngineWeights.REVERT_WEIGHT));
+            changes.add(new WeightChange(correctedWord, -EngineWeights.REVERT_REJECT_WEIGHT));
         }
         if (originalWord != null) {
-            changes.add(new WeightChange(originalWord, EngineWeights.REVERT_WEIGHT));
+            changes.add(new WeightChange(originalWord, EngineWeights.REVERT_KEEP_WEIGHT));
         }
         clearRevert();
         pendingWord = null;
