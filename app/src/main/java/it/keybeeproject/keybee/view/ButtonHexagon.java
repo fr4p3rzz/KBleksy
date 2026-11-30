@@ -218,6 +218,8 @@ public class ButtonHexagon extends AppCompatButton {
                     drawOnCanvas(canvas);
                 } else if (modeHexagon == 2) {
                     drawIconForFullHexagon(canvas);
+                } else if (modeHexagon == 3) {
+                    drawOnLowerHalfHexagonCanvas(canvas);
                 }
             }
             isActionUpdateCaps = false;
@@ -302,6 +304,8 @@ public class ButtonHexagon extends AppCompatButton {
                     vertexY[1] = top;
                     vertexY[2] = bottom;
                     vertexY[3] = bottom;
+
+                    drawOnLowerHalfHexagonCanvas(canvas);
                     break;
             }
 
@@ -341,6 +345,27 @@ public class ButtonHexagon extends AppCompatButton {
             }
         } catch (Exception e) {
             Log.e(TAG, "drawOnUpperHalfHexagonCanvas Exception : " + e.toString());
+        }
+    }
+
+    private void drawOnLowerHalfHexagonCanvas(Canvas canvas) {
+        try {
+            if (iconResId != 0) {
+                colorIconBottomLine = serviceKeyboard.getCurrentTheme().getIconColor();
+                setTextColor(colorIconBottomLine);
+                Drawable drawable = DrawableHelper
+                        .withContext(getContext())
+                        .withColor(colorIconBottomLine)
+                        .withDrawable(iconResId)
+                        .tint()
+                        .get();
+                int extraSpace = (int) (wd4 * .17), iconMarginHorizontal = (int) (hd2 * .3);
+                drawable.setBounds(wd4 + extraSpace + iconMarginHorizontal, (int) (hd2 * 0.1),
+                        getWidth() - wd4 - extraSpace - iconMarginHorizontal, getHeight() - (int) (hd2 * 0.5));
+                drawable.draw(canvas);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "drawOnLowerHalfHexagonCanvas Exception : " + e.toString());
         }
     }
 
