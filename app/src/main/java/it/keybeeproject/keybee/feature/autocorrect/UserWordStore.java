@@ -18,7 +18,7 @@ import java.util.Set;
 
 public final class UserWordStore {
 
-    public static final String PREFERENCES_NAME = "kbleksy_user_words";
+    public static final String PREFERENCES_NAME = "autocorrect_user_words";
 
     private static final String WORDS_PREFIX = "words_";
     private static final String WEIGHTS_PREFIX = "weights_";
