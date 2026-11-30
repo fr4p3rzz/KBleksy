@@ -137,8 +137,6 @@
     <string name="keybee_spellchecker">Keybee Keyboard SpellChecker</string>
     <string name="text_suggestion">Text suggestion</string>
     <string name="text_suggestion_intro">Suggest words while typing</string>
-    <string name="auto_correct">Autocorrect</string>
-    <string name="auto_correct_intro">Fix typos when a word is completed. Requires text suggestion</string>
     <string name="personal_dictionary">Personal dictionary</string>
     <string name="personal_dictionary_intro">Your words and the ones learned while typing, for each language</string>
     <string name="language">Language</string>

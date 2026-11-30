@@ -26,11 +26,6 @@ import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
-import android.view.textservice.SentenceSuggestionsInfo;
-import android.view.textservice.SpellCheckerSession;
-import android.view.textservice.SuggestionsInfo;
-import android.view.textservice.TextInfo;
-import android.view.textservice.TextServicesManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -58,8 +53,7 @@ import static androidx.annotation.Dimension.SP;
  * Created by c161 on 22/07/16.
  */
 public class KeyboardService extends InputMethodService implements
-        SharedPreferences.OnSharedPreferenceChangeListener, EmojiAdapter.EmojiClickListener,
-        SpellCheckerSession.SpellCheckerSessionListener {
+        SharedPreferences.OnSharedPreferenceChangeListener, EmojiAdapter.EmojiClickListener {
 
 
     private static final String TAG = KeyboardService.class.getSimpleName();
@@ -86,9 +80,7 @@ public class KeyboardService extends InputMethodService implements
     private EmojiPagerAdapter adpEmojiPager;
     private Runnable runnableRepeatClick;
     private StringBuilder composing = new StringBuilder();
-    private SpellCheckerSession spellCheckerSession;
     private AutoCorrector autoCorrector;
-    private TextServicesManager textServicesManager;
     private Theme currentTheme;
 
     private final char KEYCODE_SYM = (char) -111,
@@ -229,8 +221,6 @@ public class KeyboardService extends InputMethodService implements
             autoCorrector = new AutoCorrector(this);
         }
         autoCorrector.setButtons(arrButtons);
-        textServicesManager = (TextServicesManager) getSystemService(Context.TEXT_SERVICES_MANAGER_SERVICE);
-        spellCheckerSession = textServicesManager.newSpellCheckerSession(null, null, this, true);
 
         viewSwipe.setVisibility(isTwipeEnabled ? View.VISIBLE : View.GONE);
 
@@ -619,6 +609,7 @@ public class KeyboardService extends InputMethodService implements
                 case KEYCODE_ALIGNMENT:
                     break;
                 default:
+                    resumeComposing(buttonHexagon.getKeyCode());
                     autoCorrector.recordTouch(composing.length(), buttonHexagon);
                     onClickLetter(buttonHexagon.getKeyCode());
             }
@@ -745,6 +736,8 @@ public class KeyboardService extends InputMethodService implements
        // if (!isDeleted) {
             if (composing.length() > 0) {
                 composing.deleteCharAt(composing.length() - 1);
+                getCurrentInputConnection().setComposingText(composing, 1);
+                return;
             }
            /* if (composing.length() > 0) {
                 findSuggestions();
@@ -1477,26 +1470,6 @@ public class KeyboardService extends InputMethodService implements
         }
     }
 
-    private void findSuggestions() {
-        if (spellCheckerSession != null) {
-            if (isSentenceSpellCheckSupported()) {
-                // getSentenceSuggestions works on JB or later.
-                spellCheckerSession.getSentenceSuggestions(new TextInfo[]{new TextInfo(composing.toString())}, 3);
-            } else {
-                // getSuggestions() is a deprecated API.
-                // It is recommended for an application running on Jelly Bean or later
-                // to call getSentenceSuggestions() only.
-                spellCheckerSession.getSuggestions(new TextInfo(composing.toString()), 3);
-            }
-        } else {
-            Log.e(TAG, "Couldn't obtain the spell checker service.");
-        }
-    }
-
-    private boolean isSentenceSpellCheckSupported() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN;
-    }
-
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String preference) {
         switch (preference) {
@@ -1754,20 +1727,6 @@ public class KeyboardService extends InputMethodService implements
     }
 
     @Override
-    public void onGetSuggestions(SuggestionsInfo[] results) {
-        final ArrayList<String> arrListSuggestions = new ArrayList<>();
-        for (int i = 0; i < results.length; i++) {
-            SuggestionsInfo si = results[i];
-            if (si != null) {
-                for (int j = 0; j < si.getSuggestionsCount(); j++) {
-                    arrListSuggestions.add(si.getSuggestionAt(j));
-                }
-            }
-        }
-        setSuggestions(arrListSuggestions);
-    }
-
-    @Override
     public void onUpdateSelection(int oldSelStart, int oldSelEnd, int newSelStart, int newSelEnd, int candidatesStart, int candidatesEnd) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd);
 
@@ -1806,27 +1765,6 @@ public class KeyboardService extends InputMethodService implements
         setSuggestions(stringList);
     }*/
 
-    @Override
-    public void onGetSentenceSuggestions(SentenceSuggestionsInfo[] results) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN && results != null && results.length > 0) {
-            final ArrayList<String> arrListSuggestions = new ArrayList<>();
-            for (int i = 0; i < results.length; i++) {
-                SentenceSuggestionsInfo ssi = results[i];
-                if (ssi != null) {
-                    for (int j = 0; j < ssi.getSuggestionsCount(); j++) {
-                        SuggestionsInfo suggestionsInfo = ssi.getSuggestionsInfoAt(j);
-                        if (suggestionsInfo != null) {
-                            for (int k = 0; k < suggestionsInfo.getSuggestionsCount(); k++) {
-                                arrListSuggestions.add(suggestionsInfo.getSuggestionAt(k));
-                            }
-                        }
-                    }
-                }
-            }
-            setSuggestions(arrListSuggestions);
-        }
-    }
-
     private void setSuggestions(ArrayList<String> arrListSuggestions) {
         try {
             if (arrListSuggestions != null && arrListSuggestions.size() > 0) {
@@ -1864,6 +1802,22 @@ public class KeyboardService extends InputMethodService implements
             composing.setLength(0);
             setSuggestions(null);
         }
+    }
+
+    private void resumeComposing(char keyCode) {
+        if (composing.length() > 0 || !isTextSuggestionEnabled || !isSuggestionAllowed) {
+            return;
+        }
+        InputConnection inputConnection = getCurrentInputConnection();
+        String word = autoCorrector.resumeWord(inputConnection, keyCode);
+        if (word == null) {
+            return;
+        }
+        inputConnection.beginBatchEdit();
+        inputConnection.deleteSurroundingText(word.length(), 0);
+        inputConnection.setComposingText(word, 1);
+        inputConnection.endBatchEdit();
+        composing.append(word);
     }
 
     private void showSuggestions() {

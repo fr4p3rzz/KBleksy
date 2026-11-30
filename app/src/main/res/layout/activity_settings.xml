@@ -472,7 +472,7 @@
                 style="@style/TextOption"
                 android:layout_toStartOf="@+id/check_autoCorrect"
                 android:layout_toLeftOf="@+id/check_autoCorrect"
-                android:text="@string/auto_correct"
+                android:text="@string/auto_correction"
                 app:custom_font="@string/font_dosis_regular" />
 
             <CheckBox
@@ -483,7 +483,7 @@
                 style="@style/TextOptionIntro"
                 android:layout_below="@id/text_autoCorrect"
                 android:layout_toLeftOf="@id/check_autoCorrect"
-                android:text="@string/auto_correct_intro"
+                android:text="@string/auto_correction_intro"
                 app:custom_font="@string/font_dosis_regular" />
         </RelativeLayout>
 
