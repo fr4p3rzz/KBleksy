@@ -193,6 +193,22 @@
 		<item name="android:paddingBottom">@dimen/dp10</item>
 	</style>
 
+	<style name="EmojiPickerOnLight">
+		<item name="android:colorControlNormal">@color/emoji_picker_on_light</item>
+		<item name="android:textColorPrimary">@color/emoji_picker_on_light</item>
+		<item name="android:colorAccent">@color/colorAccent</item>
+		<item name="colorAccent">@color/colorAccent</item>
+		<item name="android:colorButtonNormal">@color/emoji_picker_popup_light</item>
+	</style>
+
+	<style name="EmojiPickerOnDark">
+		<item name="android:colorControlNormal">@color/emoji_picker_on_dark</item>
+		<item name="android:textColorPrimary">@color/emoji_picker_on_dark</item>
+		<item name="android:colorAccent">@color/colorAccent</item>
+		<item name="colorAccent">@color/colorAccent</item>
+		<item name="android:colorButtonNormal">@color/emoji_picker_popup_dark</item>
+	</style>
+
 	<style name="TextCandidate">
 		<item name="android:layout_width">0dp</item>
 		<item name="android:layout_height">match_parent</item>

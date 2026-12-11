@@ -4,19 +4,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
-import android.graphics.Color;
 import android.inputmethodservice.InputMethodService;
 import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import androidx.viewpager.widget.ViewPager;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.graphics.ColorUtils;
+import androidx.emoji2.emojipicker.EmojiPickerView;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import android.text.InputType;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -27,6 +28,7 @@ import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -36,10 +38,7 @@ import java.util.ArrayList;
 
 import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.activity.SettingsActivity;
-import it.keybeeproject.keybee.adapter.EmojiAdapter;
-import it.keybeeproject.keybee.adapter.EmojiPagerAdapter;
 import it.keybeeproject.keybee.feature.clipboard.ClipboardAction;
-import it.keybeeproject.keybee.model.EmojiFlag;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.DrawableHelper;
 import it.keybeeproject.keybee.utility.PrefData;
@@ -55,31 +54,28 @@ import static androidx.annotation.Dimension.SP;
  * Created by c161 on 22/07/16.
  */
 public class KeyboardService extends InputMethodService implements
-        SharedPreferences.OnSharedPreferenceChangeListener, EmojiAdapter.EmojiClickListener {
+        SharedPreferences.OnSharedPreferenceChangeListener {
 
 
     private static final String TAG = KeyboardService.class.getSimpleName();
 
     private RelativeLayout viewKeyboard, relativeKeyboardContainer, relativeEmoji;
-    private LinearLayout linearEmojiCategory, linearCandidate;
+    private LinearLayout linearEmojiBar, linearCandidate;
+    private FrameLayout frameEmojiPicker;
     private ButtonHexagon button1, button2, button3, button4, button5, button6, button7, button8, button9, button10,
             button11, button12, button13, button14, button15, button16, button17, button18, button19, button20,
             button21, button22, button23, button24, button25, button26, button27, button28, button29, button30,
             button31, button32, button33, button34, button35, button36, button37, button38, button39;
     private View viewSwipe, viewDivider1, viewDivider2;
-    private ViewPager pagerEmoji;
-    private ImageView imgCatPeople, imgCatNature, imgCatThing, imgCatPlace, imgCatSymbol, imgDeleteEmoji, imgFlagEmoji;
+    private ImageView imgDeleteEmoji;
     private TextView textAbc;
     private TextViewCustom textCandidate1, textCandidate2, textCandidate3;
 
     private ButtonHexagon[] arrButtons;
     private TextViewCustom[] arrTextCandidate;
-    private ImageView[] arrImgEmojiCat;
-    private Integer[] arrImgEmojiCatVectors;
     private char[][][] arrKeyCode;
     private ButtonHexagon.OnHexagonTouchListener onHexagonTouchListener;
     private Vibrator vibrator;
-    private EmojiPagerAdapter adpEmojiPager;
     private Runnable runnableRepeatClick;
     private StringBuilder composing = new StringBuilder();
     private AutoCorrector autoCorrector;
@@ -99,7 +95,7 @@ public class KeyboardService extends InputMethodService implements
     private final int cursorThresholdH = 20;
     private final int cursorThresholdV = 80;
     private int keyboardTopPadding, keyboardHeight, keyboardWidth, currentLanguageLayout, currentLanguage, currentLayout,
-            currentAlignment, lastMoveId = -1, lastDownId, bgEmoji, hMove, candidateHeight = 0, systemBarInset;
+            currentAlignment, lastMoveId = -1, lastDownId, hMove, candidateHeight = 0, systemBarInset;
     private boolean isTopGap,isFullWidth, isShiftOn, isCapsLockOn, isSoundEnabled, isVibraEnabled, isDotSpaceEnabled,
             isPreviewOn, isMoved, isSizeChanged, isTwipeEnabled, isFirstButtonReset, isCursorEnabled, isCursorModeOn,
             isTextSuggestionEnabled, isAutoCorrectEnabled, isSuggestionAllowed, isCandidateClicked, isAutocapitalizationEnable;
@@ -178,26 +174,19 @@ public class KeyboardService extends InputMethodService implements
         textCandidate2 = (TextViewCustom) viewKeyboard.findViewById(R.id.text_candidate2);
         textCandidate3 = (TextViewCustom) viewKeyboard.findViewById(R.id.text_candidate3);
 
-        imgCatPeople = (ImageView) viewKeyboard.findViewById(R.id.img_cat_people);
-        imgCatNature = (ImageView) viewKeyboard.findViewById(R.id.img_cat_nature);
-        imgCatThing = (ImageView) viewKeyboard.findViewById(R.id.img_cat_thing);
-        imgCatPlace = (ImageView) viewKeyboard.findViewById(R.id.img_cat_place);
-        imgCatSymbol = (ImageView) viewKeyboard.findViewById(R.id.img_cat_symbol);
         imgDeleteEmoji = (ImageView) viewKeyboard.findViewById(R.id.img_delete);
-        imgFlagEmoji = (ImageView) viewKeyboard.findViewById(R.id.img_cat_flag);
 
         relativeKeyboardContainer = (RelativeLayout) viewKeyboard.findViewById(R.id.relative_keyboardContainer);
 
         relativeEmoji = (RelativeLayout) viewKeyboard.findViewById(R.id.relative_emoji);
-        linearEmojiCategory = (LinearLayout) viewKeyboard.findViewById(R.id.linear_emojiCategories);
+        linearEmojiBar = (LinearLayout) viewKeyboard.findViewById(R.id.linear_emojiBar);
+        frameEmojiPicker = (FrameLayout) viewKeyboard.findViewById(R.id.frame_emojiPicker);
 
         linearCandidate = (LinearLayout) viewKeyboard.findViewById(R.id.linear_candidateView);
 
         viewSwipe = viewKeyboard.findViewById(R.id.view_swipe);
         viewDivider1 = viewKeyboard.findViewById(R.id.view_candidateDivider1);
         viewDivider2 = viewKeyboard.findViewById(R.id.view_candidateDivider2);
-
-        pagerEmoji = (ViewPager) viewKeyboard.findViewById(R.id.pager_emoji);
     }
 
     private void initGlobal() {
@@ -222,10 +211,6 @@ public class KeyboardService extends InputMethodService implements
                 button21, button22, button23, button24, button25, button26, button27, button28, button29, button30,
                 button31, button32, button33, button34, button35, button36, button37, button38, button39};
         arrTextCandidate = new TextViewCustom[]{textCandidate1, textCandidate2, textCandidate3};
-        arrImgEmojiCat = new ImageView[]{imgCatPeople, imgCatNature, imgCatThing, imgCatPlace,
-                imgCatSymbol, imgFlagEmoji};
-        arrImgEmojiCatVectors = new Integer[]{R.drawable.ic_emoji_smilies, R.drawable.ic_emoji_people,R.drawable.ic_emoji_nature,
-                R.drawable.ic_emoji_place, R.drawable.ic_emoji_hobbies, R.drawable.ic_emoji_flag};
 
         if (autoCorrector == null) {
             autoCorrector = new AutoCorrector(this);
@@ -395,25 +380,7 @@ public class KeyboardService extends InputMethodService implements
             }
         });
 
-        adpEmojiPager = new EmojiPagerAdapter(this, this);
-        setEmojiPagerAdapter();
-
-        pagerEmoji.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
-            @Override
-            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-
-            }
-
-            @Override
-            public void onPageSelected(int position) {
-                setEmojiCategorySelection(position);
-            }
-
-            @Override
-            public void onPageScrollStateChanged(int state) {
-
-            }
-        });
+        setEmojiBarTextSize();
 
         textAbc.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -441,54 +408,6 @@ public class KeyboardService extends InputMethodService implements
             @Override
             public void onClick(View view) {
                 selectCandidate(textCandidate3);
-            }
-        });
-
-        imgCatPeople.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                callTapEffect();
-                pagerEmoji.setCurrentItem(0);
-            }
-        });
-
-        imgCatNature.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                callTapEffect();
-                pagerEmoji.setCurrentItem(1);
-            }
-        });
-
-        imgCatThing.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                callTapEffect();
-                pagerEmoji.setCurrentItem(2);
-            }
-        });
-
-        imgCatPlace.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                callTapEffect();
-                pagerEmoji.setCurrentItem(3);
-            }
-        });
-
-        imgCatSymbol.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                callTapEffect();
-                pagerEmoji.setCurrentItem(4);
-            }
-        });
-
-        imgFlagEmoji.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                callTapEffect();
-                pagerEmoji.setCurrentItem(5);
             }
         });
 
@@ -534,7 +453,6 @@ public class KeyboardService extends InputMethodService implements
 
     private void setEmojiViewVisible(boolean visible) {
         if (visible) {
-            pagerEmoji.setCurrentItem(0, false);
             relativeEmoji.setVisibility(View.VISIBLE);
             relativeKeyboardContainer.setVisibility(View.GONE);
         } else {
@@ -549,12 +467,6 @@ public class KeyboardService extends InputMethodService implements
         }
         if (isVibraEnabled) {
             vibrate();
-        }
-    }
-
-    private void setEmojiCategorySelection(int position) {
-        for (int i = 0; i < arrImgEmojiCat.length; i++) {
-            arrImgEmojiCat[i].setBackgroundColor(i == position ? bgEmoji : Color.TRANSPARENT);
         }
     }
 
@@ -1261,8 +1173,8 @@ public class KeyboardService extends InputMethodService implements
                     PrefData.getBooleanPrefs(this, PrefData.KEY_IS_LATERAL_GAP_FILL_B, true) ? ViewGroup.LayoutParams.MATCH_PARENT : keyboardWidth;
 
             //todo by bcp on 24-06-2020
-            linearEmojiCategory.getLayoutParams().width = keyboardWidth;
-            pagerEmoji.getLayoutParams().width = keyboardWidth;
+            linearEmojiBar.getLayoutParams().width = keyboardWidth;
+            frameEmojiPicker.getLayoutParams().width = keyboardWidth;
             layoutParamsCandidate.width = keyboardWidth;
             int dividerMargin = candidateHeight / 4;
             layoutParamsCandidate.height = candidateHeight;
@@ -1426,26 +1338,25 @@ public class KeyboardService extends InputMethodService implements
         textCandidate3.setTextColor(candidateFontColor);
         viewDivider1.setBackgroundColor(candidateFontColor);
         viewDivider2.setBackgroundColor(candidateFontColor);
-        bgEmoji = currentTheme.getEmojiBgColor();
-        pagerEmoji.setBackgroundColor(bgEmoji);
-        linearEmojiCategory.setBackgroundColor(currentTheme.getEmojiCategoryBgColor());
-        int emojiCatIconColor = currentTheme.getEmojiCategoryIconColor();
-        textAbc.setTextColor(emojiCatIconColor);
+        int emojiBarColor = currentTheme.getSpecialKeyFontColor();
+        textAbc.setTextColor(emojiBarColor);
         imgDeleteEmoji.setImageDrawable(DrawableHelper
                 .withContext(this)
-                .withColor(emojiCatIconColor)
+                .withColor(emojiBarColor)
                 .withDrawable(R.drawable.ic_delete)
                 .tint()
                 .get());
-        for (int i = 0; i < arrImgEmojiCat.length; i++) {
-            arrImgEmojiCat[i].setImageDrawable(DrawableHelper
-                    .withContext(this)
-                    .withColor(emojiCatIconColor)
-                    .withDrawable(arrImgEmojiCatVectors[i])
-                    .tint()
-                    .get());
-        }
-        setEmojiCategorySelection(pagerEmoji.getCurrentItem());
+        setEmojiPicker();
+    }
+
+    private void setEmojiPicker() {
+        boolean isLightBackground = ColorUtils.calculateLuminance(currentTheme.getBackgroundColor()) > 0.5;
+        EmojiPickerView emojiPicker = new EmojiPickerView(new ContextThemeWrapper(this,
+                isLightBackground ? R.style.EmojiPickerOnLight : R.style.EmojiPickerOnDark));
+        emojiPicker.setOnEmojiPickedListener(emojiViewItem -> commitEmoji(emojiViewItem.getEmoji()));
+        frameEmojiPicker.removeAllViews();
+        frameEmojiPicker.addView(emojiPicker, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     private void playSound() {
@@ -1509,14 +1420,13 @@ public class KeyboardService extends InputMethodService implements
             case PrefData.KEY_KB_SIZE_F:
                 setUpKeyboard();
                 setKeyboardHeight();
-                setEmojiPagerAdapter();
+                setEmojiBarTextSize();
                 isSizeChanged = true;
             case PrefData.KEY_ALIGN_I:
                 setKeyboardAlignment();
                 break;
             case PrefData.KEY_IS_LATERAL_GAP_FILL_B:
                 setKeyboardHeight();
-                setEmojiPagerAdapter();
                 break;
             case PrefData.KEY_KEYBOARD_LAYOUT_I:
                 setKeyboardLayout();
@@ -1530,7 +1440,6 @@ public class KeyboardService extends InputMethodService implements
                 break;
             case PrefData.KEY_SELECTED_THEME_POSITION:
                 setKeyboardTheme();
-                setEmojiPagerAdapter();
                 break;
             case PrefData.KEY_CURRENCY_I:
                 arrKeyCode[28][PrefData.VAL_LAYOUT_NUMBER][PrefData.VAL_LAYOUT_ENGLISH] = getDefaultCurrency();
@@ -1586,9 +1495,7 @@ public class KeyboardService extends InputMethodService implements
 
     }
 
-    private void setEmojiPagerAdapter() {
-        pagerEmoji.setAdapter(adpEmojiPager);
-        setEmojiCategorySelection(pagerEmoji.getCurrentItem());
+    private void setEmojiBarTextSize() {
         if (keyboardSize < PrefData.VAL_KB_SIZE_PHONE_SMALL) {
             textAbc.setTextSize(SP, 12);
         } else {
@@ -1748,8 +1655,7 @@ public class KeyboardService extends InputMethodService implements
         return location[0];
     }
 
-    @Override
-    public void onClickEmoji(String emoji) {
+    private void commitEmoji(String emoji) {
         callTapEffect();
         getCurrentInputConnection().commitText(emoji, 1);
     }
