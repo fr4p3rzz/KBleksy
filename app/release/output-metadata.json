@@ -4,15 +4,15 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "it.keybeeproject.keybee",
+  "applicationId": "io.github.fr4p3rzz.flexbee",
   "variantName": "release",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 26,
-      "versionName": "2.1.0",
+      "versionCode": 27,
+      "versionName": "2.1.1",
       "outputFile": "app-release.apk"
     }
   ],

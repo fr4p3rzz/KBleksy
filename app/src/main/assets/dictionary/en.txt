@@ -136,7 +136,6 @@ great	588
 through	587
 you're	587
 last	586
-s	586
 that's	586
 while	586
 best	584
@@ -316,7 +315,6 @@ united	547
 using	547
 area	546
 black	546
-d	546
 following	546
 law	546
 makes	546
@@ -350,7 +348,6 @@ information	543
 local	543
 oh	543
 post	543
-t	543
 thanks	543
 video	543
 young	543
@@ -389,7 +386,6 @@ history	539
 known	539
 large	539
 lost	539
-m	539
 research	539
 room	539
 several	539
@@ -428,7 +424,6 @@ looks	536
 past	536
 possible	536
 wanted	536
-b	535
 cause	535
 due	535
 happy	535
@@ -437,7 +432,6 @@ members	535
 months	535
 move	535
 question	535
-r	535
 series	535
 wait	535
 woman	535
@@ -451,7 +445,6 @@ saw	534
 special	534
 watch	534
 won't	534
-c	533
 either	533
 fucking	533
 future	533
@@ -512,7 +505,6 @@ west	529
 works	529
 according	528
 available	528
-e	528
 education	528
 final	528
 former	528
@@ -614,7 +606,6 @@ position	521
 record	521
 similar	521
 total	521
-w	521
 above	520
 club	520
 common	520
@@ -633,7 +624,6 @@ st	520
 tv	520
 what's	520
 won	520
-x	520
 april	519
 center	519
 county	519
@@ -662,7 +652,6 @@ companies	518
 event	518
 higher	518
 hour	518
-l	518
 member	518
 middle	518
 needed	518
@@ -723,7 +712,6 @@ exactly	515
 giving	515
 ground	515
 meeting	515
-n	515
 provide	515
 questions	515
 relationship	515
@@ -762,7 +750,6 @@ league	513
 management	513
 match	513
 model	513
-p	513
 picture	513
 size	513
 step	513
@@ -776,7 +763,6 @@ groups	512
 hey	512
 key	512
 mom	512
-o	512
 page	512
 paid	512
 range	512
@@ -805,7 +791,6 @@ property	511
 quality	511
 send	511
 style	511
-u	511
 vote	511
 amazing	510
 august	510
@@ -859,7 +844,6 @@ door	508
 election	508
 european	508
 events	508
-f	508
 financial	508
 foreign	508
 hair	508
@@ -912,7 +896,6 @@ australia	506
 earth	506
 forget	506
 goal	506
-h	506
 huge	506
 internet	506
 listen	506
@@ -923,7 +906,6 @@ sea	506
 sir	506
 success	506
 towards	506
-v	506
 waiting	506
 ways	506
 access	505
@@ -995,7 +977,6 @@ specific	503
 standard	503
 tonight	503
 write	503
-y	503
 album	502
 century	502
 charge	502
@@ -1064,13 +1045,11 @@ described	500
 despite	500
 female	500
 focus	500
-g	500
 hi	500
 husband	500
 ice	500
 individual	500
 interesting	500
-j	500
 join	500
 kept	500
 leading	500
@@ -1296,7 +1275,6 @@ grand	491
 here's	491
 increased	491
 indian	491
-k	491
 literally	491
 luck	491
 marriage	491
@@ -2680,7 +2658,6 @@ perspective	456
 pregnant	456
 premier	456
 promote	456
-q	456
 revolution	456
 rooms	456
 severe	456
@@ -3181,7 +3158,6 @@ tears	447
 technique	447
 thin	447
 tied	447
-z	447
 accused	446
 adventure	446
 argue	446
@@ -11947,7 +11923,6 @@ wed	366
 wr	366
 yi	366
 zoe	366
-à	366
 acknowledging	365
 alec	365
 anthropology	365
@@ -17164,7 +17139,6 @@ xvi	340
 yielding	340
 zebra	340
 zionist	340
-α	340
 abrams	339
 aces	339
 aft	339
@@ -18334,7 +18308,6 @@ whores	335
 widened	335
 yin	335
 yun	335
-â	335
 academies	334
 acidic	334
 adherence	334
@@ -18856,7 +18829,6 @@ wilson's	333
 wrongful	333
 ww	333
 xu	333
-β	333
 aba	332
 acknowledgement	332
 adored	332
@@ -23229,7 +23201,6 @@ wiener	317
 wildcard	317
 wildfires	317
 yorkers	317
-ツ	317
 abc's	316
 accommodated	316
 affordability	316
@@ -24729,9 +24700,6 @@ workable	312
 wrinkle	312
 yak	312
 zhu	312
-ó	312
-ω	312
-в	312
 abdel	311
 abstracts	311
 abundantly	311
@@ -25736,7 +25704,6 @@ wronged	309
 yoke	309
 za	309
 zuma	309
-μm	309
 acorn	308
 aga	308
 ahmedabad	308
@@ -26402,7 +26369,6 @@ winter's	307
 worshipping	307
 yawn	307
 yiddish	307
-и	307
 adrift	306
 aegis	306
 aiden	306
@@ -27074,7 +27040,6 @@ yokohama	305
 young's	305
 yuki	305
 zig	305
-с	305
 abbreviations	304
 accra	304
 acosta	304
@@ -27815,7 +27780,6 @@ yew	303
 yugoslav	303
 zoey	303
 zoological	303
-γ	303
 accorded	302
 afb	302
 agar	302
@@ -28149,7 +28113,6 @@ yeon	302
 yvette	302
 zak	302
 zed	302
-é	302
 abridged	301
 absences	301
 acacia	301
@@ -29983,7 +29946,6 @@ yearn	297
 yolanda	297
 yonder	297
 zionists	297
-δ	297
 ababa	296
 abandons	296
 admires	296
@@ -31916,8 +31878,6 @@ yonkers	292
 yunnan	292
 zidane	292
 ziggy	292
-ü	292
-σ	292
 aberdeenshire	291
 abrasion	291
 accrue	291
@@ -32748,7 +32708,6 @@ woodruff	290
 worshiped	290
 xenon	290
 zo	290
-å	290
 abnormality	289
 acme	289
 acta	289
@@ -33138,7 +33097,6 @@ ys	289
 zaire	289
 zheng	289
 zine	289
-μ	289
 accumulates	288
 adamson	288
 adapts	288
@@ -33989,7 +33947,6 @@ wordsworth	287
 yaw	287
 zi	287
 zia	287
-λ	287
 academy's	286
 accidently	286
 accusers	286
@@ -35210,7 +35167,6 @@ xfinity	284
 yoshi	284
 zebras	284
 zhejiang	284
-φ	284
 abed	283
 absolve	283
 acapulco	283
@@ -35631,7 +35587,6 @@ xinhua	283
 yakima	283
 yamato	283
 yolks	283
-π	283
 abetting	282
 accolade	282
 accommodates	282
@@ -36440,9 +36395,6 @@ wristband	281
 xxl	281
 yarra	281
 yeltsin	281
-á	281
-ε	281
-θ	281
 abdication	280
 adirondack	280
 admittance	280
@@ -38261,7 +38213,6 @@ yams	277
 yorktown	277
 yui	277
 zeitgeist	277
-на	277
 aaron's	276
 abb	276
 accentuate	276
@@ -39205,7 +39156,6 @@ yar	275
 ypres	275
 zipped	275
 zorro	275
-è	275
 özil	275
 abduct	274
 abolitionist	274
@@ -42501,7 +42451,6 @@ zapata	268
 zeiss	268
 zhong	268
 zimmermann	268
-а	268
 abbott's	267
 abductions	267
 ably	267
@@ -42971,7 +42920,6 @@ zany	267
 zedd	267
 zeno	267
 zucker	267
-º	267
 aau	266
 abalone	266
 abdicate	266
@@ -43504,7 +43452,6 @@ yost	266
 yousef	266
 yuna	266
 zn	266
-ø	266
 abacus	265
 abbotsford	265
 abkhazia	265
@@ -44046,7 +43993,6 @@ yucca	265
 zaha	265
 zappa	265
 zx	265
-μg	265
 abhor	264
 abreu	264
 absentia	264
@@ -44634,7 +44580,6 @@ yeager	264
 yore	264
 zedong	264
 zeit	264
-ö	264
 aamir	263
 abdi	263
 aberrations	263
@@ -45713,7 +45658,6 @@ yamaguchi	262
 yesteryear	262
 ziggler	262
 zipping	262
-ã	262
 aced	261
 act's	261
 advantaged	261
@@ -50260,9 +50204,7 @@ xtra	254
 yougov	254
 zechariah	254
 zeitschrift	254
-ä	254
 être	254
-ʖ	254
 abl	253
 acolytes	253
 addo	253
@@ -50862,7 +50804,6 @@ zirconia	253
 zoloft	253
 zoo's	253
 zürich	253
-í	253
 aan	252
 abh	252
 acharya	252
@@ -52055,7 +51996,6 @@ yeet	251
 yhwh	251
 zealot	251
 zoologist	251
-ρ	251
 abattoir	250
 abbess	250
 abcs	250
@@ -52651,7 +52591,6 @@ yeasts	250
 yn	250
 yunus	250
 zeng	250
-و	250
 abramson	249
 acca	249
 adt	249
@@ -53253,9 +53192,6 @@ zan	249
 zeroed	249
 zod	249
 zs	249
-æ	249
-ð	249
-о	249
 abe's	248
 abhishek	248
 abounding	248
@@ -53856,7 +53792,6 @@ yucky	248
 zacks	248
 zafar	248
 zahir	248
-ª	248
 abbé	247
 aber	247
 acclimated	247
@@ -54461,7 +54396,6 @@ yor	247
 zilch	247
 zoe's	247
 zoran	247
-η	247
 abductor	246
 abstentions	246
 actualization	246
@@ -56394,7 +56328,6 @@ zakaria	244
 zakir	244
 zoltan	244
 zookeeper	244
-τ	244
 abbots	243
 abcd	243
 abramovich	243
@@ -57653,7 +57586,6 @@ yy	242
 zaheer	242
 zardari	242
 zoot	242
-к	242
 aaas	241
 aaf	241
 abdulla	241
@@ -58307,7 +58239,6 @@ zoolander	241
 zooplankton	241
 zoro	241
 zuni	241
-ψ	241
 aadhaar	240
 aapl	240
 abelian	240
@@ -58969,7 +58900,6 @@ zimbabweans	240
 zinger	240
 zit	240
 zwei	240
-þ	240
 aardvark	239
 absalom	239
 abyssal	239
@@ -62452,7 +62382,6 @@ zf	235
 zhivago	235
 zohar	235
 zygote	235
-年	235
 abad	234
 acai	234
 accoutrements	234
@@ -63875,7 +63804,6 @@ zeeland	233
 zeroing	233
 álvaro	233
 école	233
-не	233
 abernethy	232
 abundances	232
 abyssinian	232
@@ -64654,7 +64582,6 @@ yasuo	232
 yh	232
 yuka	232
 ziva	232
-つ	232
 aal	231
 abdullahi	231
 abhorred	231
@@ -66154,8 +66081,6 @@ yugo	230
 yuval	230
 ziploc	230
 zito	230
-ı	230
-κ	230
 abled	229
 aboot	229
 acha	229
@@ -66923,7 +66848,6 @@ yuvraj	229
 zeman	229
 zhuang	229
 zwischen	229
-ñ	229
 aab	228
 abaddon	228
 abbasi	228
@@ -67703,8 +67627,6 @@ yoni	228
 youse	228
 zach's	228
 zanesville	228
-по	228
-の	228
 aai	227
 abating	227
 abbeys	227
@@ -69292,9 +69214,6 @@ zalman	226
 zina	226
 zong	226
 zoroastrianism	226
-ê	226
-ô	226
-χ	226
 aarons	225
 acetylation	225
 achebe	225
@@ -70096,7 +70015,6 @@ zipline	225
 zno	225
 zoster	225
 zulfiqar	225
-月	225
 abacha	224
 abaya	224
 abney	224
@@ -70882,7 +70800,6 @@ yugoslavian	224
 zahid	224
 zero's	224
 és	224
-ν	224
 aaaaah	223
 aarti	223
 abbreviate	223
@@ -71730,7 +71647,6 @@ zarif	223
 zawahiri	223
 zay	223
 zug	223
-ξ	223
 abdulrahman	222
 abg	222
 abydos	222
@@ -72625,9 +72541,6 @@ zec	222
 zellweger	222
 zendaya	222
 ziad	222
-ï	222
-και	222
-у	222
 absconding	221
 acceptably	221
 ace's	221
@@ -76092,7 +76005,6 @@ zep	218
 zk	218
 zoidberg	218
 zt	218
-ι	218
 abcnews	217
 abhay	217
 absa	217
@@ -76533,7 +76445,6 @@ jhansi	217
 ji's	217
 josette	217
 joysticks	217
-jørgen	217
 kaczynski	217
 kaki	217
 kassim	217
@@ -77015,8 +76926,6 @@ zog	217
 zook	217
 zuniga	217
 zvi	217
-за	217
-я	217
 aag	216
 aberdare	216
 abided	216
@@ -77901,7 +77810,6 @@ zis	216
 zm	216
 zoologists	216
 émile	216
-ﾉ	216
 aa's	215
 abbasid	215
 accts	215
@@ -78811,7 +78719,6 @@ zetterberg	215
 zeynep	215
 zinke	215
 ziplock	215
-الله	215
 aaahhh	214
 aalborg	214
 aami	214
@@ -79709,9 +79616,6 @@ zebedee	214
 zenobia	214
 zeppelin's	214
 zululand	214
-ç	214
-д	214
-日	214
 abattoirs	213
 abdo	213
 abel's	213
@@ -80547,7 +80451,6 @@ transubstantiation	213
 tremain	213
 trg	213
 trivium	213
-tromsø	213
 trousseau	213
 trudi	213
 trung	213
@@ -81442,7 +81345,6 @@ sweeney's	212
 switchers	212
 syllogism	212
 sysadmin	212
-søren	212
 taba	212
 tabernacles	212
 tainting	212
@@ -82525,8 +82427,6 @@ zé	211
 är	211
 étienne	211
 études	211
-ə	211
-ง	211
 aaaaaand	210
 aahh	210
 abarth	210
@@ -83512,7 +83412,6 @@ zolpidem	210
 zon	210
 zubair	210
 zumwalt	210
-ˈ	210
 abdurrahman	209
 abq	209
 abstinent	209
@@ -84519,11 +84418,6 @@ zl	209
 zoroaster	209
 émigré	209
 était	209
-е	209
-з	209
-في	209
-ー	209
-ヽ	209
 aao	208
 abrogate	208
 acanthus	208
@@ -85506,8 +85400,6 @@ zhongshan	208
 zima	208
 zool	208
 zygomatic	208
-κb	208
-καὶ	208
 abang	207
 abhimanyu	207
 aborts	207
@@ -86515,8 +86407,6 @@ zdf	207
 zhuge	207
 zingers	207
 zuid	207
-ś	207
-г	207
 abdelkader	206
 accustom	206
 achtung	206
@@ -87518,8 +87408,6 @@ zg	206
 zimmer's	206
 zwingli	206
 în	206
-ζ	206
-р	206
 aaronson	205
 aave	205
 abdicating	205
@@ -88541,7 +88429,6 @@ zloty	205
 zodiacal	205
 zouk	205
 zuo	205
-ಠ	205
 aaaaa	204
 aaahh	204
 abdu	204
@@ -89605,7 +89492,6 @@ zombieland	204
 zuck	204
 zvezda	204
 île	204
-من	204
 aand	203
 abbr	203
 abodes	203
@@ -89707,7 +89593,6 @@ bgr	203
 bhabha	203
 biggin	203
 bilious	203
-bjørn	203
 blackguard	203
 blazin	203
 bleek	203
@@ -90672,7 +90557,6 @@ zarate	203
 zari	203
 zatanna	203
 zein	203
-от	203
 ab's	202
 ablutions	202
 acc's	202
@@ -91719,8 +91603,6 @@ zinnia	202
 zofia	202
 zorba	202
 zwolle	202
-عن	202
-ℓ	202
 abdullah's	201
 abrahamson	201
 abseiling	201
@@ -92812,7 +92694,6 @@ zither	201
 zj	201
 zoomer	201
 zy	201
-н	201
 abbs	200
 abellio	200
 absurdum	200
@@ -93955,8 +93836,6 @@ zira	200
 zomg	200
 élan	200
 été	200
-š	200
-ž	200
 aadhar	199
 abbado	199
 achromatic	199
@@ -94996,8 +94875,6 @@ zohra	199
 zombie's	199
 zoroastrians	199
 zydeco	199
-ο	199
-из	199
 abbotts	198
 abboud	198
 acceding	198
@@ -96016,7 +95893,6 @@ zante	198
 zhenya	198
 ziv	198
 žižek	198
-は	198
 aaaaaah	197
 aacta	197
 aaw	197
@@ -97034,7 +96910,6 @@ sverdrup	197
 swansea's	197
 symmes	197
 synergistically	197
-sørensen	197
 takeru	197
 tanisha	197
 tanith	197
@@ -97176,9 +97051,6 @@ ziyad	197
 zombified	197
 zowie	197
 élysées	197
-μl	197
-μs	197
-п	197
 aage	196
 abdoulaye	196
 abramoff	196

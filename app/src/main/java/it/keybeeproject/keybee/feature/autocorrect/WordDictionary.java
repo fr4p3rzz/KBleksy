@@ -1,11 +1,13 @@
 package it.keybeeproject.keybee.feature.autocorrect;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 public final class WordDictionary {
 
@@ -13,21 +15,20 @@ public final class WordDictionary {
     private static final int FIELD_COUNT = 2;
     private static final float ZIPF_SCALE = 100f;
 
-    private final Map<Integer, List<Entry>> entriesByTapCount;
-    private final Map<String, Entry> entriesByWord;
+    private final List<Entry> entries;
+    private final KeyTrie trie;
 
-    private WordDictionary(Map<Integer, List<Entry>> entriesByTapCount, Map<String, Entry> entriesByWord) {
-        this.entriesByTapCount = entriesByTapCount;
-        this.entriesByWord = entriesByWord;
+    private WordDictionary(List<Entry> entries, KeyTrie trie) {
+        this.entries = entries;
+        this.trie = trie;
     }
 
     public static WordDictionary empty() {
-        return new WordDictionary(Collections.<Integer, List<Entry>>emptyMap(), Collections.<String, Entry>emptyMap());
+        return build(new ArrayList<Entry>());
     }
 
     public static WordDictionary parse(List<String> lines) {
-        Map<Integer, List<Entry>> entriesByTapCount = new HashMap<>();
-        Map<String, Entry> entriesByWord = new HashMap<>();
+        List<Entry> entries = new ArrayList<>(lines.size());
         for (String line : lines) {
             String[] fields = line.split(FIELD_SEPARATOR);
             if (fields.length != FIELD_COUNT || fields[0].isEmpty()) {
@@ -39,57 +40,85 @@ public final class WordDictionary {
             } catch (NumberFormatException e) {
                 continue;
             }
-            addEntry(entriesByTapCount, entriesByWord, fields[0], zipf);
+            entries.add(new Entry(fields[0], zipf));
         }
-        return new WordDictionary(entriesByTapCount, entriesByWord);
+        return build(entries);
     }
 
     public static WordDictionary fromWords(Collection<String> words, float zipf) {
-        Map<Integer, List<Entry>> entriesByTapCount = new HashMap<>();
-        Map<String, Entry> entriesByWord = new HashMap<>();
+        List<Entry> entries = new ArrayList<>(words.size());
         for (String word : words) {
             if (!word.isEmpty()) {
-                addEntry(entriesByTapCount, entriesByWord, word, zipf);
+                entries.add(new Entry(word, zipf));
             }
         }
-        return new WordDictionary(entriesByTapCount, entriesByWord);
+        return build(entries);
     }
 
-    private static void addEntry(Map<Integer, List<Entry>> entriesByTapCount, Map<String, Entry> entriesByWord,
-                                 String word, float zipf) {
-        String key = WordForm.key(word);
-        if (entriesByWord.containsKey(key)) {
-            return;
+    private static WordDictionary build(List<Entry> candidates) {
+        Set<String> keys = new HashSet<>();
+        List<FoldedEntry> foldedEntries = new ArrayList<>(candidates.size());
+        for (Entry candidate : candidates) {
+            if (keys.add(candidate.getWord())) {
+                foldedEntries.add(new FoldedEntry(candidate));
+            }
         }
-        Entry entry = new Entry(key, zipf);
-        entriesByWord.put(key, entry);
-        int tapCount = WordForm.countTaps(key);
-        List<Entry> entries = entriesByTapCount.get(tapCount);
-        if (entries == null) {
-            entries = new ArrayList<>();
-            entriesByTapCount.put(tapCount, entries);
+        Collections.sort(foldedEntries, new Comparator<FoldedEntry>() {
+            @Override
+            public int compare(FoldedEntry first, FoldedEntry second) {
+                return first.fold.compareTo(second.fold);
+            }
+        });
+        Entry[] entries = new Entry[foldedEntries.size()];
+        String[] folds = new String[entries.length];
+        float[] zipfs = new float[entries.length];
+        for (int i = 0; i < entries.length; i++) {
+            entries[i] = foldedEntries.get(i).entry;
+            folds[i] = foldedEntries.get(i).fold;
+            zipfs[i] = entries[i].getZipf();
         }
-        entries.add(entry);
+        return new WordDictionary(Collections.unmodifiableList(Arrays.asList(entries)), KeyTrie.build(folds, zipfs));
     }
 
-    public List<Entry> getEntries(int tapCount) {
-        List<Entry> entries = entriesByTapCount.get(tapCount);
-        if (entries == null) {
-            return Collections.emptyList();
-        }
+    public List<Entry> getAllEntries() {
         return entries;
     }
 
+    public List<Entry> getVariants(String fold) {
+        int node = trie.find(fold);
+        if (node == KeyTrie.NONE || !trie.isTerminal(node)) {
+            return Collections.emptyList();
+        }
+        return getTerminalEntries(node);
+    }
+
+    public Entry find(String key) {
+        for (Entry entry : getVariants(WordForm.fold(key))) {
+            if (entry.getWord().equals(key)) {
+                return entry;
+            }
+        }
+        return null;
+    }
+
     public boolean contains(String word) {
-        return entriesByWord.containsKey(WordForm.key(word));
+        return find(WordForm.key(word)) != null;
     }
 
     public float getZipf(String word) {
-        Entry entry = entriesByWord.get(WordForm.key(word));
+        Entry entry = find(WordForm.key(word));
         if (entry == null) {
             return 0f;
         }
         return entry.getZipf();
+    }
+
+    KeyTrie getTrie() {
+        return trie;
+    }
+
+    List<Entry> getTerminalEntries(int node) {
+        return entries.subList(trie.getTerminalStart(node), trie.getTerminalEnd(node));
     }
 
     public static final class Entry {
@@ -98,7 +127,7 @@ public final class WordDictionary {
         private final float zipf;
 
         private Entry(String word, float zipf) {
-            this.word = word;
+            this.word = WordForm.key(word);
             this.zipf = zipf;
         }
 
@@ -108,6 +137,17 @@ public final class WordDictionary {
 
         public float getZipf() {
             return zipf;
+        }
+    }
+
+    private static final class FoldedEntry {
+
+        private final Entry entry;
+        private final String fold;
+
+        private FoldedEntry(Entry entry) {
+            this.entry = entry;
+            this.fold = WordForm.fold(entry.getWord());
         }
     }
 }

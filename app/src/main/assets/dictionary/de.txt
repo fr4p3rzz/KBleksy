@@ -163,7 +163,6 @@ weiter	575
 wirklich	575
 ihnen	574
 ihren	574
-s	574
 mann	573
 wohl	573
 drei	572
@@ -199,7 +198,6 @@ einmal	566
 frau	566
 stadt	566
 welt	566
-d	565
 gehen	565
 gemacht	565
 genau	565
@@ -220,7 +218,6 @@ recht	561
 finden	560
 geben	560
 kinder	560
-m	560
 werde	560
 geld	559
 gleich	559
@@ -259,7 +256,6 @@ fall	554
 gab	554
 kannst	554
 sicher	554
-e	553
 frauen	553
 ihrem	553
 kam	553
@@ -278,7 +274,6 @@ allerdings	551
 art	551
 schnell	551
 sollen	551
-u	551
 darf	550
 jeden	550
 jemand	550
@@ -292,7 +287,6 @@ seite	549
 spiel	549
 weitere	549
 wenig	549
-b	548
 heisst	548
 liebe	548
 oft	548
@@ -327,7 +321,6 @@ gesehen	542
 kleine	542
 spielen	542
 weniger	542
-c	541
 familie	541
 ging	541
 haus	541
@@ -338,7 +331,6 @@ bleibt	540
 eigenen	540
 je	540
 möglich	540
-n	540
 weit	540
 deshalb	539
 eben	539
@@ -392,7 +384,6 @@ abend	532
 dank	532
 ebenfalls	532
 eher	532
-h	532
 hinter	532
 mag	532
 musik	532
@@ -435,7 +426,6 @@ egal	528
 gesellschaft	528
 hoch	528
 letzte	528
-r	528
 stark	528
 alter	527
 anfang	527
@@ -500,12 +490,10 @@ dürfen	522
 früher	522
 geworden	522
 ii	522
-l	522
 prozent	522
 sohn	522
 spass	522
 stelle	522
-v	522
 wort	522
 bereich	521
 besteht	521
@@ -514,7 +502,6 @@ ernst	521
 gross	521
 mensch	521
 mädchen	521
-o	521
 vater	521
 zukunft	521
 darum	520
@@ -537,7 +524,6 @@ jedem	519
 manchmal	519
 raus	519
 super	519
-t	519
 tut	519
 wahl	519
 wert	519
@@ -619,7 +605,6 @@ name	514
 partei	514
 reden	514
 seiten	514
-w	514
 willst	514
 wobei	514
 zweite	514
@@ -632,7 +617,6 @@ spiele	513
 spielt	513
 sprechen	513
 video	513
-x	513
 august	512
 bilder	512
 dachte	512
@@ -649,14 +633,12 @@ einigen	511
 frankfurt	511
 freund	511
 insbesondere	511
-p	511
 per	511
 peter	511
 raum	511
 spricht	511
 system	511
 tatsächlich	511
-z	511
 anderem	510
 bekommt	510
 erreicht	510
@@ -673,7 +655,6 @@ suche	510
 versucht	510
 bedeutet	509
 einsatz	509
-f	509
 falls	509
 gleichzeitig	509
 grosser	509
@@ -722,7 +703,6 @@ bad	506
 band	506
 chance	506
 fehler	506
-g	506
 gebracht	506
 hallo	506
 hinaus	506
@@ -983,7 +963,6 @@ etc	493
 gibt's	493
 gmbh	493
 hey	493
-k	493
 klingt	493
 knapp	493
 mannschaft	493
@@ -1126,7 +1105,6 @@ erfolgreich	487
 freude	487
 http	487
 interessiert	487
-j	487
 jungs	487
 leistung	487
 lieben	487
@@ -2259,7 +2237,6 @@ pflicht	456
 ruf	456
 ruft	456
 singen	456
-y	456
 zeug	456
 zeugen	456
 zweiter	456
@@ -4316,7 +4293,6 @@ nsa	424
 oper	424
 oscar	424
 pünktlich	424
-q	424
 ressourcen	424
 restlichen	424
 roth	424
@@ -4685,7 +4661,6 @@ wohnzimmer	420
 wuppertal	420
 zellen	420
 zusätzlichen	420
-à	420
 adler	419
 alice	419
 angelegenheit	419
@@ -6867,7 +6842,6 @@ zukünftig	400
 zukünftige	400
 zukünftigen	400
 ära	400
-ü	400
 üblicherweise	400
 ak	399
 analysiert	399
@@ -7974,7 +7948,6 @@ zuverlässig	392
 ähnlicher	392
 älterer	392
 ärgern	392
-ö	392
 überlege	392
 abgerissen	391
 adrian	391
@@ -9234,7 +9207,6 @@ wappen	384
 warschau	384
 weibchen	384
 workshops	384
-ä	384
 übt	384
 abgang	383
 allenfalls	383
@@ -13264,8 +13236,6 @@ zusage	363
 zwerg	363
 öbb	363
 öfteren	363
-ø	363
-a	362
 abneigung	362
 af	362
 aggressiven	362
@@ -16514,7 +16484,6 @@ zuverlässige	350
 übereinander	350
 übergibt	350
 überschreitet	350
-ツ	350
 abgerundet	349
 abkehr	349
 ablösung	349
@@ -18142,7 +18111,6 @@ humanismus	344
 höherem	344
 hörbar	344
 hübner	344
-i	344
 infolgedessen	344
 informativ	344
 inspektor	344
@@ -18643,7 +18611,6 @@ züchten	343
 ökostrom	343
 übermitteln	343
 überschätzt	343
-ʖ	343
 aargau	342
 abbild	342
 abgeschrieben	342
@@ -21991,7 +21958,6 @@ zurückblicken	333
 zurückzugeben	333
 zynismus	333
 zölle	333
-á	333
 älteres	333
 ökumenischen	333
 österreichisches	333
@@ -23097,7 +23063,6 @@ zurückgehalten	330
 zweijährigen	330
 überregionale	330
 übersetzte	330
-в	330
 abendlandes	329
 abschliesst	329
 abteil	329
@@ -28030,7 +27995,6 @@ zz	318
 überm	318
 übermacht	318
 übriges	318
-и	318
 abendstunden	317
 abhebt	317
 ablehnend	317
@@ -29884,7 +29848,6 @@ zögerlich	314
 übersichtlicher	314
 überweist	314
 überwältigende	314
-с	314
 abendblatt	313
 ablage	313
 abschottung	313
@@ -35493,7 +35456,6 @@ zähneputzen	303
 überfällt	303
 übernatürlichen	303
 überschüsse	303
-μg	303
 abgemacht	302
 abgeschlossenes	302
 abgezockt	302
@@ -37205,7 +37167,6 @@ zurückzulegen	300
 zusammengebracht	300
 zusammensein	300
 zwergen	300
-è	300
 übels	300
 überdurchschnittliche	300
 übergewichtig	300
@@ -37782,7 +37743,6 @@ zäher	299
 überschneiden	299
 überschüttet	299
 überwältigenden	299
-α	299
 abgeschirmt	298
 abging	298
 abordnung	298
@@ -40867,7 +40827,6 @@ zwist	294
 zählende	294
 zählst	294
 zünfte	294
-â	294
 ökosysteme	294
 überdecken	294
 übergangsregierung	294
@@ -44837,7 +44796,6 @@ zügige	288
 überschuldung	288
 übertreibungen	288
 überzeugendes	288
-ω	288
 abgeladen	287
 abgesägt	287
 abgewandelt	287
@@ -47018,7 +46976,6 @@ züchtet	285
 übersichtskarte	285
 überspielen	285
 überwachungsstaat	285
-на	285
 abberufen	284
 abgeschottet	284
 ablichten	284
@@ -50024,7 +49981,6 @@ zyklon	281
 überschlug	281
 überstürzt	281
 überzeugungskraft	281
-μm	281
 abgeholzt	280
 ablaufdatum	280
 absetzbar	280
@@ -53108,7 +53064,6 @@ zücken	277
 übergängen	277
 überholung	277
 übertreibst	277
-π	277
 abführmittel	276
 abfüllen	276
 abscheuliche	276
@@ -53940,7 +53895,6 @@ zwettl	276
 zwinker	276
 zwischenraum	276
 zöller	276
-ã	276
 äffchen	276
 ähren	276
 öffentl	276
@@ -57317,12 +57271,10 @@ zusammenschlagen	272
 zuzog	272
 zuzuweisen	272
 zwielichtige	272
-º	272
 überbevölkerung	272
 übermalt	272
 übertrumpfen	272
 überwältigender	272
-σ	272
 aaaah	271
 abhaben	271
 abhaltung	271
@@ -58166,7 +58118,6 @@ zügigen	271
 überlebenschance	271
 überreichten	271
 überschwemmen	271
-β	271
 aar	270
 abgasen	270
 abhacken	270
@@ -60792,7 +60743,6 @@ zwangsjacke	268
 zynischer	268
 zyste	268
 ächten	268
-é	268
 öff	268
 ölindustrie	268
 überallhin	268
@@ -64560,8 +64510,6 @@ zx	264
 übersenden	264
 überstürzen	264
 überwies	264
-λ	264
-μ	264
 abbaubar	263
 abgedrückt	263
 abgefasst	263
@@ -72681,7 +72629,6 @@ züri	256
 überwogen	256
 überzeug	256
 übriggebliebenen	256
-а	256
 aarons	255
 abgemildert	255
 abgetastet	255
@@ -78274,7 +78221,6 @@ zünftige	251
 übermässigem	251
 überschwemmten	251
 übungsplatz	251
-φ	251
 abarth	250
 abbestellen	250
 abbilder	250
@@ -79438,7 +79384,6 @@ zürichs	250
 übersättigt	250
 überwachungssystem	250
 übungs	250
-о	250
 abgeblieben	249
 abgebrüht	249
 abgeschnittene	249
@@ -85389,7 +85334,6 @@ zügiger	245
 übersprang	245
 übertragbarkeit	245
 übertragenden	245
-м	245
 abap	244
 abartigen	244
 abbauprodukte	244
@@ -86606,7 +86550,6 @@ zwangsgebühren	244
 zwischenmenschlicher	244
 zwischenstopps	244
 ärztehaus	244
-å	244
 überspannen	244
 abendschau	243
 abfahrtszeiten	243
@@ -87894,7 +87837,6 @@ zwischengelagert	243
 özkan	243
 überhitzten	243
 überstandener	243
-к	243
 abfedern	242
 abgebunden	242
 abgelehnter	242
@@ -90441,7 +90383,6 @@ zweithäufigste	241
 zwolle	241
 ángel	241
 été	241
-í	241
 ölfarbe	241
 ölfeld	241
 ösis	241
@@ -90449,7 +90390,6 @@ zwolle	241
 überbegriff	241
 übergangsregelung	241
 übergezogen	241
-δ	241
 abbado	240
 abfälligen	240
 abgefuckten	240
@@ -93111,7 +93051,6 @@ zündschnur	239
 übernachtungsmöglichkeit	239
 überschüssen	239
 überstandenen	239
-θ	239
 aalborg	238
 abblendlicht	238
 abdriften	238
@@ -94311,7 +94250,6 @@ stop	220
 switzerland	220
 thunder	220
 xiao	220
-γ	220
 augmented	219
 beanie	219
 boiler	219
@@ -94601,7 +94539,6 @@ theme	211
 versa	211
 wad	211
 wedding	211
-ó	211
 apocalypse	210
 devlin	210
 donnelly	210

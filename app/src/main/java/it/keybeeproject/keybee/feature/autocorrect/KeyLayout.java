@@ -16,8 +16,14 @@ public final class KeyLayout {
     private final float[] centerX;
     private final float[] centerY;
     private final float keyWidth;
+    private final float spaceX;
+    private final float spaceY;
 
     public KeyLayout(char[] letters, float[] centerX, float[] centerY, float keyWidth) {
+        this(letters, centerX, centerY, keyWidth, Float.NaN, Float.NaN);
+    }
+
+    public KeyLayout(char[] letters, float[] centerX, float[] centerY, float keyWidth, float spaceX, float spaceY) {
         Arrays.fill(keyByCommonLetter, UNRESOLVED);
         for (int i = 0; i < letters.length; i++) {
             store(Character.toLowerCase(letters[i]), i);
@@ -25,6 +31,8 @@ public final class KeyLayout {
         this.centerX = centerX;
         this.centerY = centerY;
         this.keyWidth = keyWidth;
+        this.spaceX = spaceX;
+        this.spaceY = spaceY;
     }
 
     public static boolean isTextKey(char keyCode) {
@@ -50,8 +58,24 @@ public final class KeyLayout {
         return centerY[key];
     }
 
+    public int getKeyCount() {
+        return centerX.length;
+    }
+
     public float getKeyWidth() {
         return keyWidth;
+    }
+
+    public boolean hasSpace() {
+        return !Float.isNaN(spaceX) && !Float.isNaN(spaceY);
+    }
+
+    public float getSpaceX() {
+        return spaceX;
+    }
+
+    public float getSpaceY() {
+        return spaceY;
     }
 
     private int findBaseKey(char letter) {

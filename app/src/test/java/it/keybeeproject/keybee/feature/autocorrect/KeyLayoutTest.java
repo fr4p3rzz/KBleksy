@@ -60,4 +60,13 @@ public class KeyLayoutTest {
         assertEquals(1, greek.findKey('à'));
         assertEquals(1, greek.findKey('à'));
     }
+
+    @Test
+    public void storesOptionalSpaceCenter() {
+        assertFalse(LAYOUT.hasSpace());
+        KeyLayout spaced = new KeyLayout(new char[]{'a'}, new float[]{0f}, new float[]{0f}, 1f, 2f, 3f);
+        assertTrue(spaced.hasSpace());
+        assertEquals(2f, spaced.getSpaceX(), DELTA);
+        assertEquals(3f, spaced.getSpaceY(), DELTA);
+    }
 }

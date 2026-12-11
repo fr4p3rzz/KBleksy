@@ -23,6 +23,7 @@ public final class AutoCorrector {
     private final int[] screenLocation = new int[2];
     private final float[] keyCenter = new float[2];
     private ButtonHexagon[] buttons;
+    private char spaceKeyCode;
     private KeyLayout keyLayout;
     private LanguageModel languageModel;
     private int modelLanguageLayout = NO_LANGUAGE;
@@ -37,8 +38,9 @@ public final class AutoCorrector {
         this.context = context;
     }
 
-    public void setButtons(ButtonHexagon[] buttons) {
+    public void setButtons(ButtonHexagon[] buttons, char spaceKeyCode) {
         this.buttons = buttons;
+        this.spaceKeyCode = spaceKeyCode;
         touchDownButton = null;
         keyLayout = null;
         for (final ButtonHexagon button : buttons) {
@@ -244,8 +246,16 @@ public final class AutoCorrector {
         float[] centerX = new float[letterCount];
         float[] centerY = new float[letterCount];
         float keyWidth = 0f;
+        float spaceX = Float.NaN;
+        float spaceY = Float.NaN;
         int key = 0;
         for (ButtonHexagon button : buttons) {
+            if (button.getKeyCode() == spaceKeyCode) {
+                locateCenter(button);
+                spaceX = keyCenter[0];
+                spaceY = keyCenter[1];
+                continue;
+            }
             if (!KeyLayout.isTextKey(button.getKeyCode())) {
                 continue;
             }
@@ -259,7 +269,7 @@ public final class AutoCorrector {
         if (letterCount == 0 || keyWidth <= 0f) {
             return null;
         }
-        return new KeyLayout(letters, centerX, centerY, keyWidth);
+        return new KeyLayout(letters, centerX, centerY, keyWidth, spaceX, spaceY);
     }
 
     private boolean recordKeyCenters(String word) {
