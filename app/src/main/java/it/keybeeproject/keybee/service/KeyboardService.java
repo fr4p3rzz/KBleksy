@@ -221,7 +221,7 @@ public class KeyboardService extends InputMethodService implements
         if (autoCorrector == null) {
             autoCorrector = new AutoCorrector(this);
         }
-        autoCorrector.setButtons(arrButtons);
+        autoCorrector.setButtons(arrButtons, KEYCODE_SPACE);
 
         viewSwipe.setVisibility(isTwipeEnabled ? View.VISIBLE : View.GONE);
 

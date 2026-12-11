@@ -9,6 +9,7 @@ public final class WordForm {
     public static final int MAX_USER_WORD_LENGTH = 40;
 
     private static final String TYPOGRAPHIC_APOSTROPHE = "’";
+    private static final char FIRST_NON_ASCII = 0x80;
 
     private WordForm() {
     }
@@ -33,6 +34,18 @@ public final class WordForm {
             return letter;
         }
         return decomposed.charAt(0);
+    }
+
+    public static String fold(String word) {
+        StringBuilder folded = new StringBuilder(word.length());
+        for (int i = 0; i < word.length(); i++) {
+            char letter = Character.toLowerCase(word.charAt(i));
+            if (letter == APOSTROPHE) {
+                continue;
+            }
+            folded.append(letter < FIRST_NON_ASCII ? letter : baseLetter(letter));
+        }
+        return folded.toString();
     }
 
     public static boolean isWordChar(char character) {

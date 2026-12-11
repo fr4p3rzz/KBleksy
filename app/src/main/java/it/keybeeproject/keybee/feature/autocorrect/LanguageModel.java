@@ -21,6 +21,7 @@ final class LanguageModel {
     private final String languageCode;
     private final ElisionRules elisionRules;
     private volatile WordDictionary dictionary;
+    private volatile CharacterModel characterModel;
     private boolean isDictionaryRequested;
     private WordDictionary personalDictionary;
     private String personalWordsJson;
@@ -40,16 +41,12 @@ final class LanguageModel {
         if (baseDictionary == null) {
             return TouchDecoder.Result.empty();
         }
-        return TouchDecoder.decode(word, touches[0], touches[1], layout, elisionRules, getLearnedWeights(),
-                baseDictionary, getPersonalDictionary());
+        return TouchDecoder.decode(word, touches[0], touches[1], layout, createLexicon(baseDictionary));
     }
 
     boolean isKnown(String word) {
         WordDictionary baseDictionary = getDictionary();
-        if (baseDictionary == null || baseDictionary.contains(word) || getPersonalDictionary().contains(word)) {
-            return true;
-        }
-        return elisionRules.isElidedForm(word) && baseDictionary.contains(ElisionRules.getElidedWord(word));
+        return baseDictionary == null || createLexicon(baseDictionary).isKnown(WordForm.key(word));
     }
 
     void learn(String word, float delta) {
@@ -74,13 +71,20 @@ final class LanguageModel {
         learnedWeightsJson = UserWordStore.saveWeights(context, languageLayout, learnedWeights);
     }
 
+    private Lexicon createLexicon(WordDictionary baseDictionary) {
+        return new Lexicon(elisionRules, getLearnedWeights(), characterModel, baseDictionary, getPersonalDictionary());
+    }
+
     private WordDictionary getDictionary() {
         if (dictionary == null && !isDictionaryRequested) {
             isDictionaryRequested = true;
             new Thread(new Runnable() {
                 @Override
                 public void run() {
-                    dictionary = WordDictionary.parse(readAsset(DICTIONARY_DIRECTORY + languageCode + DATA_EXTENSION));
+                    WordDictionary parsedDictionary = WordDictionary.parse(
+                            readAsset(DICTIONARY_DIRECTORY + languageCode + DATA_EXTENSION));
+                    characterModel = CharacterModel.build(parsedDictionary);
+                    dictionary = parsedDictionary;
                 }
             }).start();
         }

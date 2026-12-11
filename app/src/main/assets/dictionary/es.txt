@@ -80,7 +80,6 @@ mucho	595
 tan	595
 ver	595
 vida	595
-e	593
 ese	593
 han	593
 mismo	593
@@ -252,7 +251,6 @@ sé	549
 vamos	549
 van	549
 ante	548
-d	548
 dar	548
 embargo	548
 favor	548
@@ -311,7 +309,6 @@ incluso	541
 primero	541
 real	541
 vas	541
-c	540
 cuatro	540
 desarrollo	540
 hijo	540
@@ -418,7 +415,6 @@ digo	528
 empresa	528
 especial	528
 hola	528
-m	528
 paz	528
 policía	528
 queda	528
@@ -511,7 +507,6 @@ justicia	521
 libertad	521
 nuestras	521
 pesar	521
-s	521
 tampoco	521
 venezuela	521
 allá	520
@@ -524,7 +519,6 @@ imagen	520
 importa	520
 norte	520
 octubre	520
-p	520
 político	520
 principal	520
 propia	520
@@ -565,7 +559,6 @@ nuevas	517
 partidos	517
 partir	517
 película	517
-q	517
 república	517
 resto	517
 vuelta	517
@@ -582,11 +575,9 @@ precio	516
 respuesta	516
 seis	516
 simplemente	516
-x	516
 única	516
 agosto	515
 aun	515
-b	515
 cargo	515
 comida	515
 cuales	515
@@ -598,7 +589,6 @@ leer	515
 llama	515
 llevar	515
 miembros	515
-n	515
 padres	515
 pena	515
 producción	515
@@ -631,7 +621,6 @@ necesito	513
 noticias	513
 plaza	513
 septiembre	513
-u	513
 usar	513
 valor	513
 vivo	513
@@ -644,7 +633,6 @@ europa	512
 fecha	512
 feliz	512
 iglesia	512
-l	512
 necesario	512
 obras	512
 políticos	512
@@ -737,7 +725,6 @@ oro	507
 par	507
 plata	507
 puerta	507
-r	507
 relaciones	507
 sola	507
 ayudar	506
@@ -817,7 +804,6 @@ preguntas	503
 radio	503
 sale	503
 trabajadores	503
-v	503
 viejo	503
 administración	502
 comisión	502
@@ -905,7 +891,6 @@ sabemos	498
 sexo	498
 siete	498
 siguientes	498
-t	498
 tambien	498
 texto	498
 tiempos	498
@@ -970,7 +955,6 @@ económica	495
 escrito	495
 esperando	495
 gustaría	495
-h	495
 interesante	495
 jamás	495
 juicio	495
@@ -1120,7 +1104,6 @@ diga	489
 distancia	489
 doble	489
 familias	489
-j	489
 jesús	489
 marca	489
 memoria	489
@@ -1147,7 +1130,6 @@ daño	488
 elementos	488
 equipos	488
 esfuerzo	488
-f	488
 fuentes	488
 gratis	488
 hacía	488
@@ -1293,7 +1275,6 @@ enfermedad	482
 escena	482
 estructura	482
 fines	482
-g	482
 golpe	482
 grado	482
 hacemos	482
@@ -1360,7 +1341,6 @@ festival	480
 generales	480
 gobernador	480
 hotel	480
-k	480
 lograr	480
 matar	480
 mismas	480
@@ -4143,9 +4123,7 @@ tragedia	428
 venganza	428
 vigente	428
 volar	428
-z	428
 ácido	428
-ó	428
 ademas	427
 afectados	427
 apartamento	427
@@ -4494,7 +4472,6 @@ vencer	424
 verás	424
 vivió	424
 volvieron	424
-º	424
 éstas	424
 aceptado	423
 actúa	423
@@ -4726,7 +4703,6 @@ maíz	421
 mire	421
 muriendo	421
 músicos	421
-nº	421
 ola	421
 operativo	421
 oral	421
@@ -6238,7 +6214,6 @@ viuda	407
 volvemos	407
 vuestras	407
 wifi	407
-á	407
 abarca	406
 adam	406
 aguirre	406
@@ -7769,7 +7744,6 @@ viajando	395
 vicio	395
 volcán	395
 votaron	395
-à	395
 íbamos	395
 abra	394
 abriendo	394
@@ -9837,7 +9811,6 @@ uva	381
 vagina	381
 valparaíso	381
 viceversa	381
-w	381
 aburrida	380
 acompañan	380
 acordó	380
@@ -13388,7 +13361,6 @@ vodka	362
 voló	362
 vomitar	362
 yeso	362
-ª	362
 épica	362
 abrirá	361
 accionar	361
@@ -16909,7 +16881,6 @@ vasto	347
 vincula	347
 vé	347
 zurdo	347
-é	347
 íntimos	347
 ómnibus	347
 óptimo	347
@@ -20630,7 +20601,6 @@ xl	334
 xp	334
 ypf	334
 zelda	334
-ʖ	334
 abordaje	333
 abunda	333
 acatar	333
@@ -21917,7 +21887,6 @@ váyanse	330
 yardas	330
 youtuber	330
 zimbabue	330
-ñ	330
 abastecer	329
 abonados	329
 abordan	329
@@ -23588,7 +23557,6 @@ víbora	325
 wikileaks	325
 zambia	325
 zárate	325
-í	325
 abreu	324
 acerqué	324
 aclarando	324
@@ -29064,7 +29032,6 @@ mundi	310
 mutilación	310
 muuuy	310
 muñiz	310
-mª	310
 naciera	310
 nacía	310
 nagasaki	310
@@ -32579,9 +32546,7 @@ viviste	302
 votados	302
 whitman	302
 yáñez	302
-â	302
 óvulo	302
-ツ	302
 aberrante	301
 abordaron	301
 acabemos	301
@@ -32997,7 +32962,6 @@ yihadista	301
 yoko	301
 zafar	301
 órbitas	301
-в	301
 abreviada	300
 acariciando	300
 acelerando	300
@@ -34888,9 +34852,7 @@ zarpado	297
 zedillo	297
 zoología	297
 zu	297
-ºc	297
 épicas	297
-и	297
 abolida	296
 abreviatura	296
 abusadores	296
@@ -35363,7 +35325,6 @@ wert	296
 zacarías	296
 zapatista	296
 áspera	296
-è	296
 órden	296
 abdullah	295
 abona	295
@@ -38090,7 +38051,6 @@ historica	290
 homogeneidad	290
 horrorosa	290
 hospitalet	290
-i	290
 ied	290
 ignoradas	290
 importacion	290
@@ -40359,8 +40319,6 @@ yoda	286
 zaldívar	286
 zanzíbar	286
 áridas	286
-ú	286
-ü	286
 abaratar	285
 aburrió	285
 acaparar	285
@@ -43037,7 +42995,6 @@ xxvii	281
 zarza	281
 óleos	281
 úbeda	281
-с	281
 abadesa	280
 abertzale	280
 abrio	280
@@ -43586,7 +43543,6 @@ wittgenstein	280
 zabaleta	280
 ácaros	280
 éticamente	280
-ω	280
 aang	279
 abdicar	279
 abeto	279
@@ -48199,7 +48155,6 @@ zeitung	272
 zumos	272
 ámame	272
 ón	272
-ø	272
 abades	271
 abanderados	271
 abastecerse	271
@@ -54536,7 +54491,6 @@ yoro	262
 zihuatanejo	262
 zánganos	262
 ánforas	262
-на	262
 abolicionistas	261
 acojonante	261
 acontecidos	261
@@ -58005,9 +57959,7 @@ zhen	257
 zorrita	257
 zulema	257
 ágata	257
-ö	257
 ún	257
-μg	257
 abalorios	256
 abandonaste	256
 abonando	256
@@ -60788,7 +60740,6 @@ zarina	253
 zonda	253
 ávalos	253
 úrico	253
-а	253
 abandonemos	252
 abatimiento	252
 abdalá	252
@@ -67557,7 +67508,6 @@ zoonosis	244
 ática	244
 ío	244
 ítaca	244
-π	244
 abscesos	243
 abundar	243
 acampó	243
@@ -69188,7 +69138,6 @@ zalamea	242
 zlatan	242
 zulu	242
 ásperos	242
-о	242
 abandonarte	241
 abp	241
 abrazaderas	241
@@ -69974,7 +69923,6 @@ zumpango	241
 échenle	241
 ínter	241
 ñoqui	241
-μ	241
 abarcaban	240
 abdelaziz	240
 abram	240
@@ -74124,8 +74072,6 @@ zhi	236
 zuckerman	236
 zuecos	236
 ñero	236
-α	236
-つ	236
 aaaaah	235
 abejorro	235
 aborrecía	235
@@ -74992,7 +74938,6 @@ yurimaguas	235
 zander	235
 áticos	235
 éfeso	235
-ò	235
 abarcaría	234
 abordaremos	234
 abucheo	234
@@ -79376,7 +79321,6 @@ yugi	230
 zama	230
 zoilo	230
 ánodo	230
-ç	230
 échame	230
 abandonarme	229
 abdulaziz	229
@@ -81529,7 +81473,6 @@ dumpty	227
 duplex	227
 duvall	227
 dz	227
-dª	227
 déjalas	227
 dórico	227
 econometría	227
@@ -84065,8 +84008,6 @@ zoólogo	225
 étienne	225
 éufrates	225
 ños	225
-ô	225
-по	225
 abducido	224
 abrazara	224
 abrego	224
@@ -84970,7 +84911,6 @@ zarpe	224
 àlex	224
 échele	224
 ínclito	224
-у	224
 abortistas	223
 abraces	223
 abrogación	223
@@ -85955,8 +85895,6 @@ zapatismo	223
 zenteno	223
 éric	223
 ñan	223
-к	223
-و	223
 aaahh	222
 abocó	222
 abordaban	222
@@ -86949,9 +86887,7 @@ zizou	222
 zootopia	222
 zverev	222
 án	222
-å	222
 état	222
-г	222
 abin	221
 abrasiones	221
 abrelatas	221
@@ -88101,7 +88037,6 @@ buckner	220
 buendia	220
 burundanga	220
 buscavidas	220
-bº	220
 cabalgan	220
 cabecero	220
 cabezada	220
@@ -88944,7 +88879,6 @@ zeng	220
 zerpa	220
 zoltan	220
 ándalus	220
-я	220
 abalanzarse	219
 abastecidos	219
 abbé	219
@@ -89915,7 +89849,6 @@ zita	219
 zoque	219
 ígnea	219
 úsala	219
-και	219
 aaahhh	218
 abalanzaron	218
 abovedado	218
@@ -90790,7 +90723,6 @@ sukarno	218
 suplicante	218
 suscribete	218
 susodichos	218
-sørensen	218
 tacaña	218
 tacharon	218
 takumi	218
@@ -93082,7 +93014,6 @@ vijay	207
 white	207
 wilfrid	207
 özil	207
-θ	207
 aladdin	206
 anfield	206
 ansari	206
@@ -93288,7 +93219,6 @@ viacom	202
 waco	202
 willoughby	202
 zip	202
-β	202
 bass	201
 chalmers	201
 cline	201
@@ -93860,7 +93790,6 @@ spurs	185
 tyra	185
 whitley	185
 zeke	185
-σ	185
 albany	184
 bower	184
 cameos	184
@@ -94355,7 +94284,6 @@ satan	169
 sellers	169
 usda	169
 voodoo	169
-δ	169
 abbie	168
 blossom	168
 caulfield	168
@@ -94581,7 +94509,6 @@ showtime	160
 somerset	160
 summit	160
 ucl	160
-μm	160
 billings	159
 block	159
 crossfire	159
@@ -94658,7 +94585,6 @@ ringer	157
 sex	157
 skateboard	157
 view	157
-γ	157
 akron	156
 aldi	156
 beal	156

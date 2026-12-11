@@ -13,9 +13,7 @@ public final class TouchDecoder {
     private TouchDecoder() {
     }
 
-    public static Result decode(String typedWord, float[] touchX, float[] touchY, KeyLayout layout,
-                                      ElisionRules elisionRules, LearnedWeights learnedWeights,
-                                      WordDictionary... dictionaries) {
+    static Result decode(String typedWord, float[] touchX, float[] touchY, KeyLayout layout, Lexicon lexicon) {
         String typed = WordForm.key(typedWord);
         int tapCount = touchX.length;
         int[] typedKeys = new int[tapCount];
@@ -24,80 +22,80 @@ public final class TouchDecoder {
         }
         float spread = EngineWeights.TOUCH_SPREAD * layout.getKeyWidth();
         float distanceWeight = 1f / (2f * spread * spread * LN_10);
-        float typedDictionaryZipf = findZipf(typed, dictionaries);
-        if (Float.isNaN(typedDictionaryZipf) && elisionRules.isElidedForm(typed)) {
-            typedDictionaryZipf = findZipf(ElisionRules.getElidedWord(typed), dictionaries)
-                    - EngineWeights.ELISION_PENALTY;
-        }
-        boolean isTypedKnown = !Float.isNaN(typedDictionaryZipf);
-        float typedZipf = (isTypedKnown ? typedDictionaryZipf : EngineWeights.UNKNOWN_WORD_ZIPF)
-                + learnedWeights.get(typed);
         float typedSpatial = scoreKeys(typedKeys, touchX, touchY, layout, distanceWeight);
 
         CandidateRanking ranking = new CandidateRanking();
-        String sameKeysWord = null;
-        float sameKeysZipf = Float.NEGATIVE_INFINITY;
-        int[] keys = new int[tapCount];
-        for (WordDictionary dictionary : dictionaries) {
-            for (WordDictionary.Entry entry : dictionary.getEntries(tapCount)) {
-                String word = entry.getWord();
-                if (!findKeys(word, layout, keys)) {
-                    continue;
-                }
-                float zipf = entry.getZipf() + learnedWeights.get(word);
-                ranking.offer(word, scoreKeys(keys, touchX, touchY, layout, distanceWeight) + zipf);
-                if (zipf > sameKeysZipf && !word.equals(typed) && Arrays.equals(keys, typedKeys)) {
-                    sameKeysWord = word;
-                    sameKeysZipf = zipf;
-                }
-            }
+        List<BeamDecoder.Hypothesis> hypotheses = BeamDecoder.decode(touchX, touchY, layout, lexicon, distanceWeight);
+        for (BeamDecoder.Hypothesis hypothesis : hypotheses) {
+            ranking.offer(hypothesis.getText(), hypothesis.getScore());
         }
-        for (String form : elisionRules.expand(typed)) {
-            float elidedZipf = findZipf(ElisionRules.getElidedWord(form), dictionaries);
-            if (Float.isNaN(elidedZipf)) {
-                continue;
-            }
-            float zipf = elidedZipf - EngineWeights.ELISION_PENALTY + learnedWeights.get(form);
-            ranking.offer(form, typedSpatial + zipf);
-            if (zipf > sameKeysZipf) {
-                sameKeysWord = form;
-                sameKeysZipf = zipf;
-            }
+        Lexicon.Form variant = lexicon.findBestVariant(typed);
+        if (variant != null) {
+            ranking.offer(variant.getWord(), typedSpatial + variant.getZipf());
         }
 
-        String correction = null;
-        if (sameKeysWord != null && sameKeysZipf - typedZipf >= EngineWeights.SAME_KEYS_MARGIN) {
-            correction = sameKeysWord;
-        } else if (!isTypedKnown) {
-            correction = chooseNeighbourCorrection(typed, typedKeys, typedSpatial + typedZipf, ranking, layout);
+        String correction;
+        if (lexicon.isKnown(typed)) {
+            correction = chooseSameKeysCorrection(typed, lexicon.choose(typed, variant));
+        } else {
+            float typedScore = typedSpatial + lexicon.score(typed);
+            correction = chooseUnknownWordCorrection(typedScore, ranking, hypotheses,
+                    variant == null ? null : new BeamDecoder.Hypothesis(variant.getWord(), typedSpatial + variant.getZipf()));
+            correction = keepKnownSplit(lexicon.findKnownSplit(typed), typedSpatial, typedScore, ranking, correction);
         }
         return new Result(ranking.toCandidates(correction), correction);
     }
 
-    private static String chooseNeighbourCorrection(String typed, int[] typedKeys, float typedScore,
-                                                    CandidateRanking ranking, KeyLayout layout) {
+    private static String keepKnownSplit(Lexicon.Form split, float typedSpatial, float typedScore,
+                                         CandidateRanking ranking, String correction) {
+        if (split == null) {
+            return correction;
+        }
+        float splitScore = typedSpatial + split.getZipf();
+        if (splitScore - typedScore < EngineWeights.UNKNOWN_WORD_MARGIN) {
+            return correction;
+        }
+        float bestScore = ranking.getBestScore();
+        ranking.offer(split.getWord(), splitScore);
+        if (correction != null && bestScore - splitScore >= EngineWeights.KNOWN_SPLIT_MARGIN) {
+            return correction;
+        }
+        return split.getWord();
+    }
+
+    private static String chooseSameKeysCorrection(String typed, Lexicon.Form sameKeysForm) {
+        if (sameKeysForm == null || sameKeysForm.getWord().equals(typed)) {
+            return null;
+        }
+        return sameKeysForm.getWord();
+    }
+
+    private static String chooseUnknownWordCorrection(float typedScore, CandidateRanking ranking,
+                                                      List<BeamDecoder.Hypothesis> hypotheses,
+                                                      BeamDecoder.Hypothesis variant) {
         String bestWord = ranking.getBestWord();
-        if (bestWord == null || bestWord.equals(typed)) {
+        if (bestWord == null) {
             return null;
         }
-        int[] bestKeys = new int[typedKeys.length];
-        if (!findKeys(bestWord, layout, bestKeys) || Arrays.equals(bestKeys, typedKeys)) {
-            return null;
+        String bestFold = WordForm.fold(bestWord);
+        float bestScore = ranking.getBestScore();
+        double alternatives = relativeProbability(typedScore, bestScore);
+        if (variant != null && !WordForm.fold(variant.getText()).equals(bestFold)) {
+            alternatives += relativeProbability(variant.getScore(), bestScore);
         }
-        if (ranking.getBestScore() - typedScore < EngineWeights.UNKNOWN_WORD_MARGIN) {
+        for (BeamDecoder.Hypothesis hypothesis : hypotheses) {
+            if (!WordForm.fold(hypothesis.getText()).equals(bestFold)) {
+                alternatives += relativeProbability(hypothesis.getScore(), bestScore);
+            }
+        }
+        if (-Math.log10(alternatives) < EngineWeights.UNKNOWN_WORD_MARGIN) {
             return null;
         }
         return bestWord;
     }
 
-    private static float findZipf(String word, WordDictionary[] dictionaries) {
-        float zipf = Float.NaN;
-        for (WordDictionary dictionary : dictionaries) {
-            if (dictionary.contains(word) && (Float.isNaN(zipf) || dictionary.getZipf(word) > zipf)) {
-                zipf = dictionary.getZipf(word);
-            }
-        }
-        return zipf;
+    private static double relativeProbability(float score, float referenceScore) {
+        return Math.pow(10d, score - referenceScore);
     }
 
     private static boolean findKeys(String word, KeyLayout layout, int[] keys) {

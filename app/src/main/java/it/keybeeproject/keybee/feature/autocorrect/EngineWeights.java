@@ -3,12 +3,20 @@ package it.keybeeproject.keybee.feature.autocorrect;
 public final class EngineWeights {
 
     public static final float TOUCH_SPREAD = 0.5f;
-    public static final float UNKNOWN_WORD_ZIPF = 1f;
     public static final float PERSONAL_WORD_ZIPF = 6f;
     public static final float ELISION_PENALTY = 1.3f;
+    public static final float ZIPF_SCALE_OFFSET = 9f;
 
     public static final float SAME_KEYS_MARGIN = 1f;
-    public static final float UNKNOWN_WORD_MARGIN = 0.5f;
+    public static final float UNKNOWN_WORD_MARGIN = 0.25f;
+    public static final float KNOWN_SPLIT_MARGIN = 2f;
+
+    public static final float INSERTION_COST = 2f;
+    public static final float DELETION_COST = 1f;
+    public static final int MAX_EDITS = 2;
+    public static final int BEAM_WIDTH = 64;
+    public static final int CHARACTER_ORDER = 3;
+    public static final float CHARACTER_HELD_OUT_FRACTION = 0.1f;
 
     public static final float ACCEPT_WEIGHT = 0.3f;
     public static final float COMMIT_WEIGHT = 0.5f;

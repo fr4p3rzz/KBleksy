@@ -10,7 +10,6 @@ un	716
 per	715
 è	710
 del	699
-l	699
 i	694
 una	694
 le	690
@@ -46,14 +45,12 @@ io	632
 nella	632
 ti	631
 cui	627
-d	626
 era	625
 stato	625
 quando	624
 tutti	624
 ed	623
 questa	623
-c	622
 tutto	621
 cosa	620
 hanno	620
@@ -228,7 +225,6 @@ volte	561
 comunque	560
 far	560
 lei	560
-n	560
 negli	560
 possono	560
 video	560
@@ -328,7 +324,6 @@ diritto	543
 fai	543
 nostri	543
 parole	543
-s	543
 scritto	543
 soprattutto	543
 stanno	543
@@ -390,7 +385,6 @@ campo	535
 dagli	535
 faccia	535
 figlio	535
-m	535
 prendere	535
 progetto	535
 propria	535
@@ -461,7 +455,6 @@ siete	529
 trova	529
 vedo	529
 articolo	528
-b	528
 bello	528
 capito	528
 chiesa	528
@@ -510,7 +503,6 @@ vicino	526
 vivere	526
 abbastanza	525
 data	525
-dell	525
 dico	525
 ero	525
 giornata	525
@@ -567,7 +559,6 @@ opera	522
 piu	522
 poter	522
 probabilmente	522
-r	522
 rapporto	522
 resto	522
 sai	522
@@ -588,7 +579,6 @@ ruolo	521
 sola	521
 stessi	521
 vedi	521
-x	521
 guarda	520
 linea	520
 mente	520
@@ -636,7 +626,6 @@ sinistra	517
 spero	517
 ufficiale	517
 ultima	517
-é	517
 dobbiamo	516
 fondo	516
 leggere	516
@@ -689,7 +678,6 @@ calcio	513
 centrale	513
 codice	513
 felice	513
-p	513
 pagina	513
 piccola	513
 provincia	513
@@ -742,7 +730,6 @@ portato	510
 reale	510
 sesso	510
 soltanto	510
-t	510
 tante	510
 terzo	510
 testo	510
@@ -919,7 +906,6 @@ resta	501
 riferimento	501
 signore	501
 stesse	501
-v	501
 venire	501
 animali	500
 azienda	500
@@ -1026,7 +1012,6 @@ elezioni	496
 europea	496
 farsi	496
 fase	496
-g	496
 giocare	496
 interessante	496
 luoghi	496
@@ -1160,7 +1145,6 @@ fate	491
 festival	491
 fonte	491
 funzione	491
-h	491
 impossibile	491
 lontano	491
 massa	491
@@ -1268,7 +1252,6 @@ case	487
 commento	487
 conosciuto	487
 conte	487
-f	487
 fece	487
 fonti	487
 iniziare	487
@@ -1474,7 +1457,6 @@ stavo	481
 tanta	481
 tecnologia	481
 traffico	481
-u	481
 vino	481
 zero	481
 aspettare	480
@@ -1998,7 +1980,6 @@ usando	467
 vacanza	467
 vite	467
 volto	467
-y	467
 alti	466
 apertura	466
 assenza	466
@@ -2021,7 +2002,6 @@ gravi	466
 incontri	466
 influenza	466
 istruzione	466
-j	466
 modelli	466
 naturali	466
 papà	466
@@ -2273,7 +2253,6 @@ brutta	460
 centinaia	460
 colazione	460
 condividere	460
-dall	460
 detta	460
 dovesse	460
 duro	460
@@ -2643,7 +2622,6 @@ inviato	453
 lancio	453
 milione	453
 mosca	453
-nell	453
 nick	453
 op	453
 parenti	453
@@ -2697,7 +2675,6 @@ impatto	452
 interessato	452
 investimenti	452
 israele	452
-k	452
 mettendo	452
 navi	452
 pene	452
@@ -3652,7 +3629,6 @@ cade	437
 caratteristica	437
 charles	437
 chiusi	437
-com	437
 conoscono	437
 conquista	437
 dirigenti	437
@@ -3764,7 +3740,6 @@ positivi	436
 pressi	436
 principessa	436
 pubblicazioni	436
-q	436
 raramente	436
 religiose	436
 residenti	436
@@ -3947,7 +3922,6 @@ uccide	434
 valido	434
 venendo	434
 versi	434
-z	434
 zia	434
 accompagnato	433
 aggiungo	433
@@ -4615,7 +4589,6 @@ veda	426
 vicine	426
 videogiochi	426
 virginia	426
-w	426
 acquisti	425
 automatico	425
 avversari	425
@@ -4875,7 +4848,6 @@ spetta	423
 spettatori	423
 stiano	423
 succedere	423
-sull	423
 taylor	423
 tenuti	423
 territoriale	423
@@ -4972,7 +4944,6 @@ vescovi	422
 voli	422
 volti	422
 vorrà	422
-à	422
 accolto	421
 alessandria	421
 all'improvviso	421
@@ -6747,7 +6718,6 @@ premessa	405
 presentate	405
 preziosa	405
 proiezione	405
-quest	405
 regolari	405
 renato	405
 rispondono	405
@@ -8616,7 +8586,6 @@ conservatori	391
 consultare	391
 continentale	391
 continuò	391
-cos	391
 costano	391
 costantino	391
 costruiti	391
@@ -13054,7 +13023,6 @@ prospetto	366
 protesi	366
 protettore	366
 prudenza	366
-quell	366
 quiete	366
 raccomandazione	366
 raccordo	366
@@ -16512,7 +16480,6 @@ ritornando	351
 rivendicazioni	351
 rovinata	351
 sanders	351
-sant	351
 scambiano	351
 scarichi	351
 scavato	351
@@ -16783,7 +16750,6 @@ telegramma	350
 tenutasi	350
 toccando	350
 trascurare	350
-tutt	350
 unisciti	350
 urlano	350
 vanto	350
@@ -17887,7 +17853,6 @@ chiederanno	345
 cicatrice	345
 circoscrizioni	345
 colesterolo	345
-coll	345
 colonialismo	345
 coltivati	345
 comandato	345
@@ -19315,7 +19280,6 @@ baratro	340
 barbera	340
 bau	340
 bauer	340
-bell	340
 benigni	340
 box	340
 brunetta	340
@@ -20740,7 +20704,6 @@ aderiscono	335
 agita	335
 agrumi	335
 alemanno	335
-all	335
 all'applicazione	335
 all'imperatore	335
 alleate	335
@@ -20748,7 +20711,6 @@ allergica	335
 allucinante	335
 amatori	335
 ampliata	335
-anch	335
 annovera	335
 anomalo	335
 antipasto	335
@@ -24846,7 +24808,6 @@ disgustato	323
 distruttiva	323
 dividersi	323
 donovan	323
-dov	323
 eau	323
 egidio	323
 eleva	323
@@ -29217,7 +29178,6 @@ segre	312
 seguiremo	312
 seguirti	312
 selvatiche	312
-senz	312
 serafino	312
 servendo	312
 sfavore	312
@@ -32648,7 +32608,6 @@ yee	304
 zanotti	304
 zittire	304
 zum	304
-и	304
 aas	303
 abituate	303
 aboliti	303
@@ -35403,7 +35362,6 @@ wolff	298
 wolverine	298
 xanax	298
 zheng	298
-ì	298
 abbandoniamo	297
 abbreviata	297
 abbreviazioni	297
@@ -39205,7 +39163,6 @@ vuelta	290
 wittgenstein	290
 yara	290
 zodiacale	290
-ò	290
 abbandonarla	289
 abusivismo	289
 accadano	289
@@ -39682,7 +39639,6 @@ vivremo	289
 volker	289
 winx	289
 zuccherino	289
-в	289
 abs	288
 acari	288
 accendendo	288
@@ -40204,7 +40160,6 @@ weil	288
 xylella	288
 yasmin	288
 zodiac	288
-с	288
 abdicazione	287
 abortito	287
 accentua	287
@@ -44333,7 +44288,6 @@ wilfred	280
 wto	280
 zachary	280
 zarista	280
-ω	280
 abbracciarti	279
 abdel	279
 accantonare	279
@@ -44886,7 +44840,6 @@ woodstock	279
 xenofoba	279
 xs	279
 yaoi	279
-â	279
 était	279
 abbagliante	278
 accantonata	278
@@ -48801,7 +48754,6 @@ youssef	272
 zenga	272
 zittito	272
 études	272
-ó	272
 abbadia	271
 abusati	271
 accette	271
@@ -49113,7 +49065,6 @@ melagrana	271
 mendez	271
 mercadante	271
 mestolo	271
-mezz	271
 milanista	271
 mobilitazioni	271
 molisano	271
@@ -49906,7 +49857,6 @@ wilma	270
 zanella	270
 zante	270
 zenfone	270
-ê	270
 über	270
 abbandonerò	269
 aboliamo	269
@@ -51749,7 +51699,6 @@ xk	267
 zattere	267
 zeiss	267
 zimbello	267
-на	267
 abbinano	266
 abbocca	266
 abercrombie	266
@@ -52339,7 +52288,6 @@ zamora	266
 zenobia	266
 zolla	266
 zulu	266
-ė	266
 abbassiamo	265
 abbronzata	265
 academia	265
@@ -52954,7 +52902,6 @@ werther	265
 wie	265
 xander	265
 xxxiv	265
-π	265
 aaw	264
 abbracciarmi	264
 accerta	264
@@ -54188,7 +54135,6 @@ zoologico	263
 zoro	263
 zumba	263
 élites	263
-α	263
 abilissimo	262
 abissinia	262
 acab	262
@@ -54826,7 +54772,6 @@ zarina	262
 zavattini	262
 zuccaro	262
 zz	262
-μg	262
 abbaiano	261
 abbellito	261
 abrasione	261
@@ -57390,7 +57335,6 @@ zeppe	258
 zool	258
 zootecnia	258
 zte	258
-ツ	258
 abboccare	257
 abitò	257
 accenderlo	257
@@ -59405,7 +59349,6 @@ zanchi	255
 zanzariera	255
 zilli	255
 état	255
-ø	255
 accecata	254
 accontentarci	254
 accordarono	254
@@ -60070,7 +60013,6 @@ zoff	254
 zoologica	254
 zootecnico	254
 zorn	254
-á	254
 époque	254
 abbellimenti	253
 abbracciarli	253
@@ -60498,7 +60440,6 @@ nell'aiutare	253
 nell'erogazione	253
 neoclassicismo	253
 nevrotica	253
-nient	253
 nivea	253
 noantri	253
 noctis	253
@@ -62121,7 +62062,6 @@ zohar	251
 zora	251
 zuccherini	251
 zx	251
-ù	251
 abbassò	250
 abbestia	250
 abbozzare	250
@@ -64308,7 +64248,6 @@ zelena	248
 zoppa	248
 zozzi	248
 étude	248
-í	248
 abbasserà	247
 abbracciamo	247
 abolizionista	247
@@ -69465,8 +69404,6 @@ yoshida	241
 zeffirelli	241
 zuccherata	241
 zúñiga	241
-β	241
-月	241
 abbracciarsi	240
 accascia	240
 accelerò	240
@@ -70212,8 +70149,6 @@ zampette	240
 zanobi	240
 zarco	240
 zefiro	240
-θ	240
-о	240
 aaaa	239
 abbandonava	239
 abbandonino	239
@@ -70991,7 +70926,6 @@ zeni	239
 zoppicante	239
 zoster	239
 zygmunt	239
-š	239
 abbatté	238
 abbisogna	238
 abiura	238
@@ -71784,9 +71718,6 @@ wormhole	238
 yaris	238
 zimmer	238
 zunino	238
-º	238
-λ	238
-а	238
 abbé	237
 abitatori	237
 aborigeno	237
@@ -73416,8 +73347,6 @@ zlatan	236
 zocca	236
 zuccherina	236
 zì	236
-ε	236
-ο	236
 abbandoneremo	235
 abbellisce	235
 abdicato	235
@@ -74255,8 +74184,6 @@ wexler	235
 wm	235
 wolfenstein	235
 xlvi	235
-ç	235
-ô	235
 abbassava	234
 accamparsi	234
 accomandita	234
@@ -75934,8 +75861,6 @@ zinne	233
 zon	233
 zoppicare	233
 èra	233
-ü	233
-و	233
 abad	232
 abbaiava	232
 abetone	232
@@ -76780,7 +76705,6 @@ zapatero	232
 zeppole	232
 zippo	232
 àncora	232
-ë	232
 accadevano	231
 accampate	231
 accennate	231
@@ -77626,7 +77550,6 @@ yuko	231
 zaha	231
 zoolander	231
 zootecniche	231
-г	231
 abbordaggio	230
 abbracciamoci	230
 accanite	230
@@ -82860,8 +82783,6 @@ yeung	225
 zazà	225
 zozzone	225
 zwischen	225
-ö	225
-не	225
 abbattiamo	224
 abbiocco	224
 abbracciavano	224
@@ -83820,7 +83741,6 @@ zircone	224
 ziti	224
 zooey	224
 zuavi	224
-και	224
 abbandonassero	223
 abbassarlo	223
 abbelliscono	223
@@ -84685,7 +84605,6 @@ zhan	223
 zloty	223
 zoltan	223
 zubov	223
-č	223
 aarhus	222
 abbatterono	222
 abortiti	222
@@ -85225,7 +85144,6 @@ novaja	222
 novosti	222
 nrg	222
 nurburgring	222
-nº	222
 nò	222
 o'neill	222
 occultate	222
@@ -86477,7 +86395,6 @@ zocchi	221
 zozzerie	221
 zucchelli	221
 éd	221
-ʖ	221
 abbati	220
 abbracciarci	220
 abilissimi	220
@@ -87458,7 +87375,6 @@ zuccheriera	220
 zuppi	220
 zuppo	220
 zürich	220
-ﾟ	220
 abaddon	219
 abbandonai	219
 accarezzati	219
@@ -88478,9 +88394,6 @@ zuccone	219
 zulù	219
 zzo	219
 église	219
-η	219
-е	219
-к	219
 abissino	218
 abiterà	218
 abluzioni	218
@@ -89411,7 +89324,6 @@ zioni	218
 zogno	218
 zuppiera	218
 àlex	218
-σ	218
 aachen	217
 abbagnano	217
 abduzione	217
@@ -92434,8 +92346,6 @@ zanca	215
 zenigata	215
 zhaan	215
 zine	215
-μ	215
-по	215
 abbracciarono	214
 abbreviate	214
 abitavamo	214
@@ -92922,7 +92832,6 @@ transformers	211
 vp	211
 wave	211
 zuma	211
-δ	211
 altar	210
 birch	210
 boucher	210
@@ -93921,7 +93830,6 @@ warehouse	184
 waterman	184
 whispers	184
 winter	184
-γ	184
 am	183
 apocalypse	183
 audit	183
@@ -95001,7 +94909,6 @@ translate	145
 umm	145
 ust	145
 valkyrie	145
-μm	145
 arm	144
 brig	144
 centurion	144

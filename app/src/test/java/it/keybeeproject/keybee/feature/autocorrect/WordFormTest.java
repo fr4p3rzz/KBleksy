@@ -82,4 +82,11 @@ public class WordFormTest {
         assertEquals("ciao", WordForm.toLearnableWord("Ciao!"));
         assertNull(WordForm.toLearnableWord("123"));
     }
+
+    @Test
+    public void foldsToKeyLetters() {
+        assertEquals("perche", WordForm.fold("Perché"));
+        assertEquals("lho", WordForm.fold("L'ho"));
+        assertEquals("ciao", WordForm.fold("ciao"));
+    }
 }
