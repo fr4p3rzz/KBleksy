@@ -17,6 +17,7 @@ import android.widget.TextView;
 import java.io.IOException;
 
 import it.keybeeproject.keybee.R;
+import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.utility.PrefData;
 
 public class TutorialActivity extends AppCompatActivity implements MediaPlayer.OnPreparedListener,
@@ -36,9 +37,10 @@ public class TutorialActivity extends AppCompatActivity implements MediaPlayer.O
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+		Utility.setFadeTransitions(this);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_tutorial);
+		Utility.fitSystemBars(this);
 
 		setUpControls();
 		initGlobal();
@@ -106,7 +108,7 @@ public class TutorialActivity extends AppCompatActivity implements MediaPlayer.O
 
 	@Override
 	protected void onPause() {
-		overridePendingTransition(0, android.R.anim.fade_out);
+		Utility.setLegacyFadeOut(this);
 		try {
 			if (mediaPlayer != null) {
 				mediaPlayer.release();
@@ -132,9 +134,9 @@ public class TutorialActivity extends AppCompatActivity implements MediaPlayer.O
 			progress.setVisibility(View.GONE);
 			int videoWidth = mediaPlayer.getVideoWidth(), videoHeight = mediaPlayer.getVideoHeight();
 			float videoProportion = (float) videoWidth / (float) videoHeight;
-			int screenWidth = getWindowManager().getDefaultDisplay().getWidth()
+			int screenWidth = getResources().getDisplayMetrics().widthPixels
 					- getResources().getDimensionPixelOffset(R.dimen.dp20);
-			int screenHeight = getWindowManager().getDefaultDisplay().getHeight();
+			int screenHeight = getResources().getDisplayMetrics().heightPixels;
 			float screenProportion = (float) screenWidth / (float) screenHeight;
 			ViewGroup.LayoutParams layoutParams = textureTutorial.getLayoutParams();
 

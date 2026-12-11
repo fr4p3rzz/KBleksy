@@ -3,17 +3,17 @@
     <string name="app_name">FlexBee</string>
 
     <!-- Custom fonts -->
-    <string name="font_dosis_regular">fonts/Dosis-Regular.ttf</string>
-    <string name="font_dosis_medium">fonts/Dosis-Medium.ttf</string>
-    <string name="font_dosis_semi_bold">fonts/Dosis-SemiBold.ttf</string>
-    <string name="font_dosis_bold">fonts/Dosis-Bold.ttf</string>
-    <string name="font_roboto_regular">fonts/Roboto-Regular.ttf</string>
-    <string name="font_roboto_light">fonts/Roboto-Light.ttf</string>
-    <string name="font_dosis_light">fonts/Dosis-Light.ttf</string>
+    <string name="font_dosis_regular" translatable="false">fonts/Dosis-Regular.ttf</string>
+    <string name="font_dosis_medium" translatable="false">fonts/Dosis-Medium.ttf</string>
+    <string name="font_dosis_semi_bold" translatable="false">fonts/Dosis-SemiBold.ttf</string>
+    <string name="font_dosis_bold" translatable="false">fonts/Dosis-Bold.ttf</string>
+    <string name="font_roboto_regular" translatable="false">fonts/Roboto-Regular.ttf</string>
+    <string name="font_roboto_light" translatable="false">fonts/Roboto-Light.ttf</string>
+    <string name="font_dosis_light" translatable="false">fonts/Dosis-Light.ttf</string>
     <!-- Custom fonts -->
 
     <string name="keyboard_settings">FlexBee settings</string>
-    <string name="label_subtype_generic">%s</string>
+    <string name="label_subtype_generic" translatable="false">%s</string>
     <string name="general">General</string>
     <string name="enable_keybee">Enable FlexBee</string>
     <string name="activate_select_keybee">Activate and select FlexBee</string>
@@ -47,17 +47,17 @@
     <string name="vibra">Vibra</string>
     <string name="vibra_intro">Enable vibration on tap or twipe</string>
     <string name="links">Links</string>
-    <string name="link_keybee">www.keybeekeyboard.com</string>
+    <string name="link_keybee" translatable="false">www.keybeekeyboard.com</string>
     <string name="link_keybee_contest">Keybee Keyboard speed contest</string>
     <string name="link_keybee_contest_msg">Make the History and brake the world record for typing speed</string>
     <string name="official_website">Official website</string>
     <string name="open_source">We are Open Source on GitHub</string>
     <string name="link_github_intro">Contribute to make this project awesome</string>
-    <string name="facebook">Facebook</string>
+    <string name="facebook" translatable="false">Facebook</string>
     <string name="link_facebook_intro">Like Keybee and share with friends</string>
-    <string name="twitter">X (ex Twitter)</string>
+    <string name="twitter" translatable="false">X (ex Twitter)</string>
     <string name="link_twitter_intro">Follow Keybee for updates and news</string>
-    <string name="linkedin">LinkedIn</string>
+    <string name="linkedin" translatable="false">LinkedIn</string>
     <string name="link_linkedin_intro">Keybee Keyboard for business related topics</string>
     <string name="donate">Donate</string>
     <string name="donate_title">Keybee Keyboard is free and always will be</string>
@@ -85,15 +85,15 @@
     <string name="msg_enable_keybee">Enable FlexBee and\nset as default keyboard</string>
     <string name="button1_enable_keybee">1. Enable FlexBee</string>
     <string name="button2_choose_keybee">2. Choose FlexBee</string>
-    <string name="p1_5">1/5</string>
-    <string name="p2_5">2/5</string>
+    <string name="p1_5" translatable="false">1/5</string>
+    <string name="p2_5" translatable="false">2/5</string>
     <string name="msg_select_theme">Awesome, FlexBee is enabled. Now please select a theme:</string>
-    <string name="p3_5">3/5</string>
+    <string name="p3_5" translatable="false">3/5</string>
     <string name="msg_tutorial">With FlexBee you can twipe:\ntap and swipe over adjacent letters</string>
-    <string name="p4_5">4/5</string>
+    <string name="p4_5" translatable="false">4/5</string>
     <string name="msg_enjoy">Enjoy the new way of typing.\nFor free. Forever.</string>
-    <string name="m_j"><![CDATA[M&J&L]]></string>
-    <string name="p5_5">5/5</string>
+    <string name="m_j" translatable="false"><![CDATA[M&J&L]]></string>
+    <string name="p5_5" translatable="false">5/5</string>
     <string name="msg_already_enabled">FlexBee is already enabled</string>
     <string name="next">Next</string>
     <string name="project_info_1">We want to create the fastest, the most accurate and comfortable touchscreen keyboard in the World</string>
@@ -111,23 +111,23 @@
     <string name="project_info_3">The Qwerty on touchscreen is like using a steering wheel on a bicycle: just because I can turn it doesn’t mean that the controller should be like this. A bicycle needs a controller designed for it: the handlebar. A touchscreen needs a keyboard designed for it: Keybee Keyboard.
         \n\nI want to give Keybee Keybee for free because the keyboard is the basic human - device interaction and because it is universal. It involves all People in the World, no matter the age they have, the language they speak or the place they live. And all the greatest tech innovations are free.
         \n\nI would like to thank all the Keybee Keyboard users who gave me the strength to continue this project even without external investments through their messages, reviews, previous subscriptions and purchases.\n\nFrom 2025 Keybee Keyboard became full free, ads free and Open Source with the permissive license Apache 2.0. I hope that the dev Community can make this project awesome and together we can reach the visibility that Keybee Keyboard deserves. I mean, we don’t have to go to Mars with the qwerty layout, right?\n\nMarco Papalia.</string>
-    <string name="sym">sym</string>
-    <string name="abc">ABC</string>
-    <string name="backspace">←</string>
-    <string name="enter">↵</string>
-    <string name="capslock">⇪</string>
-    <string name="_123">123</string>
-    <string name="en">en</string>
-    <string name="en_us">en-rUS</string>
-    <string name="it">it</string>
-    <string name="es">es</string>
-    <string name="de">de</string>
-    <string name="key_font">@string/font_roboto_light</string>
+    <string name="sym" translatable="false">sym</string>
+    <string name="abc" translatable="false">ABC</string>
+    <string name="backspace" translatable="false">←</string>
+    <string name="enter" translatable="false">↵</string>
+    <string name="capslock" translatable="false">⇪</string>
+    <string name="_123" translatable="false">123</string>
+    <string name="en" translatable="false">en</string>
+    <string name="en_us" translatable="false">en-US</string>
+    <string name="it" translatable="false">it</string>
+    <string name="es" translatable="false">es</string>
+    <string name="de" translatable="false">de</string>
+    <string name="key_font" translatable="false">@string/font_roboto_light</string>
     <string name="why_keybee">Why Keybee Keyboard</string>
     <string name="thoughts_from_founder">Thoughts from the founder</string>
-    <string name="eur">€ - EUR</string>
-    <string name="usd">$ - USD</string>
-    <string name="gbp">£ - GBP</string>
+    <string name="eur" translatable="false">€ - EUR</string>
+    <string name="usd" translatable="false">$ - USD</string>
+    <string name="gbp" translatable="false">£ - GBP</string>
     <string name="currency_selection">Currency selection</string>
     <string name="cursor_editing">Cursor editing</string>
     <string name="dot_apostrophe">Dot position</string>
@@ -231,32 +231,32 @@
     </string-array>
 
 
-    <string name="A">A</string>
-    <string name="B">B</string>
-    <string name="C">C</string>
-    <string name="D">D</string>
-    <string name="E">E</string>
-    <string name="F">F</string>
-    <string name="G">G</string>
-    <string name="H">H</string>
-    <string name="I">I</string>
-    <string name="J">J</string>
-    <string name="K">K</string>
-    <string name="L">L</string>
-    <string name="M">M</string>
-    <string name="N">N</string>
-    <string name="O">O</string>
-    <string name="P">P</string>
-    <string name="Q">Q</string>
-    <string name="R">R</string>
-    <string name="S">S</string>
-    <string name="T">T</string>
-    <string name="U">U</string>
-    <string name="V">V</string>
-    <string name="W">W</string>
-    <string name="X">X</string>
-    <string name="Y">Y</string>
-    <string name="Z">Z</string>
+    <string name="A" translatable="false">A</string>
+    <string name="B" translatable="false">B</string>
+    <string name="C" translatable="false">C</string>
+    <string name="D" translatable="false">D</string>
+    <string name="E" translatable="false">E</string>
+    <string name="F" translatable="false">F</string>
+    <string name="G" translatable="false">G</string>
+    <string name="H" translatable="false">H</string>
+    <string name="I" translatable="false">I</string>
+    <string name="J" translatable="false">J</string>
+    <string name="K" translatable="false">K</string>
+    <string name="L" translatable="false">L</string>
+    <string name="M" translatable="false">M</string>
+    <string name="N" translatable="false">N</string>
+    <string name="O" translatable="false">O</string>
+    <string name="P" translatable="false">P</string>
+    <string name="Q" translatable="false">Q</string>
+    <string name="R" translatable="false">R</string>
+    <string name="S" translatable="false">S</string>
+    <string name="T" translatable="false">T</string>
+    <string name="U" translatable="false">U</string>
+    <string name="V" translatable="false">V</string>
+    <string name="W" translatable="false">W</string>
+    <string name="X" translatable="false">X</string>
+    <string name="Y" translatable="false">Y</string>
+    <string name="Z" translatable="false">Z</string>
 
     <string-array name="alphabet">
         <item>@string/A</item>

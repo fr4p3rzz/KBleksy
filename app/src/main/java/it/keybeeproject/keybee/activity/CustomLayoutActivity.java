@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 import it.keybeeproject.keybee.R;
+import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.adapter.PopUpAdapter;
 import it.keybeeproject.keybee.utility.PrefData;
 import it.keybeeproject.keybee.utility.TypefaceSpan;
@@ -40,13 +41,14 @@ public class CustomLayoutActivity extends AppCompatActivity {//implements IabBro
 
 
 
-    ArrayAdapter A0;
+    ArrayAdapter<CharSequence> A0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        Utility.setFadeTransitions(this);
         setContentView(R.layout.activity_custom_layout);
+        Utility.fitSystemBars(this);
         initGloble();
         Onclick();
         setData();
@@ -1827,57 +1829,57 @@ public class CustomLayoutActivity extends AppCompatActivity {//implements IabBro
 
 
         Text_A0 = findViewById(R.id.Text_A0);
-        Text_A0.setText(Html.fromHtml(array1[0]));
+        Text_A0.setText(Html.fromHtml(array1[0], Html.FROM_HTML_MODE_LEGACY));
         Text_A1 = findViewById(R.id.Text_A1);
-        Text_A1.setText(Html.fromHtml(array1[1]));
+        Text_A1.setText(Html.fromHtml(array1[1], Html.FROM_HTML_MODE_LEGACY));
         Text_A2 = findViewById(R.id.Text_A2);
-        Text_A2.setText(Html.fromHtml(array1[2]));
+        Text_A2.setText(Html.fromHtml(array1[2], Html.FROM_HTML_MODE_LEGACY));
         Text_A3 = findViewById(R.id.Text_A3);
-        Text_A3.setText(Html.fromHtml(array1[3]));
+        Text_A3.setText(Html.fromHtml(array1[3], Html.FROM_HTML_MODE_LEGACY));
         Text_B0 = findViewById(R.id.Text_B0);
-        Text_B0.setText(Html.fromHtml(array1[4]));
+        Text_B0.setText(Html.fromHtml(array1[4], Html.FROM_HTML_MODE_LEGACY));
         Text_B1 = findViewById(R.id.Text_B1);
-        Text_B1.setText(Html.fromHtml(array1[5]));
+        Text_B1.setText(Html.fromHtml(array1[5], Html.FROM_HTML_MODE_LEGACY));
         Text_B2 = findViewById(R.id.Text_B2);
-        Text_B2.setText(Html.fromHtml(array1[6]));
+        Text_B2.setText(Html.fromHtml(array1[6], Html.FROM_HTML_MODE_LEGACY));
         Text_B3 = findViewById(R.id.Text_B3);
-        Text_B3.setText(Html.fromHtml(array1[7]));
+        Text_B3.setText(Html.fromHtml(array1[7], Html.FROM_HTML_MODE_LEGACY));
         Text_C0 = findViewById(R.id.Text_C0);
-        Text_C0.setText(Html.fromHtml(array1[8]));
+        Text_C0.setText(Html.fromHtml(array1[8], Html.FROM_HTML_MODE_LEGACY));
         Text_C1 = findViewById(R.id.Text_C1);
-        Text_C1.setText(Html.fromHtml(array1[9]));
+        Text_C1.setText(Html.fromHtml(array1[9], Html.FROM_HTML_MODE_LEGACY));
         Text_C2 = findViewById(R.id.Text_C2);
-        Text_C2.setText(Html.fromHtml(array1[10]));
+        Text_C2.setText(Html.fromHtml(array1[10], Html.FROM_HTML_MODE_LEGACY));
         Text_C3 = findViewById(R.id.Text_C3);
-        Text_C3.setText(Html.fromHtml(array1[11]));
+        Text_C3.setText(Html.fromHtml(array1[11], Html.FROM_HTML_MODE_LEGACY));
         Text_D0 = findViewById(R.id.Text_D0);
-        Text_D0.setText(Html.fromHtml(array1[12]));
+        Text_D0.setText(Html.fromHtml(array1[12], Html.FROM_HTML_MODE_LEGACY));
         Text_D1 = findViewById(R.id.Text_D1);
-        Text_D1.setText(Html.fromHtml(array1[13]));
+        Text_D1.setText(Html.fromHtml(array1[13], Html.FROM_HTML_MODE_LEGACY));
         Text_D3 = findViewById(R.id.Text_D3);
-        Text_D3.setText(Html.fromHtml(array1[14]));
+        Text_D3.setText(Html.fromHtml(array1[14], Html.FROM_HTML_MODE_LEGACY));
         Text_E0 = findViewById(R.id.Text_E0);
-        Text_E0.setText(Html.fromHtml(array1[15]));
+        Text_E0.setText(Html.fromHtml(array1[15], Html.FROM_HTML_MODE_LEGACY));
         Text_E1 = findViewById(R.id.Text_E1);
-        Text_E1.setText(Html.fromHtml(array1[16]));
+        Text_E1.setText(Html.fromHtml(array1[16], Html.FROM_HTML_MODE_LEGACY));
         Text_E2 = findViewById(R.id.Text_E2);
-        Text_E2.setText(Html.fromHtml(array1[17]));
+        Text_E2.setText(Html.fromHtml(array1[17], Html.FROM_HTML_MODE_LEGACY));
         Text_E3 = findViewById(R.id.Text_E3);
-        Text_E3.setText(Html.fromHtml(array1[18]));
+        Text_E3.setText(Html.fromHtml(array1[18], Html.FROM_HTML_MODE_LEGACY));
         Text_F0 = findViewById(R.id.Text_F0);
-        Text_F0.setText(Html.fromHtml(array1[19]));
+        Text_F0.setText(Html.fromHtml(array1[19], Html.FROM_HTML_MODE_LEGACY));
         Text_F1 = findViewById(R.id.Text_F1);
-        Text_F1.setText(Html.fromHtml(array1[20]));
+        Text_F1.setText(Html.fromHtml(array1[20], Html.FROM_HTML_MODE_LEGACY));
         Text_F2 = findViewById(R.id.Text_F2);
-        Text_F2.setText(Html.fromHtml(array1[21]));
+        Text_F2.setText(Html.fromHtml(array1[21], Html.FROM_HTML_MODE_LEGACY));
         Text_F3 = findViewById(R.id.Text_F3);
-        Text_F3.setText(Html.fromHtml(array1[22]));
+        Text_F3.setText(Html.fromHtml(array1[22], Html.FROM_HTML_MODE_LEGACY));
         Text_G0 = findViewById(R.id.Text_G0);
-        Text_G0.setText(Html.fromHtml(array1[23]));
+        Text_G0.setText(Html.fromHtml(array1[23], Html.FROM_HTML_MODE_LEGACY));
         Text_G1 = findViewById(R.id.Text_G1);
-        Text_G1.setText(Html.fromHtml(array1[24]));
+        Text_G1.setText(Html.fromHtml(array1[24], Html.FROM_HTML_MODE_LEGACY));
         Text_G2 = findViewById(R.id.Text_G2);
-        Text_G2.setText(Html.fromHtml(array1[25]));
+        Text_G2.setText(Html.fromHtml(array1[25], Html.FROM_HTML_MODE_LEGACY));
 
         Spin_A0 = findViewById(R.id.Spin_A0);
         Spin_A1 = findViewById(R.id.Spin_A1);
@@ -1945,13 +1947,11 @@ public class CustomLayoutActivity extends AppCompatActivity {//implements IabBro
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.item_info:
-                showLayoutInfoDialog();
-                break;
-            case android.R.id.home:
-                finish();
-                break;
+        int id = item.getItemId();
+        if (id == R.id.item_info) {
+            showLayoutInfoDialog();
+        } else if (id == android.R.id.home) {
+            finish();
         }
         return super.onOptionsItemSelected(item);
     }
@@ -1971,9 +1971,5 @@ public class CustomLayoutActivity extends AppCompatActivity {//implements IabBro
         super.onDestroy();
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-    }
 
 }

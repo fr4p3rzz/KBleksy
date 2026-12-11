@@ -59,7 +59,7 @@ public class ButtonHexagon extends AppCompatButton {
     private char keyCode;
     private char[] arrKeyPopup;
     private boolean isRepetitiveEnabled, isDoubleClickEnabled, isLongClickEnabled, isPreviewEnabled, isLongClicked,
-            isPopUpClicked, isAllCaps, isActionUpdateCaps, isActionDown, isActionUp, isRedrawView = true, canHoverDelay,
+            isPopUpClicked, isAllCaps, isActionUpdateCaps, isActionDown, isActionUp, isRedrawView = true,
             isSpecialKey;
 
     public interface OnHexagonTouchListener {
@@ -167,7 +167,6 @@ public class ButtonHexagon extends AppCompatButton {
         paintShape.setStyle(Paint.Style.FILL);
         paintShapeStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
         paintShapeStroke.setStyle(Paint.Style.STROKE);
-        canHoverDelay = Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP;
 
         if (isPreviewEnabled) {
             textKeyPreview = (TextView) LayoutInflater.from(context).inflate(R.layout.layout_key_preview, null);
@@ -394,7 +393,7 @@ public class ButtonHexagon extends AppCompatButton {
             textKeyPreview.setTextColor(serviceKeyboard.getCurrentTheme().getPopupSelectedFontColor());
         }
         strokeColor = serviceKeyboard.getCurrentTheme().getKeyStrokeColor();
-        bgPopup = (GradientDrawable) getResources().getDrawable(R.drawable.bg_popup_item_selected);
+        bgPopup = (GradientDrawable) getContext().getDrawable(R.drawable.bg_popup_item_selected);
         bgPopup.setColor(serviceKeyboard.getCurrentTheme().getPopupSelectedColor());
         colorIconFullHexagon = serviceKeyboard.getCurrentTheme().getSpecialKeyFontColor();
 
@@ -470,12 +469,7 @@ public class ButtonHexagon extends AppCompatButton {
 
     public void invalidateOnActionUp() {
         if (modeHexagon == 1) {
-            if (canHoverDelay) {
-                postDelayed(runnableHover, DELAY_HOVER_RESPONSE);
-            } else {
-                isActionUp = true;
-                postInvalidate();
-            }
+            postDelayed(runnableHover, DELAY_HOVER_RESPONSE);
         }
     }
 
@@ -679,7 +673,7 @@ public class ButtonHexagon extends AppCompatButton {
                     popupWindowPopup.setContentView(linearPopUp);
                     popupWindowPopup.setClippingEnabled(false);
 
-                    GradientDrawable gradientDrawable = (GradientDrawable) getResources().getDrawable(R.drawable.bg_popup_dark);
+                    GradientDrawable gradientDrawable = (GradientDrawable) getContext().getDrawable(R.drawable.bg_popup_dark);
                     gradientDrawable.setColor(serviceKeyboard.getCurrentTheme().getPopupColor());
                     gradientDrawable.setStroke(1, serviceKeyboard.getCurrentTheme().getPopupStroke());
                     popupWindowPopup.setBackgroundDrawable(gradientDrawable);
@@ -720,7 +714,7 @@ public class ButtonHexagon extends AppCompatButton {
 //								- 2 /* button gap as defined in KeyboardService */
                                     - spacing /* popup layout padding, top and bottom */);
 
-                    arrTextPopUp[mainCharPosition].setBackgroundDrawable(bgPopup);
+                    arrTextPopUp[mainCharPosition].setBackground(bgPopup);
                     arrTextPopUp[mainCharPosition].setTextColor(serviceKeyboard.getCurrentTheme().
                             getPopupSelectedFontColor());
                     lastId = mainCharPosition;
@@ -742,7 +736,7 @@ public class ButtonHexagon extends AppCompatButton {
                         if (i == lastId) {
                             break;
                         }
-                        arrTextPopUp[i].setBackgroundDrawable(bgPopup);
+                        arrTextPopUp[i].setBackground(bgPopup);
                         arrTextPopUp[i].setTextColor(serviceKeyboard.getCurrentTheme().getPopupSelectedFontColor());
                         if (lastId != -1) {
                             arrTextPopUp[lastId].setBackgroundResource(R.color.transparent);

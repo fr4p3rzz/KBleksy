@@ -8,11 +8,13 @@ import android.graphics.Color;
 import android.inputmethodservice.InputMethodService;
 import android.media.MediaPlayer;
 import android.os.Build;
+import android.os.VibrationEffect;
 import android.os.Vibrator;
 import androidx.viewpager.widget.ViewPager;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import android.text.InputType;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -20,7 +22,6 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
@@ -98,7 +99,7 @@ public class KeyboardService extends InputMethodService implements
     private final int cursorThresholdH = 20;
     private final int cursorThresholdV = 80;
     private int keyboardTopPadding, keyboardHeight, keyboardWidth, currentLanguageLayout, currentLanguage, currentLayout,
-            currentAlignment, lastMoveId = -1, lastDownId, bgEmoji, hMove, candidateHeight = 0;
+            currentAlignment, lastMoveId = -1, lastDownId, bgEmoji, hMove, candidateHeight = 0, systemBarInset;
     private boolean isTopGap,isFullWidth, isShiftOn, isCapsLockOn, isSoundEnabled, isVibraEnabled, isDotSpaceEnabled,
             isPreviewOn, isMoved, isSizeChanged, isTwipeEnabled, isFirstButtonReset, isCursorEnabled, isCursorModeOn,
             isTextSuggestionEnabled, isAutoCorrectEnabled, isSuggestionAllowed, isCandidateClicked, isAutocapitalizationEnable;
@@ -118,6 +119,14 @@ public class KeyboardService extends InputMethodService implements
 
         setUpControls(viewKeyboard);
         initGlobal();
+        ViewCompat.setOnApplyWindowInsetsListener(viewKeyboard, (view, windowInsets) -> {
+            int inset = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
+            if (inset != systemBarInset) {
+                systemBarInset = inset;
+                setKeyboardHeight();
+            }
+            return windowInsets;
+        });
 
         return viewKeyboard;
     }
@@ -816,12 +825,6 @@ public class KeyboardService extends InputMethodService implements
         int screenWidth = getResources().getConfiguration().screenWidthDp;
         int screenHeight = getResources().getConfiguration().screenHeightDp;
 
-        DisplayMetrics dm = new DisplayMetrics();
-        WindowManager windowManager = (WindowManager) this.getSystemService(WINDOW_SERVICE);
-        windowManager.getDefaultDisplay().getMetrics(dm);
-        int widthInDP = Math.round(dm.widthPixels / dm.density);
-        int heightInDP = Math.round(dm.heightPixels / dm.density);
-
         /**
          * Change keyboard size in percentage from here.
          */
@@ -1309,8 +1312,10 @@ public class KeyboardService extends InputMethodService implements
                 }
             }
 
+            layoutParamsKeyboard.height += systemBarInset;
             viewKeyboard.setLayoutParams(layoutParamsKeyboard);
-            relativeKeyboardContainer.setPadding(0, isTextSuggestionEnabled ? 0 : keyboardTopPadding, 0, 5);
+            relativeKeyboardContainer.setPadding(0, isTextSuggestionEnabled ? 0 : keyboardTopPadding, 0, 5 + systemBarInset);
+            relativeEmoji.setPadding(0, 0, 0, systemBarInset);
             relativeKeyboardContainer.setLayoutParams(layoutParamsContainer);
         } catch (Exception e) {
             Log.e(TAG, "setKeyboardHeight Exception : ", e);
@@ -1319,7 +1324,7 @@ public class KeyboardService extends InputMethodService implements
 
     private void setVibra() {
         if (isVibraEnabled && vibrator == null) {
-            vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            vibrator = getSystemService(Vibrator.class);
         }
     }
 
@@ -1460,15 +1465,13 @@ public class KeyboardService extends InputMethodService implements
     }
 
     private void vibrate() {
-        vibrator.vibrate(15);
+        vibrator.vibrate(VibrationEffect.createOneShot(15, VibrationEffect.DEFAULT_AMPLITUDE));
     }
 
     private void printText(char code) {
         InputConnection inputConnection = getCurrentInputConnection();
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            boolean b=inputConnection.requestCursorUpdates(CURSOR_UPDATE_MONITOR);
-        }
+        inputConnection.requestCursorUpdates(CURSOR_UPDATE_MONITOR);
 
         if (Character.isLetter(code) && isShiftOn) {
             code = Character.toUpperCase(code);

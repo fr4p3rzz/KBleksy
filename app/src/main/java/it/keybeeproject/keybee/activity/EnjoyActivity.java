@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.view.View;
 
 import it.keybeeproject.keybee.R;
+import it.keybeeproject.keybee.utility.Utility;
 
 public class EnjoyActivity extends AppCompatActivity {
 
@@ -13,9 +14,10 @@ public class EnjoyActivity extends AppCompatActivity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+		Utility.setFadeTransitions(this);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_enjoy);
+		Utility.fitSystemBars(this);
 	}
 
 	public void onClickOk(View view) {
@@ -24,14 +26,8 @@ public class EnjoyActivity extends AppCompatActivity {
 	}
 
 	@Override
-	protected void onDestroy() {
-		overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-		super.onDestroy();
-	}
-
-	@Override
 	protected void onPause() {
-		overridePendingTransition(0, android.R.anim.fade_out);
+		Utility.setLegacyFadeOut(this);
 		super.onPause();
 	}
 }

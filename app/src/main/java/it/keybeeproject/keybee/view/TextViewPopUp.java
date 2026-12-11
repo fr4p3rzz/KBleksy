@@ -3,12 +3,12 @@ package it.keybeeproject.keybee.view;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
-import android.widget.TextView;
+import androidx.appcompat.widget.AppCompatTextView;
 
 /**
  * Created by c161 on 16/08/16.
  */
-public class TextViewPopUp extends TextView {
+public class TextViewPopUp extends AppCompatTextView {
 
 	private static final String TAG = TextViewPopUp.class.getSimpleName();
 

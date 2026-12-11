@@ -20,6 +20,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 
 import it.keybeeproject.keybee.R;
+import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.adapter.ThemeAdapter;
 import it.keybeeproject.keybee.model.Theme;
 import it.keybeeproject.keybee.utility.PrefData;
@@ -38,9 +39,10 @@ public class ThemeMarketActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        Utility.setFadeTransitions(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_theme_market);
+        Utility.fitSystemBars(this);
 
         setUpControls();
         initGlobal();
@@ -136,13 +138,11 @@ public class ThemeMarketActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.item_info:
-                showThemeInfoDialog();
-                break;
-            case android.R.id.home:
-                finish();
-                break;
+        int id = item.getItemId();
+        if (id == R.id.item_info) {
+            showThemeInfoDialog();
+        } else if (id == android.R.id.home) {
+            finish();
         }
         return super.onOptionsItemSelected(item);
     }
@@ -157,14 +157,10 @@ public class ThemeMarketActivity extends AppCompatActivity {
                 .create().show();
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-    }
 
     @Override
     protected void onPause() {
-        overridePendingTransition(0, android.R.anim.fade_out);
+        Utility.setLegacyFadeOut(this);
         super.onPause();
     }
 
