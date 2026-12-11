@@ -2,5 +2,6 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="autocorrect_user_words.xml" />
+        <exclude domain="sharedpref" path="androidx.emoji2.emojipicker.preferences.xml" />
     </cloud-backup>
 </data-extraction-rules>

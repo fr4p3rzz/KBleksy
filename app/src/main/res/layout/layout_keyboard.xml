@@ -396,14 +396,13 @@
         android:id="@+id/relative_emoji"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/white"
         android:visibility="gone">
 
         <LinearLayout
-            android:id="@+id/linear_emojiCategories"
+            android:id="@+id/linear_emojiBar"
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp40"
-            android:background="@color/white">
+            android:layout_alignParentBottom="true">
 
             <it.keybeeproject.keybee.view.TextViewCustom
                 android:id="@+id/text_abc"
@@ -413,51 +412,25 @@
                 android:background="@color/transparent"
                 android:gravity="center"
                 android:text="@string/abc"
-                android:textColor="@color/black"
                 android:textSize="@dimen/sp14"
                 app:custom_font="@string/font_roboto_light" />
 
-            <ImageView
-                android:id="@+id/img_cat_people"
-                style="@style/ImgEmojiCategory"
-                android:contentDescription="@string/app_name"
-                app:srcCompat="@drawable/ic_emoji_smilies" />
-
-            <ImageView
-                android:id="@+id/img_cat_nature"
-                style="@style/ImgEmojiCategory"
-                app:srcCompat="@drawable/ic_emoji_nature" />
-
-            <ImageView
-                android:id="@+id/img_cat_thing"
-                style="@style/ImgEmojiCategory"
-                app:srcCompat="@drawable/ic_emoji_thing" />
-
-            <ImageView
-                android:id="@+id/img_cat_place"
-                style="@style/ImgEmojiCategory"
-                app:srcCompat="@drawable/ic_emoji_place" />
-
-            <ImageView
-                android:id="@+id/img_cat_symbol"
-                style="@style/ImgEmojiCategory"
-                app:srcCompat="@drawable/ic_emoji_symbol" />
-
-            <ImageView
-                android:id="@+id/img_cat_flag"
-                style="@style/ImgEmojiCategory"
-                app:srcCompat="@drawable/ic_emoji_flag" />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="5" />
 
             <ImageView
                 android:id="@+id/img_delete"
                 style="@style/ImgEmojiCategory"
+                android:contentDescription="@string/backspace"
                 app:srcCompat="@drawable/ic_delete" />
         </LinearLayout>
 
-        <androidx.viewpager.widget.ViewPager
-            android:id="@+id/pager_emoji"
+        <FrameLayout
+            android:id="@+id/frame_emojiPicker"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@id/linear_emojiCategories"></androidx.viewpager.widget.ViewPager>
+            android:layout_above="@id/linear_emojiBar" />
     </RelativeLayout>
 </RelativeLayout>

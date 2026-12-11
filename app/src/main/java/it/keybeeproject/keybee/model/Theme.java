@@ -36,9 +36,6 @@ public class Theme {
     private int popupStroke;
     private int candidateBgColor;
     private int candidateFontColor;
-    private int emojiBgColor;
-    private int emojiCategoryBgColor;
-    private int emojiCategoryIconColor;
     private int thumbnailRes;
 
     public Theme(String themeId, String name, boolean isSelected, boolean isPurchased,int cellBackgroundColor,int cellFontColor,
@@ -46,8 +43,7 @@ public class Theme {
                  int specialKeyExternalColor, int specialKeyCenterColor, int specialKeyFontColor, int specialKeyPressedColor,
                  int iconColor, int keyStrokeColor, int backgroundColor,
                  int popupColor, int popupFontColor, int popupSelectedColor, int popupSelectedFontColor, int popupStroke,
-                 int candidateBgColor, int candidateFontColor,
-                 int emojiBgColor, int emojiCategoryBgColor, int emojiCategoryIconColor, int thumbnailRes) {
+                 int candidateBgColor, int candidateFontColor, int thumbnailRes) {
 
         this.themeId = themeId;
         this.name = name;
@@ -73,9 +69,6 @@ public class Theme {
         this.popupStroke = popupStroke;
         this.candidateBgColor = candidateBgColor;
         this.candidateFontColor = candidateFontColor;
-        this.emojiBgColor = emojiBgColor;
-        this.emojiCategoryBgColor = emojiCategoryBgColor;
-        this.emojiCategoryIconColor = emojiCategoryIconColor;
         this.thumbnailRes = thumbnailRes;
     }
 
@@ -271,30 +264,6 @@ public class Theme {
         this.candidateFontColor = candidateFontColor;
     }
 
-    public int getEmojiBgColor() {
-        return emojiBgColor;
-    }
-
-    public void setEmojiBgColor(int emojiBgColor) {
-        this.emojiBgColor = emojiBgColor;
-    }
-
-    public int getEmojiCategoryBgColor() {
-        return emojiCategoryBgColor;
-    }
-
-    public void setEmojiCategoryBgColor(int emojiCategoryBgColor) {
-        this.emojiCategoryBgColor = emojiCategoryBgColor;
-    }
-
-    public int getEmojiCategoryIconColor() {
-        return emojiCategoryIconColor;
-    }
-
-    public void setEmojiCategoryIconColor(int emojiCategoryIconColor) {
-        this.emojiCategoryIconColor = emojiCategoryIconColor;
-    }
-
     public int getThumbnailRes() {
         return thumbnailRes;
     }
@@ -329,9 +298,6 @@ public class Theme {
                     Color.parseColor("#000000"),
                     Color.parseColor("#121212"),
                     Color.parseColor("#3898b5"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_001));
 
             arrListTheme.add(new Theme("theme_002", "Light", false, true,
@@ -356,9 +322,6 @@ public class Theme {
                     Color.parseColor("#999999"),
                     Color.parseColor("#F5f5f5"),
                     Color.parseColor("#14aaef"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_002));
 
             arrListTheme.add(new Theme("theme_003", "Minimal Black", false, true,
@@ -382,9 +345,6 @@ public class Theme {
                     Color.parseColor("#000000"),
                     Color.parseColor("#FFFFFF"),
                     Color.parseColor("#000000"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
                     Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_003));
 
@@ -410,9 +370,6 @@ public class Theme {
                     Color.parseColor("#edd2a5"),
                     Color.parseColor("#f4e8d8"),
                     Color.parseColor("#1c5259"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_004));
 
             arrListTheme.add(new Theme("theme_005", "RGB", false, true,
@@ -437,9 +394,6 @@ public class Theme {
                     Color.parseColor("#00ac2e"),
                     Color.parseColor("#FFFFFF"),
                     Color.parseColor("#00ac2e"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_005));
 
             arrListTheme.add(new Theme("theme_006", "Midnight Gold", false, true,
@@ -464,9 +418,6 @@ public class Theme {
                     Color.parseColor("#000C29"),
                     Color.parseColor("#000C29"),
                     Color.parseColor("#fbce57"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_006));
 
             arrListTheme.add(new Theme("theme_007", "Sunny Yellow", false, true,
@@ -490,9 +441,6 @@ public class Theme {
                     Color.parseColor("#FFFFFF"),
                     Color.parseColor("#000000"),
                     Color.parseColor("#005398"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
                     Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_007));
 
@@ -518,9 +466,6 @@ public class Theme {
                     Color.parseColor("#002B19"),
                     Color.parseColor("#002B19"),
                     Color.parseColor("#7B9E81"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_008));
 
             arrListTheme.add(new Theme("theme_009", "Cappuccino Cream", false, true,
@@ -545,9 +490,6 @@ public class Theme {
                     Color.parseColor("#8A665C"),
                     Color.parseColor("#4D2B22"),
                     Color.parseColor("#FCFBE3"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_009));
 
             arrListTheme.add(new Theme("theme_010", "Planet Blue", false, true,
@@ -572,9 +514,6 @@ public class Theme {
                     Color.parseColor("#000D14"),
                     Color.parseColor("#050F1C"),
                     Color.parseColor("#DEC685"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_010));
 
             arrListTheme.add(new Theme("theme_011", "Pumpkin Orange", false, true,
@@ -599,9 +538,6 @@ public class Theme {
                     Color.parseColor("#FFDDBF"),
                     Color.parseColor("#36402F"),
                     Color.parseColor("#FCECBD"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_011));
 
             arrListTheme.add(new Theme("theme_012", "Cactus Green", false, true,
@@ -626,9 +562,6 @@ public class Theme {
                     Color.parseColor("#faccb2"),
                     Color.parseColor("#faccb2"),
                     Color.parseColor("#374a2d"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_012));
 
             arrListTheme.add(new Theme("theme_013", "Mozzarella White", false, true,
@@ -653,9 +586,6 @@ public class Theme {
                     Color.parseColor("#194500"),
                     Color.parseColor("#DB3F1F"),
                     Color.parseColor("#F2EFDC"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_013));
 
             arrListTheme.add(new Theme("theme_014", "Electric Blue", false, true,
@@ -680,9 +610,6 @@ public class Theme {
                     Color.parseColor("#00072B"),
                     Color.parseColor("#00072B"),
                     Color.parseColor("#45D7FF"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_014));
 
             arrListTheme.add(new Theme("theme_015", "New York Yellow", false, true,
@@ -706,9 +633,6 @@ public class Theme {
                     Color.parseColor("#ffb217"),
                     Color.parseColor("#000000"),
                     Color.parseColor("#4e4e4e"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
                     Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_015));
 
@@ -734,9 +658,6 @@ public class Theme {
                     Color.parseColor("#f1f1f1"),
                     Color.parseColor("#f28f8f"),
                     Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_016));
 
             arrListTheme.add(new Theme("theme_017", "Aldebaran Red", false, true,
@@ -761,9 +682,6 @@ public class Theme {
                     Color.parseColor("#000000"),
                     Color.parseColor("#0e0d17"),
                     Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#121212"),
-                    Color.parseColor("#2b2b2b"),
-                    Color.parseColor("#FFFFFF"),
                     R.drawable.img_theme_017));
 
             arrListTheme.add(new Theme("theme_018", "Aluminium Silver", false, true,
@@ -787,9 +705,6 @@ public class Theme {
                     Color.parseColor("#414141"),
                     Color.parseColor("#f5f5f5"),
                     Color.parseColor("#000000"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_018));
 
             arrListTheme.add(new Theme("theme_019", "Chat Blue", false, true,
@@ -813,9 +728,6 @@ public class Theme {
                     Color.parseColor("#c7c7c7"),
                     Color.parseColor("#FFFFFF"),
                     Color.parseColor("#0084ff"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_019));
 
             arrListTheme.add(new Theme("theme_020", "Chat Green", false, true,
@@ -839,9 +751,6 @@ public class Theme {
                     Color.parseColor("#c4bdb7"),
                     Color.parseColor("#ece5dd"),
                     Color.parseColor("#34b7f1"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_020));
 
             arrListTheme.add(new Theme("theme_021", "Chat Purple", false, true,
@@ -865,9 +774,6 @@ public class Theme {
                     Color.parseColor("#c098e0"),
                     Color.parseColor("#ededed"),
                     Color.parseColor("#59267c"),
-                    Color.parseColor("#F5F5F5"),
-                    Color.parseColor("#FFFFFF"),
-                    Color.parseColor("#2e2e2e"),
                     R.drawable.img_theme_021));
 
         } catch (Exception e) {
