@@ -20,6 +20,18 @@ final class Lexicon {
         this.dictionaries = dictionaries;
     }
 
+    boolean isBuiltFrom(LearnedWeights weights, WordDictionary... sources) {
+        if (weights != learnedWeights || sources.length != dictionaries.length) {
+            return false;
+        }
+        for (int i = 0; i < sources.length; i++) {
+            if (sources[i] != dictionaries[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     WordDictionary[] getDictionaries() {
         return dictionaries;
     }

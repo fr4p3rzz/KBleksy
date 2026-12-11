@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -145,6 +146,26 @@ public class HexDecoderTest {
         assertNull(result.getCorrection());
         assertEquals("ciao come stai", result.getCandidates().get(0));
         assertTrue(result.getCandidates().contains("ciao come stati"));
+    }
+
+    @Test
+    public void reusesSearchAcrossKeystrokesWithSameResult() {
+        BeamDecoder shared = new BeamDecoder();
+        String[] words = {"ciaotcometstai", "ciaocome", "perfetamente", "ciaz", "multiplui", "ilnon"};
+        int[] lengths = {1, 2, 3, 4, 3, 2, 5, 6, 8, 14, 9, 12};
+        for (String word : words) {
+            float[][] touches = HexKeyboard.touchesOn(ITALIAN_LAYOUT, word);
+            for (int length : lengths) {
+                int taps = Math.min(length, word.length());
+                String typed = word.substring(0, taps);
+                float[] x = Arrays.copyOf(touches[0], taps);
+                float[] y = Arrays.copyOf(touches[1], taps);
+                TouchDecoder.Result expected = TouchDecoder.decode(typed, x, y, ITALIAN_LAYOUT, ITALIAN);
+                TouchDecoder.Result actual = TouchDecoder.decode(typed, x, y, ITALIAN_LAYOUT, ITALIAN, shared);
+                assertEquals(expected.getCandidates(), actual.getCandidates());
+                assertEquals(expected.getCorrection(), actual.getCorrection());
+            }
+        }
     }
 
     @Test

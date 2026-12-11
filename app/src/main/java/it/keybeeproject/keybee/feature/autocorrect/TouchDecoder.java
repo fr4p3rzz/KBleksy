@@ -14,6 +14,11 @@ public final class TouchDecoder {
     }
 
     static Result decode(String typedWord, float[] touchX, float[] touchY, KeyLayout layout, Lexicon lexicon) {
+        return decode(typedWord, touchX, touchY, layout, lexicon, new BeamDecoder());
+    }
+
+    static Result decode(String typedWord, float[] touchX, float[] touchY, KeyLayout layout, Lexicon lexicon,
+                         BeamDecoder beamDecoder) {
         String typed = WordForm.key(typedWord);
         int tapCount = touchX.length;
         int[] typedKeys = new int[tapCount];
@@ -25,7 +30,7 @@ public final class TouchDecoder {
         float typedSpatial = scoreKeys(typedKeys, touchX, touchY, layout, distanceWeight);
 
         CandidateRanking ranking = new CandidateRanking();
-        List<BeamDecoder.Hypothesis> hypotheses = BeamDecoder.decode(touchX, touchY, layout, lexicon, distanceWeight);
+        List<BeamDecoder.Hypothesis> hypotheses = beamDecoder.decode(touchX, touchY, layout, lexicon, distanceWeight);
         for (BeamDecoder.Hypothesis hypothesis : hypotheses) {
             ranking.offer(hypothesis.getText(), hypothesis.getScore());
         }

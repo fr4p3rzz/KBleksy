@@ -12,130 +12,173 @@ final class BeamDecoder {
 
     private static final int NO_HISTORY = -1;
     private static final char SPACE = ' ';
+    private static final int INITIAL_TAP_CAPACITY = 32;
+    private static final int GROWTH_FACTOR = 2;
 
-    private final KeyLayout layout;
-    private final Lexicon lexicon;
-    private final WordDictionary[] dictionaries;
-    private final KeyTrie[] tries;
-    private final float[][] keyScores;
-    private final float[] spaceScores;
+    private final List<TokenBuffer> expansions = new ArrayList<>();
     private final WordHistory history = new WordHistory();
-    private TokenBuffer current = new TokenBuffer();
-    private TokenBuffer next = new TokenBuffer();
+    private KeyLayout layout;
+    private Lexicon lexicon;
+    private float distanceWeight;
+    private WordDictionary[] dictionaries;
+    private KeyTrie[] tries;
+    private float[] keyScores;
+    private float spaceScore;
+    private float[] tapX = new float[INITIAL_TAP_CAPACITY];
+    private float[] tapY = new float[INITIAL_TAP_CAPACITY];
+    private int[] historySizes = new int[INITIAL_TAP_CAPACITY + 1];
+    private int tapCount;
     private String completedWord;
     private float completedZipf;
 
-    private BeamDecoder(float[] touchX, float[] touchY, KeyLayout layout, Lexicon lexicon, float distanceWeight) {
+    List<Hypothesis> decode(float[] touchX, float[] touchY, KeyLayout layout, Lexicon lexicon, float distanceWeight) {
+        if (layout != this.layout || lexicon != this.lexicon || distanceWeight != this.distanceWeight) {
+            start(layout, lexicon, distanceWeight);
+        }
+        int sharedTaps = countSharedTaps(touchX, touchY);
+        history.truncate(historySizes[sharedTaps]);
+        tapCount = sharedTaps;
+        for (int tap = sharedTaps; tap < touchX.length; tap++) {
+            advance(touchX[tap], touchY[tap]);
+        }
+        return collectHypotheses(expansions.get(tapCount));
+    }
+
+    private void start(KeyLayout layout, Lexicon lexicon, float distanceWeight) {
         this.layout = layout;
         this.lexicon = lexicon;
+        this.distanceWeight = distanceWeight;
         dictionaries = lexicon.getDictionaries();
         tries = new KeyTrie[dictionaries.length];
         for (int trie = 0; trie < tries.length; trie++) {
             tries[trie] = dictionaries[trie].getTrie();
         }
-        keyScores = new float[touchX.length][layout.getKeyCount()];
-        for (int tap = 0; tap < touchX.length; tap++) {
-            for (int key = 0; key < layout.getKeyCount(); key++) {
-                keyScores[tap][key] = -squaredDistance(touchX[tap], touchY[tap], layout.getCenterX(key),
-                        layout.getCenterY(key)) * distanceWeight;
+        keyScores = new float[layout.getKeyCount()];
+        spaceScore = Float.NEGATIVE_INFINITY;
+        history.truncate(0);
+        tapCount = 0;
+        TokenBuffer roots = getExpansion(0);
+        roots.clear();
+        for (int trie = 0; trie < tries.length; trie++) {
+            addToken(roots, trie, KeyTrie.ROOT, 0, NO_HISTORY, 0f);
+        }
+        expandWithoutTap(roots);
+        historySizes[0] = history.size;
+    }
+
+    private int countSharedTaps(float[] touchX, float[] touchY) {
+        int limit = Math.min(tapCount, touchX.length);
+        int shared = 0;
+        while (shared < limit && tapX[shared] == touchX[shared] && tapY[shared] == touchY[shared]) {
+            shared++;
+        }
+        return shared;
+    }
+
+    private void advance(float x, float y) {
+        ensureTapCapacity();
+        tapX[tapCount] = x;
+        tapY[tapCount] = y;
+        scoreTap(x, y);
+        TokenBuffer source = expansions.get(tapCount);
+        TokenBuffer target = getExpansion(tapCount + 1);
+        target.clear();
+        for (int token = 0; token < source.size; token++) {
+            consumeTap(source, target, token);
+        }
+        target.prune(EngineWeights.BEAM_WIDTH);
+        expandWithoutTap(target);
+        tapCount++;
+        historySizes[tapCount] = history.size;
+    }
+
+    private void scoreTap(float x, float y) {
+        for (int key = 0; key < keyScores.length; key++) {
+            keyScores[key] = -squaredDistance(x, y, layout.getCenterX(key), layout.getCenterY(key)) * distanceWeight;
+        }
+        if (layout.hasSpace()) {
+            spaceScore = -squaredDistance(x, y, layout.getSpaceX(), layout.getSpaceY()) * distanceWeight;
+        }
+    }
+
+    private TokenBuffer getExpansion(int index) {
+        while (expansions.size() <= index) {
+            expansions.add(new TokenBuffer());
+        }
+        return expansions.get(index);
+    }
+
+    private void ensureTapCapacity() {
+        if (tapCount < tapX.length) {
+            return;
+        }
+        int capacity = tapX.length * GROWTH_FACTOR;
+        tapX = Arrays.copyOf(tapX, capacity);
+        tapY = Arrays.copyOf(tapY, capacity);
+        historySizes = Arrays.copyOf(historySizes, capacity + 1);
+    }
+
+    private void expandWithoutTap(TokenBuffer buffer) {
+        for (int level = 0; level < EngineWeights.MAX_EDITS; level++) {
+            int size = buffer.size;
+            for (int token = 0; token < size; token++) {
+                addDeletions(buffer, token);
             }
+            buffer.prune(EngineWeights.BEAM_WIDTH);
         }
         if (!layout.hasSpace()) {
-            spaceScores = null;
             return;
         }
-        spaceScores = new float[touchX.length];
-        for (int tap = 0; tap < touchX.length; tap++) {
-            spaceScores[tap] = -squaredDistance(touchX[tap], touchY[tap], layout.getSpaceX(), layout.getSpaceY())
-                    * distanceWeight;
-        }
-    }
-
-    static List<Hypothesis> decode(float[] touchX, float[] touchY, KeyLayout layout, Lexicon lexicon,
-                                   float distanceWeight) {
-        return new BeamDecoder(touchX, touchY, layout, lexicon, distanceWeight).run(touchX.length);
-    }
-
-    private List<Hypothesis> run(int tapCount) {
-        for (int trie = 0; trie < tries.length; trie++) {
-            addToken(current, trie, KeyTrie.ROOT, 0, NO_HISTORY, 0f);
-        }
-        for (int tap = 0; tap < tapCount; tap++) {
-            expandWithoutTap();
-            next.clear();
-            for (int token = 0; token < current.size; token++) {
-                consumeTap(token, tap);
-            }
-            next.prune(EngineWeights.BEAM_WIDTH);
-            TokenBuffer consumed = current;
-            current = next;
-            next = consumed;
-        }
-        expandWithoutTap();
-        return collectHypotheses();
-    }
-
-    private void expandWithoutTap() {
-        for (int level = 0; level < EngineWeights.MAX_EDITS; level++) {
-            int size = current.size;
-            for (int token = 0; token < size; token++) {
-                addDeletions(token);
-            }
-            current.prune(EngineWeights.BEAM_WIDTH);
-        }
-        if (spaceScores == null) {
-            return;
-        }
-        int size = current.size;
+        int size = buffer.size;
         for (int token = 0; token < size; token++) {
-            startNextWord(current, token, -EngineWeights.DELETION_COST);
+            startNextWord(buffer, buffer, token, -EngineWeights.DELETION_COST);
         }
-        current.prune(EngineWeights.BEAM_WIDTH);
+        buffer.prune(EngineWeights.BEAM_WIDTH);
     }
 
-    private void addDeletions(int token) {
-        int trie = current.tries[token];
-        int node = current.nodes[token];
-        if (node == KeyTrie.ROOT || current.edits[token] >= EngineWeights.MAX_EDITS) {
+    private void addDeletions(TokenBuffer buffer, int token) {
+        int trie = buffer.tries[token];
+        int node = buffer.nodes[token];
+        if (node == KeyTrie.ROOT || buffer.edits[token] >= EngineWeights.MAX_EDITS) {
             return;
         }
-        float score = current.scores[token] - EngineWeights.DELETION_COST;
+        float score = buffer.scores[token] - EngineWeights.DELETION_COST;
         for (int child = tries[trie].getFirstChild(node); child != KeyTrie.NONE;
              child = tries[trie].getNextSibling(child)) {
-            addToken(current, trie, child, current.edits[token] + 1, current.histories[token], score);
+            addToken(buffer, trie, child, buffer.edits[token] + 1, buffer.histories[token], score);
         }
     }
 
-    private void consumeTap(int token, int tap) {
-        int trie = current.tries[token];
-        int node = current.nodes[token];
-        int edits = current.edits[token];
-        int historyIndex = current.histories[token];
-        float score = current.scores[token];
+    private void consumeTap(TokenBuffer source, TokenBuffer target, int token) {
+        int trie = source.tries[token];
+        int node = source.nodes[token];
+        int edits = source.edits[token];
+        int historyIndex = source.histories[token];
+        float score = source.scores[token];
         for (int child = tries[trie].getFirstChild(node); child != KeyTrie.NONE;
              child = tries[trie].getNextSibling(child)) {
             int key = layout.findKey(tries[trie].getLabel(child));
             if (key != KeyLayout.NO_KEY) {
-                addToken(next, trie, child, edits, historyIndex, score + keyScores[tap][key]);
+                addToken(target, trie, child, edits, historyIndex, score + keyScores[key]);
             }
         }
         if (edits < EngineWeights.MAX_EDITS) {
-            addToken(next, trie, node, edits + 1, historyIndex, score - EngineWeights.INSERTION_COST);
+            addToken(target, trie, node, edits + 1, historyIndex, score - EngineWeights.INSERTION_COST);
         }
-        if (spaceScores != null) {
-            startNextWord(next, token, spaceScores[tap]);
+        if (layout.hasSpace()) {
+            startNextWord(source, target, token, spaceScore);
         }
     }
 
-    private void startNextWord(TokenBuffer target, int token, float separatorScore) {
-        int trie = current.tries[token];
-        int node = current.nodes[token];
+    private void startNextWord(TokenBuffer source, TokenBuffer target, int token, float separatorScore) {
+        int trie = source.tries[token];
+        int node = source.nodes[token];
         if (!tries[trie].isTerminal(node)) {
             return;
         }
         complete(trie, node);
-        int separated = history.add(completedWord, current.histories[token]);
-        float score = current.scores[token] + completedZipf - EngineWeights.ZIPF_SCALE_OFFSET + separatorScore;
+        int separated = history.add(completedWord, source.histories[token]);
+        float score = source.scores[token] + completedZipf - EngineWeights.ZIPF_SCALE_OFFSET + separatorScore;
         for (int nextTrie = 0; nextTrie < tries.length; nextTrie++) {
             addToken(target, nextTrie, KeyTrie.ROOT, 0, separated, score);
         }
@@ -153,17 +196,17 @@ final class BeamDecoder {
         }
     }
 
-    private List<Hypothesis> collectHypotheses() {
+    private List<Hypothesis> collectHypotheses(TokenBuffer buffer) {
         Map<String, Float> scoresByText = new HashMap<>();
-        for (int token = 0; token < current.size; token++) {
-            int trie = current.tries[token];
-            int node = current.nodes[token];
+        for (int token = 0; token < buffer.size; token++) {
+            int trie = buffer.tries[token];
+            int node = buffer.nodes[token];
             if (!tries[trie].isTerminal(node)) {
                 continue;
             }
             complete(trie, node);
-            String text = history.join(current.histories[token]) + completedWord;
-            float score = current.scores[token] + completedZipf;
+            String text = history.join(buffer.histories[token]) + completedWord;
+            float score = buffer.scores[token] + completedZipf;
             Float known = scoresByText.get(text);
             if (known == null || score > known) {
                 scoresByText.put(text, score);
@@ -230,6 +273,11 @@ final class BeamDecoder {
             previous[size] = previousIndex;
             size++;
             return size - 1;
+        }
+
+        void truncate(int newSize) {
+            Arrays.fill(words, newSize, size, null);
+            size = newSize;
         }
 
         String join(int index) {

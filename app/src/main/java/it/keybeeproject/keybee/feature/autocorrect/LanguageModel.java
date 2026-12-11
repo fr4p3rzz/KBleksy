@@ -20,6 +20,8 @@ final class LanguageModel {
     private final int languageLayout;
     private final String languageCode;
     private final ElisionRules elisionRules;
+    private final BeamDecoder beamDecoder = new BeamDecoder();
+    private Lexicon lexicon;
     private volatile WordDictionary dictionary;
     private volatile CharacterModel characterModel;
     private boolean isDictionaryRequested;
@@ -41,17 +43,18 @@ final class LanguageModel {
         if (baseDictionary == null) {
             return TouchDecoder.Result.empty();
         }
-        return TouchDecoder.decode(word, touches[0], touches[1], layout, createLexicon(baseDictionary));
+        return TouchDecoder.decode(word, touches[0], touches[1], layout, getLexicon(baseDictionary), beamDecoder);
     }
 
     boolean isKnown(String word) {
         WordDictionary baseDictionary = getDictionary();
-        return baseDictionary == null || createLexicon(baseDictionary).isKnown(WordForm.key(word));
+        return baseDictionary == null || getLexicon(baseDictionary).isKnown(WordForm.key(word));
     }
 
     void learn(String word, float delta) {
         float weight = getLearnedWeights().add(word, delta);
         hasUnsavedWeights = true;
+        lexicon = null;
         if (weight >= EngineWeights.PROMOTION_WEIGHT && !isKnown(word)) {
             ArrayList<String> personalWords = UserWordStore.loadWords(context, languageLayout);
             personalWords.add(word);
@@ -71,8 +74,13 @@ final class LanguageModel {
         learnedWeightsJson = UserWordStore.saveWeights(context, languageLayout, learnedWeights);
     }
 
-    private Lexicon createLexicon(WordDictionary baseDictionary) {
-        return new Lexicon(elisionRules, getLearnedWeights(), characterModel, baseDictionary, getPersonalDictionary());
+    private Lexicon getLexicon(WordDictionary baseDictionary) {
+        LearnedWeights weights = getLearnedWeights();
+        WordDictionary personal = getPersonalDictionary();
+        if (lexicon == null || !lexicon.isBuiltFrom(weights, baseDictionary, personal)) {
+            lexicon = new Lexicon(elisionRules, weights, characterModel, baseDictionary, personal);
+        }
+        return lexicon;
     }
 
     private WordDictionary getDictionary() {
