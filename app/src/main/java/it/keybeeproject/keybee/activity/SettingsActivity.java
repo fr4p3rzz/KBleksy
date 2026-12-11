@@ -47,9 +47,10 @@ public class SettingsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        Utility.setFadeTransitions(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
+        Utility.fitSystemBars(this);
         AppCompatDelegate.setCompatVectorFromResourcesEnabled(true);
         setUpControls();
         initGlobal();
@@ -60,10 +61,6 @@ public class SettingsActivity extends AppCompatActivity {
         super.onDestroy();
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-            super.onActivityResult(requestCode, resultCode, data);
-    }
 
 
     private void setUpControls() {
@@ -401,7 +398,7 @@ public class SettingsActivity extends AppCompatActivity {
                             public void onClick(DialogInterface dialogInterface, int position) {
                                 currentKeyboardLayout = position;
                                 PrefData.setIntPrefs(SettingsActivity.this, PrefData.KEY_KEYBOARD_LAYOUT_I, currentKeyboardLayout);
-                                Utility.changeLanguage(SettingsActivity.this, arrLanguageCode[currentKeyboardLayout]);
+                                Utility.changeLanguage(arrLanguageCode[currentKeyboardLayout]);
                                 textLayoutIntro.setText(arrLayoutTitle[position]);
                                 dialogInterface.dismiss();
                             }
@@ -585,7 +582,7 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void enableOtherSizeSettings(boolean enable) {
-        int textColor = enable ? getResources().getColor(R.color.black) : getResources().getColor(R.color.text_gray);
+        int textColor = enable ? getColor(R.color.black) : getColor(R.color.text_gray);
         linearSize.setEnabled(enable);
         textSize.setTextColor(textColor);
         linearAlignment.setEnabled(enable);
@@ -597,12 +594,12 @@ public class SettingsActivity extends AppCompatActivity {
     private void enableAutoCorrectSetting(boolean enable) {
         relativeAutoCorrect.setEnabled(enable);
         checkAutoCorrect.setEnabled(enable);
-        textAutoCorrect.setTextColor(enable ? getResources().getColor(R.color.black) : getResources().getColor(R.color.text_gray));
+        textAutoCorrect.setTextColor(enable ? getColor(R.color.black) : getColor(R.color.text_gray));
     }
 
     @Override
     protected void onPause() {
-        overridePendingTransition(0, android.R.anim.fade_out);
+        Utility.setLegacyFadeOut(this);
         super.onPause();
     }
 

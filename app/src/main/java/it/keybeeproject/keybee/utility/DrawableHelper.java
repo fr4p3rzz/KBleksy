@@ -3,7 +3,7 @@ package it.keybeeproject.keybee.utility;
 import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
+import androidx.annotation.ColorInt;
 import androidx.annotation.ColorRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -23,7 +23,7 @@ import android.widget.ImageView;
  */
 public class DrawableHelper {
     @NonNull Context mContext;
-    @ColorRes private int mColor;
+    @ColorInt private int mColor;
     private Drawable mDrawable;
     private Drawable mWrappedDrawable;
 
@@ -76,17 +76,12 @@ public class DrawableHelper {
         return this;
     }
 
-    @SuppressWarnings("deprecation")
     public void applyToBackground(@NonNull View view) {
         if (mWrappedDrawable == null) {
             throw new NullPointerException("You need to call the method tint()");
         }
 
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            view.setBackground(mWrappedDrawable);
-        } else {
-            view.setBackgroundDrawable(mWrappedDrawable);
-        }
+        view.setBackground(mWrappedDrawable);
     }
 
     public void applyTo(@NonNull ImageView imageView) {

@@ -14,6 +14,7 @@ import android.widget.TextView;
 import java.util.List;
 
 import it.keybeeproject.keybee.R;
+import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.utility.PrefData;
 
 public class EnableActivity extends AppCompatActivity {
@@ -34,9 +35,10 @@ public class EnableActivity extends AppCompatActivity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+		Utility.setFadeTransitions(this);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_enable);
+		Utility.fitSystemBars(this);
 
 		setUpControls();
 		initGlobal();
@@ -132,7 +134,7 @@ public class EnableActivity extends AppCompatActivity {
 
 	@Override
 	protected void onPause() {
-		overridePendingTransition(0, android.R.anim.fade_out);
+		Utility.setLegacyFadeOut(this);
 		super.onPause();
 	}
 }

@@ -4,12 +4,12 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.widget.CheckedTextView;
+import androidx.appcompat.widget.AppCompatCheckedTextView;
 
 import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.utility.TypeFace;
 
-public class CheckedTextViewCustom extends CheckedTextView {
+public class CheckedTextViewCustom extends AppCompatCheckedTextView {
 
 	private static final String TAG = CheckedTextViewCustom.class.getSimpleName();
 

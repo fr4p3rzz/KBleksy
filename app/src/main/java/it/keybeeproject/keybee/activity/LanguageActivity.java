@@ -17,12 +17,12 @@ public class LanguageActivity extends AppCompatActivity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
-		overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+		Utility.setFadeTransitions(this);
 		super.onCreate(savedInstanceState);
 		arrLanguageCode = getResources().getStringArray(R.array.language_code);
 
 		if (PrefData.getBooleanPrefs(this, PrefData.KEY_IS_FL_LANGUAGE_SET_B)) {
-			Utility.changeLanguage(this, arrLanguageCode[PrefData.getIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I)]);
+			Utility.changeLanguage(arrLanguageCode[PrefData.getIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I)]);
 			if (PrefData.getBooleanPrefs(this, PrefData.KEY_IS_FL_ENABLED_B)) {
 				if (PrefData.getBooleanPrefs(this, PrefData.KEY_IS_FL_THEME_SET_B)) {
 					if (PrefData.getBooleanPrefs(this, PrefData.KEY_IS_FL_TUTORIAL_SHOWN_B)) {
@@ -43,26 +43,23 @@ public class LanguageActivity extends AppCompatActivity {
 			}
 		} else {
 			setContentView(R.layout.activity_language);
+			Utility.fitSystemBars(this);
 		}
 	}
 
 	public void onClickLanguageLayout(View view) {
-		switch (view.getId()) {
-			case R.id.button_english:
-				PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_ENGLISH);
-				break;
-			case R.id.button_spanish:
-				PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_SPANISH);
-				break;
-			case R.id.button_italian:
-				PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_ITALIAN);
-				break;
-			case R.id.button_german:
-				PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_GERMAN);
-				break;
+		int id = view.getId();
+		if (id == R.id.button_english) {
+			PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_ENGLISH);
+		} else if (id == R.id.button_spanish) {
+			PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_SPANISH);
+		} else if (id == R.id.button_italian) {
+			PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_ITALIAN);
+		} else if (id == R.id.button_german) {
+			PrefData.setIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I, PrefData.VAL_LAYOUT_GERMAN);
 		}
 		PrefData.setBooleanPrefs(this, PrefData.KEY_IS_FL_LANGUAGE_SET_B, true);
-		Utility.changeLanguage(this, arrLanguageCode[PrefData.getIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I)]);
+		Utility.changeLanguage(arrLanguageCode[PrefData.getIntPrefs(this, PrefData.KEY_KEYBOARD_LAYOUT_I)]);
 		launchEnableActivity();
 	}
 
@@ -75,7 +72,7 @@ public class LanguageActivity extends AppCompatActivity {
 
 	@Override
 	protected void onPause() {
-		overridePendingTransition(0, android.R.anim.fade_out);
+		Utility.setLegacyFadeOut(this);
 		super.onPause();
 	}
 

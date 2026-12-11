@@ -109,8 +109,8 @@
                 android:layout_centerVertical="true"
                 android:contentDescription="@string/app_name"
                 android:padding="5dp"
-                android:tint="@color/colorPrimary"
-                app:srcCompat="@drawable/ic_add" />
+                app:srcCompat="@drawable/ic_add"
+                app:tint="@color/colorPrimary" />
         </RelativeLayout>
 
         <LinearLayout
@@ -198,7 +198,6 @@
                 android:layout_toStartOf="@+id/check_twipe"
                 android:text="@string/twipe"
                 app:custom_font="@string/font_dosis_regular" />
-            `
 
             <CheckBox
                 android:id="@+id/check_twipe"

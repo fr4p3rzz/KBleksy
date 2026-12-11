@@ -45,35 +45,7 @@ public class EmojiAdapter extends RecyclerView.Adapter<EmojiAdapter.ViewHolder> 
 
 		ArrayList<Emoji> arrEmoji = emojiCategory.getEmojies();
 
-		if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.JELLY_BEAN_MR2) {
-			this.arrListEmoji = new ArrayList<>();
-			for (int i = 0; i < arrEmoji.size(); i++) {
-				if (arrEmoji.get(i).isSupportedPre19()) {
-					this.arrListEmoji.add(arrEmoji.get(i));
-				}
-			}
-		} else if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.KITKAT && emojiCategory.getCategoryId() == EmojiCategory.SYMBOL) {
-			this.arrListEmoji = new ArrayList<>();
-			for (int i = 0; i < arrEmoji.size(); i++) {
-				if (arrEmoji.get(i).isSupportedPre21()) {
-					this.arrListEmoji.add(arrEmoji.get(i));
-				}
-			}
-		} else if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.LOLLIPOP_MR1 && emojiCategory.getCategoryId() == EmojiCategory.PLACE) {
-			this.arrListEmoji = new ArrayList<>();
-			for (int i = 0; i < arrEmoji.size(); i++) {
-				if (arrEmoji.get(i).isSupportedPre22()) {
-					this.arrListEmoji.add(arrEmoji.get(i));
-				}
-			}
-		} else if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.N ) {
-			this.arrListEmoji = new ArrayList<>();
-			for (int i = 0; i < arrEmoji.size(); i++) {
-				if (arrEmoji.get(i).isSupportedPre24()) {
-					this.arrListEmoji.add(arrEmoji.get(i));
-				}
-			}
-		}else if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.O ) {
+		if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.O ) {
 			this.arrListEmoji = new ArrayList<>();
 			for (int i = 0; i < arrEmoji.size(); i++) {
 				if (arrEmoji.get(i).isSupportedPre26()) {
@@ -107,13 +79,14 @@ public class EmojiAdapter extends RecyclerView.Adapter<EmojiAdapter.ViewHolder> 
 	}
 
 	@Override
-	public void onBindViewHolder(ViewHolder holder, final int position) {
-		holder.buttonEmoji.setText(arrListEmoji.get(position).getEmoji());
+	public void onBindViewHolder(ViewHolder holder, int position) {
+		String emoji = arrListEmoji.get(position).getEmoji();
+		holder.buttonEmoji.setText(emoji);
 
 		holder.buttonEmoji.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View v) {
-				listenerEmojiClick.onClickEmoji(arrListEmoji.get(position).getEmoji());
+				listenerEmojiClick.onClickEmoji(emoji);
 			}
 		});
 	}

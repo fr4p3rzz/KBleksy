@@ -23,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 
 import it.keybeeproject.keybee.R;
+import it.keybeeproject.keybee.utility.Utility;
 import it.keybeeproject.keybee.feature.autocorrect.UserWordStore;
 import it.keybeeproject.keybee.feature.autocorrect.WordForm;
 import it.keybeeproject.keybee.utility.PrefData;
@@ -41,9 +42,10 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        Utility.setFadeTransitions(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_personal_dictionary);
+        Utility.fitSystemBars(this);
 
         setUpControls();
         initGlobal();
@@ -255,7 +257,7 @@ public class PersonalDictionaryActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
-        overridePendingTransition(0, android.R.anim.fade_out);
+        Utility.setLegacyFadeOut(this);
         super.onPause();
     }
 }

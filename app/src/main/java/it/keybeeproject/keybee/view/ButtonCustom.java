@@ -4,12 +4,12 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.widget.Button;
+import androidx.appcompat.widget.AppCompatButton;
 
 import it.keybeeproject.keybee.R;
 import it.keybeeproject.keybee.utility.TypeFace;
 
-public class ButtonCustom extends Button {
+public class ButtonCustom extends AppCompatButton {
 
 	private static final String TAG = ButtonCustom.class.getSimpleName();
 

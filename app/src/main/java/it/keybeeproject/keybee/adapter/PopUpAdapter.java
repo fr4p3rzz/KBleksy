@@ -32,21 +32,24 @@ public class PopUpAdapter  extends RecyclerView.Adapter<PopUpAdapter.ViewHolder>
     }
 
     @Override
-    public void onBindViewHolder(final ViewHolder holder, final int position) {
-        System.out.println(listdata.get(position)+"===position==="+position);
+    public void onBindViewHolder(final ViewHolder holder, int position) {
         holder.text1.setText(listdata.get(position));
         holder.up.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //moveup(holder.getAdapterPosition());
-                moveup(position);
+                int currentPosition = holder.getBindingAdapterPosition();
+                if (currentPosition != RecyclerView.NO_POSITION) {
+                    moveup(currentPosition);
+                }
             }
         });
         holder.down.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //movedown(holder.getAdapterPosition());
-                movedown(position);
+                int currentPosition = holder.getBindingAdapterPosition();
+                if (currentPosition != RecyclerView.NO_POSITION) {
+                    movedown(currentPosition);
+                }
             }
         });
     }
@@ -85,12 +88,8 @@ public class PopUpAdapter  extends RecyclerView.Adapter<PopUpAdapter.ViewHolder>
         return listdata.size();
     }
 
-    public void setList(ArrayList datalist) {
-        //listdata.clear();
-        System.out.println("listdata===="+listdata.get(0));
-        System.out.println("datalist===="+datalist.get(0));
+    public void setList(ArrayList<String> datalist) {
         listdata=datalist;
-        System.out.println("datalist===="+listdata.get(0));
     }
 
     public ArrayList<String> getList() {
